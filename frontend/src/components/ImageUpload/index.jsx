@@ -1,28 +1,40 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './ImageUpload.module.css';
+import { validateImage } from '../../utils/validateImage';
 
-function ImageUpload({ onImageSelect }) {
+function ImageUpload({ onImageSelect, type = 'post' }) {
   const [preview, setPreview] = useState(null);
   const [error, setError] = useState('');
 
-  const handleChange = (e) => {
+  useEffect(() => {
+    return () => {
+      if (preview) {
+        URL.revokeObjectURL(preview);
+      }
+    };
+  }, [preview]);
+
+  const handleChange = async (e) => {
     const file = e.target.files[0];
 
     if (!file) return;
 
-    // Проверяем формат
-    if (!file.type.startsWith('image/')) {
-      setError('Please select an image');
-      return;
-    }
-
-    // Проверяем размер (5 MB)
-    if (file.size > 5 * 1024 * 1024) {
-      setError('Image must be smaller than 5 MB');
-      return;
-    }
-
+    // Очищаем предыдущую ошибку
     setError('');
+
+    // Проверяем изображение
+    const result = await validateImage(file, type);
+
+    if (!result.isValid) {
+      setError(result.error);
+      e.target.value = '';
+      return;
+    }
+
+    // Удаляем предыдущее превью, если оно было
+    if (preview) {
+      URL.revokeObjectURL(preview);
+    }
 
     // Создаём preview
     const imageUrl = URL.createObjectURL(file);
@@ -35,10 +47,11 @@ function ImageUpload({ onImageSelect }) {
 
   const handleRemove = () => {
     if (preview) {
-      URL.revokeObjectURL(preview);
+      URL.revokeObjectURL(preview);  // освобождать память через URL.revokeObjectURL()
     }
 
     setPreview(null);
+    setError('');
     onImageSelect(null);
   };
 
@@ -48,7 +61,7 @@ function ImageUpload({ onImageSelect }) {
         New photo
         <input
           type="file"
-          accept="image/*"
+          accept="image/jpeg,image/png,image/webp"
           onChange={handleChange}
           hidden
         />
@@ -56,7 +69,7 @@ function ImageUpload({ onImageSelect }) {
 
       {preview && (
         <div className={styles.preview}>
-          <img src={preview} alt="Preview" />
+          <img src={preview} alt="Preview" className={styles.previewPhoto} />
 
           <button type="button" onClick={handleRemove}>
             Remove

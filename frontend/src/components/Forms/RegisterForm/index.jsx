@@ -1,4 +1,4 @@
-import { fetchRegisterUser } from '../../../redux/thunks/thunks.js';
+import { fetchRegisterUser } from '../../../redux/thunks/authThunks.js';
 import styles from './RegisterForm.module.css';
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';

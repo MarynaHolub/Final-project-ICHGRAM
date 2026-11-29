@@ -16,6 +16,7 @@ import PublicRoute from './components/PublicRoute';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import EditProfile from './pages/EditProfile';
+import PostCard from './components/Post/PostCard';
 
 function App() {
   return (
@@ -28,11 +29,11 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/reset-password" element={<ResetPassword />} />
-        {/* </Route>
+          {/* </Route>
 
         <Route element={<PrivateRoute />}>
           <Route element={<Layout />}> */}
-            <Route path="/" element={<Layout />}>
+          <Route path="/" element={<Layout />}>
             <Route path="/home" element={<Main />} />
             <Route path="/search" element={<Search />} />
             <Route path="/explore" element={<Explore />} />
@@ -42,6 +43,7 @@ function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/edit" element={<EditProfile />} />
             <Route path="/profile/:id" element={<Profile />} />
+            <Route path="/post/:id" element={<PostCard />} />
           </Route>
         </Route>
       </Routes>

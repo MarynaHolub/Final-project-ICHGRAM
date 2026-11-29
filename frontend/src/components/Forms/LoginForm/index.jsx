@@ -1,4 +1,4 @@
-import { fetchLoginUser } from '../../../redux/thunks/thunks.js';
+import { fetchLoginUser } from '../../../redux/thunks/authThunks.js';
 import styles from './LoginForm.module.css';
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';

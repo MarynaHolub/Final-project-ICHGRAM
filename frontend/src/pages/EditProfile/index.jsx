@@ -1,48 +1,78 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 // import { useSelector } from 'react-redux';
 import ImageUpload from '../../components/ImageUpload';
 import styles from './EditProfile.module.css';
+import { users } from '../../mock.js';
+import { useDispatch, useSelector } from 'react-redux';
+import { fileToDataUrl } from '../../utils/fileToDataUrl.js';
+import { updateUser } from '../../redux/slices/authSlice.js';
+import { useNavigate } from 'react-router-dom';
+
+// Пока Backend не подключён
+// const USE_MOCK_DATA = true;
 
 function EditProfile() {
-  //   const user = useSelector((state) => state.auth.user);
-  // пока просто
-  const user = {
-    _id: 'user1',
-    name: 'Maryna Holub',
-    username: 'maryna_holub',
-    email: 'maryna@example.com',
-    password: 'password123',
-    avatar: 'https://i.pravatar.cc/300?img=47',
-    bio: 'Работаю над проектом 🚀 | Web Developer',
-    website: 'https://github.com',
-    followers: ['user2', 'user3', 'user4'],
-    following: ['user2', 'user3'],
-  };
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const reduxUser = useSelector((state) => state.auth.user);
+
+  // Определяем текущего пользователя
+  // const user = USE_MOCK_DATA ? users[0] : reduxUser;
+  const user = reduxUser || users[0];
 
   const [avatar, setAvatar] = useState(null);
-  const [username, setUsername] = useState('');
-  const [website, setWebsite] = useState('');
-  const [bio, setBio] = useState('');
+  // const [username, setUsername] = useState('');
+  // const [website, setWebsite] = useState('');
+  // const [bio, setBio] = useState('');
 
-  //   useEffect(() => {
-  //     if (user) {
-  //       setUsername(user.username || '');
-  //       setWebsite(user.website || '');
-  //       setBio(user.bio || '');
-  //     }
-  //   }, [user]);
+  const [username, setUsername] = useState(user?.username || '');
+  const [website, setWebsite] = useState(user?.website || '');
+  const [bio, setBio] = useState(user?.bio || '');
 
-  const handleSubmit = (e) => {
+  const handleAvatarSelect = (file) => {
+    setAvatar(file);
+  };
+
+  // Заполняем форму данными пользователя
+  // useEffect(() => {
+  //   if (user) {
+  //     setUsername(user.username || '');
+  //     setWebsite(user.website || '');
+  //     setBio(user.bio || '');
+  //   }
+  // }, [user]);
+
+  const avatarPreview = useMemo(() => {
+    if (!avatar) return user?.avatar;
+
+    return URL.createObjectURL(avatar);
+  }, [avatar, user?.avatar]);
+
+  useEffect(() => {
+    return () => {
+      if (avatarPreview && avatar) {
+        URL.revokeObjectURL(avatarPreview);
+      }
+    };
+  }, [avatarPreview, avatar]);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const updatedUser = {
-      username,
-      website,
-      bio,
-      avatar,
-    };
+    try {
+      const updatedUser = {
+        ...user,
+        username,
+        website,
+        bio,
+        avatar: avatar ? await fileToDataUrl(avatar) : user.avatar,
+      };
 
-    console.log(updatedUser);
+      dispatch(updateUser(updatedUser));
+      navigate(-1);
+    } catch (error) {
+      console.error('Error updating profile:', error);
+    }
   };
 
   if (!user) return <p>Loading...</p>;
@@ -54,7 +84,7 @@ function EditProfile() {
 
         <div className={styles.content}>
           <img
-            src={avatar ? URL.createObjectURL(avatar) : user.avatar}
+            src={avatarPreview}
             alt="avatar"
             className={styles.iconProfile}
           />
@@ -64,7 +94,7 @@ function EditProfile() {
           </div>
 
           <div className={styles.photo}>
-            <ImageUpload onImageSelect={setAvatar} />
+            <ImageUpload type="avatar" onImageSelect={handleAvatarSelect} />
           </div>
         </div>
 

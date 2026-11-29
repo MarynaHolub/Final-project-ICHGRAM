@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
-import { fetchResetPassword } from '../../../redux/thunks/thunks';
+import { fetchResetPassword } from '../../../redux/thunks/authThunks';
 import styles from './ResetPasswordForm.module.css';
 import { validatePassword } from '../../../utils/validation';
 

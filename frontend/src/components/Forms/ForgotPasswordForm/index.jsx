@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
-import { fetchForgotPassword } from '../../../redux/thunks/thunks';
+import { fetchForgotPassword } from '../../../redux/thunks/authThunks';
 import styles from './ForgotPasswordForm.module.css';
 import { validateLogin } from '../../../utils/validation';
 

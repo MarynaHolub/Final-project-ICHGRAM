@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchForgotPassword, fetchLoginUser, fetchRegisterUser, fetchResetPassword } from '../thunks/thunks';
+import { fetchForgotPassword, fetchLoginUser, fetchRegisterUser, fetchResetPassword } from '../thunks/authThunks';
 
 const initialState = {
   user: null,
@@ -13,7 +13,14 @@ const initialState = {
 const authSlice = createSlice({
   name: 'auth',
   initialState,
-  reducers: {},
+  reducers: {
+    updateUser: (state, action) => {
+      state.user = {
+        ...state.user,
+        ...action.payload,
+      };
+    },
+  },
 
   extraReducers: (builder) => {
     builder
@@ -76,6 +83,8 @@ const authSlice = createSlice({
       });
   },
 });
+
+export const { updateUser } = authSlice.actions;  // updateUser — синхронный reducer
 
 export default authSlice.reducer;
 

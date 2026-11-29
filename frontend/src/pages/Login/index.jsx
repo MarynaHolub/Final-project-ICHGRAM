@@ -1,6 +1,6 @@
 import styles from './Login.module.css';
 
-import loginImage from '../../assets/img/logIn.png';
+import loginImage from '../../assets/img/logIn.jpg';
 import { NavLink } from 'react-router-dom';
 import LoginForm from '../../components/Forms/LoginForm';
 

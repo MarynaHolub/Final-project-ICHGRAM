@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import styles from './ProfileHeader.module.css';
 
-function ProfileHeader({ user, countPosts, isOwner = false }) {
+function ProfileHeader({ user, countPosts, isOwner = true }) {
   return (
     <div className="container">
       <div className={styles.profile}>
