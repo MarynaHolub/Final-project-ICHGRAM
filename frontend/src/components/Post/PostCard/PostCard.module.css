@@ -1,0 +1,28 @@
+.postCard {
+  display: flex;
+  max-width: 1000px; /* Ограничиваем ширину, иначе растянется на весь экран */
+  width: 100%; /* Чтобы корректно сжималась на узких экранах */
+  min-width: 0;
+  margin: 0 auto; 
+
+  border-radius: 0 3px 3px 0;
+  /* overflow: hidden;  */
+  background: #fff;
+}
+
+/* Планшеты и мобильные устройства */
+@media (max-width: 768px) {
+  .postCard {
+    flex-direction: column;
+    max-width: 578px;
+    width: calc(100% - 32px);
+  }
+}
+
+/* Маленькие экраны */
+@media (max-width: 480px) {
+  .postCard {
+    width: calc(100% - 24px);
+    border-radius: 3px;
+  }
+}

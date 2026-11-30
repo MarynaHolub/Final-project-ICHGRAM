@@ -35,7 +35,6 @@ function PostCard({ postId, initialPost }) {
   return (
     <div className={styles.postCard}>
       <PostImage image={post.image} />
-
       <PostInfo post={post} />
     </div>
   );

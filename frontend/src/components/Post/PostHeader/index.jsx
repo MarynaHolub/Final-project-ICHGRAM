@@ -1,16 +1,14 @@
 import { useDispatch, useSelector } from 'react-redux';
 
-import {
-  users as mockUsers,
-  follows as mockFollows,
-} from '../../../mock.js';
+import { users as mockUsers, follows as mockFollows } from '../../../mock.js';
 
 import { followsSelectors } from '../../../redux/slices/followSlice';
 import { followUser } from '../../../redux/thunks/followThunks';
+import PunctIcon from '../../../assets/icons/punct.svg?react';
 
 import styles from './PostHeader.module.css';
 
-function PostHeader({ userId, description }) {
+function PostHeader({ userId, description, createdAt }) {
   const dispatch = useDispatch();
 
   // Пока текущий пользователь — user1 из mock
@@ -50,20 +48,24 @@ function PostHeader({ userId, description }) {
 
   if (!user) return null;
 
-  if (!description) return null;   // Если у публикации нет описания, компонент ничего не отображает — не будет пустого блока
+  // if (!description) return null; // Если у публикации нет описания, компонент ничего не отображает — не будет пустого блока
+
+  // Форматируем дату
+  const date = new Date(createdAt).toLocaleDateString('de-DE');
+
 
   return (
     <div className={styles.postHeader}>
-      <div>
-        <div className={styles.userInfo}>
-          <img
-            src={user.avatar}
-            alt={`${user.username}'s avatar`}
-            className={styles.avatar}
-          />
+      <div className={styles.userHeader}>
+        <img
+          src={user.avatar}
+          alt={`${user.username}'s avatar`}
+          className={styles.avatar}
+        />
 
-          <p className={styles.username}>{user.username}</p>
-        </div>
+        <p className={styles.username}>{user.username}</p>
+
+        <PunctIcon className={styles.punctIcon} />
 
         {!isOwner && !isFollowing && (
           <button
@@ -77,7 +79,25 @@ function PostHeader({ userId, description }) {
         )}
       </div>
 
-      <div className={styles.postDescription}>{description}</div>
+      <div className={styles.userInfo}>
+        <img
+          src={user.avatar}
+          alt={`${user.username}'s avatar`}
+          className={styles.avatar}
+        />
+
+        <div className={styles.userDescDate}>
+          {description && (
+            <p className={styles.postDescription}>
+              <span className={styles.username}>{user.username}</span>{' '}
+              {description}
+            </p>
+          )}
+
+          {/* Дата публикации */}
+          {date && <span className={styles.postDate}>{date}</span>}
+        </div>
+      </div>
     </div>
   );
 }

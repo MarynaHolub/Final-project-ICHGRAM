@@ -1,80 +1,8 @@
-/* .postComment {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-}
-
-.commentContent {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  flex: 1;
-}
-
-.commentAuthor {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.avatar {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.username {
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.commentText {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-
-.commentDate {
-  color: #8e8e8e;
-  font-size: 11px;
-}
-
-.likeButton {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  border: none;
-  background: none;
-  color: #8e8e8e;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.likeButton span:first-child {
-  font-size: 16px;
-}
-
-.liked {
-  color: #ed4956;
-}
-
-.likeButton:disabled {
-  opacity: 0.5;
-  cursor: default;
-} */
-
-
-
 .postComment {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 15px;
   width: 100%;
 }
 
@@ -93,29 +21,49 @@
 }
 
 .avatar {
-  width: 24px;
-  height: 24px;
+  width: 27px;
+  height: 27px;
   border-radius: 50%;
   object-fit: cover;
 }
 
 .username {
-  font-size: 13px;
   font-weight: 600;
+  font-size: 11px;
+  line-height: 129%;
+
+  color: #262626;
+  margin-right: 6px;
 }
 
 .commentText {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.4;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 129%;
   overflow-wrap: anywhere;
 }
 
 .commentDate {
-  color: #8e8e8e;
-  font-size: 11px;
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 133%;
+  letter-spacing: 0.02em;
+  color: var(--color-primary);
+}
+.commentDateCount {
+  display: flex;
+  gap: 22px;
+  align-items: center;
 }
 
+.likeCount {
+  font-weight: 600;
+  font-size: 10px;
+  line-height: 133%;
+  text-align: center;
+  color: #737373;
+}
 .likeButton {
   display: flex;
   flex-direction: column;
@@ -130,18 +78,25 @@
   cursor: pointer;
 }
 
-.likeButton span:first-child {
+.likeButton svg {
+  display: block;
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+
+/* .likeButton span:first-child {
   font-size: 18px;
   line-height: 1;
 }
 
 .likeButton span:last-child {
   font-size: 10px;
-}
+} */
 
-.liked {
+/* .liked {
   color: #ed4956;
-}
+} */
 
 .likeButton:disabled {
   opacity: 0.5;

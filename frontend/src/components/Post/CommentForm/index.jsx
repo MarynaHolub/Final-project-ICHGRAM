@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-
 import { createComment } from '../../../redux/thunks/commentThunks';
-
 import EmojiPicker from '../../../components/EmojiPicker';
-
 import styles from './CommentForm.module.css';
+import smileIcon from '../../../assets/icons/smile.svg';
 
-function CommentForm({ postId }) {
+function CommentForm({ postId, inputRef }) {
   const dispatch = useDispatch();
 
   // Текст нового комментария
@@ -17,9 +15,7 @@ function CommentForm({ postId }) {
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
   // Состояние отправки комментария
-  const actionLoading = useSelector(
-    (state) => state.comments.actionLoading,
-  );
+  const actionLoading = useSelector((state) => state.comments.actionLoading);
 
   // Добавляем выбранный эмодзи в текст
   const handleEmojiSelect = (emoji) => {
@@ -48,37 +44,42 @@ function CommentForm({ postId }) {
   return (
     <form className={styles.commentForm} onSubmit={handleSubmit}>
       <div className={styles.inputContainer}>
+
+        <div className={styles.emojiWrapper}>
+          <button
+            type="button"
+            className={styles.emojiButton}
+            onClick={() => setShowEmojiPicker((prev) => !prev)}
+            aria-label="Choose emoji"
+          >
+            <img src={smileIcon} alt="smile" className={styles.smileIcon} />
+          </button>
+
+          {showEmojiPicker && (
+            <div className={styles.emojiPicker}>
+              <EmojiPicker onEmojiSelect={handleEmojiSelect} />
+            </div>
+          )}
+        </div>
+
         <input
+          ref={inputRef}
           type="text"
           value={text}
+          name='input'
           onChange={(e) => setText(e.target.value)}
-          placeholder="Add a comment..."
+          placeholder="Add comment"
           className={styles.input}
         />
-
-        <button
-          type="button"
-          className={styles.emojiButton}
-          onClick={() => setShowEmojiPicker((prev) => !prev)}
-          aria-label="Choose emoji"
-        >
-          😊
-        </button>
 
         <button
           type="submit"
           className={styles.submitButton}
           disabled={!text.trim() || actionLoading}
         >
-          Post
+          Send
         </button>
       </div>
-
-      {showEmojiPicker && (
-        <div className={styles.emojiPicker}>
-          <EmojiPicker onEmojiSelect={handleEmojiSelect} />
-        </div>
-      )}
     </form>
   );
 }

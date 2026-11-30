@@ -1,14 +1,46 @@
 .commentForm {
-  position: relative;
+  /* position: relative; */
   width: 100%;
-  border-top: 1px solid #dbdbdb;
-}
+  /* box-sizing: border-box; Учитываем padding внутри 100% ширины */
+  border-top: 1px solid var(--color-secondary);
+  padding: 12px 16px;
 
+  margin-top: auto;
+}
 .inputContainer {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 0;
+  gap: 12px;
+  width: 100%;
+}
+
+.emojiWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.emojiPicker {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 12px);
+  z-index: 10;
+}
+.emojiButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* Запрещаем кнопке сжиматься */
+  padding: 0; /* Убираем стандартные отступы кнопки */
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.smileIcon {
+  width: 24px;
+  height: 24px;
+  display: block; /* Убирает лишний строчный отступ снизу */
 }
 
 .input {
@@ -20,29 +52,20 @@
   font-size: 14px;
 }
 
-.emojiButton {
-  border: none;
-  background: none;
-  font-size: 20px;
-  cursor: pointer;
-}
-
 .submitButton {
+  flex-shrink: 0; /* Запрещаем кнопке Send сжиматься */
+  padding: 0;
   border: none;
   background: none;
   color: #0095f6;
   font-weight: 600;
+  font-size: 11px;
+  line-height: 129%;
+  text-align: center;
   cursor: pointer;
 }
 
 .submitButton:disabled {
   opacity: 0.4;
   cursor: default;
-}
-
-.emojiPicker {
-  position: absolute;
-  right: 0;
-  bottom: 55px;
-  z-index: 10;
 }

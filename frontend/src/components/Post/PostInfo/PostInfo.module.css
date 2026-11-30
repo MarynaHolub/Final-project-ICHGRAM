@@ -1,6 +1,16 @@
 .postInfo {
   display: flex;
   flex-direction: column;
-  width: 100%;
+  flex: 1 1 42%;
   min-width: 0;
+  min-height: 0;
 }
+
+@media (max-width: 768px) {
+  .postInfo {
+    width: 100%;
+    flex: none;  
+  }
+}
+
+/* отключает прежнее распределение 42/58 и позволяет блоку занять собственную высоту по содержимому. */

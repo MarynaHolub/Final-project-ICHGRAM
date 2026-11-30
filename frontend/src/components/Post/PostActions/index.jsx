@@ -1,17 +1,13 @@
 import { useDispatch, useSelector } from 'react-redux';
-
 import { likes as mockLikes } from '../../../mock.js';
-
-import {
-  likePost,
-  unlikePost,
-} from '../../../redux/thunks/likeThunks.js';
-
+import { likePost, unlikePost } from '../../../redux/thunks/likeThunks.js';
 import { likesSelectors } from '../../../redux/slices/likeSlice.js';
-
 import styles from './PostActions.module.css';
+import LikeIcon from '../../../assets/icons/like.svg?react';
+import LikeFilledIcon from '../../../assets/icons/like-filled.svg?react';
+import CommentIcon from '../../../assets/icons/comment.svg?react';
 
-function PostActions({ postId }) {
+function PostActions({ postId, createdAt, onCommentClick }) {
   const dispatch = useDispatch();
 
   // Пока текущий пользователь — user1 из mock
@@ -43,26 +39,43 @@ function PostActions({ postId }) {
     }
   };
 
+  // Форматируем дату
+  const date = new Date(createdAt).toLocaleDateString('de-DE');
+
   return (
     <div className={styles.postActions}>
-      <button
-        type="button"
-        className={`${styles.likeButton} ${isLiked ? styles.liked : ''}`}
-        onClick={handleLike}
-        disabled={actionLoading}
-        aria-label={isLiked ? 'Unlike post' : 'Like post'}
-      >
-        {isLiked ? '♥' : '♡'}
-      </button>
+      <div className={styles.postIcons}>
+        <button
+          type="button"
+          // className={`${styles.likeButton} ${isLiked ? styles.liked : ''}`}
+          className={styles.likeButton} 
+          onClick={handleLike}
+          disabled={actionLoading}
+          aria-label={isLiked ? 'Unlike post' : 'Like post'}
+        >
+          {isLiked ? <LikeFilledIcon /> : <LikeIcon />}
+        </button>
+
+        <button
+          type="button"
+          className={styles.commentButton}
+          onClick={onCommentClick}
+          aria-label="Write a comment"
+        >
+          <CommentIcon />
+        </button>
+      </div>
 
       <span className={styles.likesCount}>
         {likesCount} {likesCount === 1 ? 'like' : 'likes'}
       </span>
+
+      {/* Дата публикации */}
+      {date && <span className={styles.postDate}>{date}</span>}
     </div>
   );
 }
 
 export default PostActions;
-
 
 // Важно: мы используем likesSelectors.selectAll, а не создаём массив вручную через map. Это помогает избежать предупреждений React-Redux о нестабильном результате useSelector

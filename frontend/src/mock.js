@@ -71,7 +71,7 @@ export const posts = [
   },
   {
     _id: 'post4',
-    userId: 'user3',
+    userId: 'user2',
     image: 'https://picsum.photos/id/1035/800/800',
 
     description: 'New places, new experiences.',
@@ -80,7 +80,7 @@ export const posts = [
   },
   {
     _id: 'post5',
-    userId: 'user4',
+    userId: 'user2',
     image: 'https://picsum.photos/id/1040/800/800',
 
     description: 'Enjoying the little things.',
@@ -106,8 +106,8 @@ export const comments = [
   },
   {
     _id: 'comment3',
-    postId: 'post2',
-    userId: 'user2',
+    postId: 'post3',
+    userId: 'user3',
     text: 'Beautiful picture!',
     createdAt: '2026-11-22T13:00:00.000Z',
   },

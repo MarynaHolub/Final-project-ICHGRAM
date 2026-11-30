@@ -1,18 +1,16 @@
 import { useDispatch, useSelector } from 'react-redux';
-
 import {
   users as mockUsers,
   commentLikes as mockCommentLikes,
 } from '../../../mock.js';
-
 import {
   likeComment,
   unlikeComment,
 } from '../../../redux/thunks/commentLikeThunks.js';
-
 import { commentLikesSelectors } from '../../../redux/slices/commentLikeSlice.js';
-
 import styles from './PostComment.module.css';
+import HeartIcon from '../../../assets/icons/like-small.svg?react';
+import HeartFilledIcon from '../../../assets/icons/like-small-full.svg?react';
 
 function PostComment({ comment }) {
   const dispatch = useDispatch();
@@ -68,23 +66,31 @@ function PostComment({ comment }) {
 
   return (
     <div className={styles.postComment}>
-      <div className={styles.commentContent}>
-        {/* Автор комментария */}
-        <div className={styles.commentAuthor}>
-          <img
-            src={user.avatar}
-            alt={`${user.username}'s avatar`}
-            className={styles.avatar}
-          />
+      
+      {/* Аватар комментария */}
+      <div className={styles.commentAuthor}>
+        <img
+          src={user.avatar}
+          alt={`${user.username}'s avatar`}
+          className={styles.avatar}
+        />
+      </div>
 
-          <span className={styles.username}>{user.username}</span>
+      <div className={styles.commentContent}>
+        {/* Текст комментария */}
+        <div>
+          <p className={styles.commentText}>
+            <span className={styles.username}>{user.username}</span>
+            {comment.text}
+          </p>
         </div>
 
-        {/* Текст комментария */}
-        <p className={styles.commentText}>{comment.text}</p>
+        <div className={styles.commentDateCount}>
+          {/* Дата комментария */}
+          <span className={styles.commentDate}>{date}</span>
 
-        {/* Дата комментария */}
-        <span className={styles.commentDate}>{date}</span>
+          {likesCount > 0 && <span className={styles.likeCount}>Likes: {likesCount}</span>}
+        </div>
       </div>
 
       {/* Лайк комментария */}
@@ -95,8 +101,8 @@ function PostComment({ comment }) {
         disabled={actionLoading}
         aria-label={isLiked ? 'Unlike comment' : 'Like comment'}
       >
-        <span>{isLiked ? '♥' : '♡'}</span>
-        {likesCount > 0 && <span>{likesCount}</span>}
+        {/* <span>{isLiked ? '♥' : '♡'}</span> */}
+        <span>{isLiked ? <HeartFilledIcon /> : <HeartIcon />}</span>
       </button>
     </div>
   );

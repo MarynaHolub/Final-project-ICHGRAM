@@ -1,7 +1,9 @@
 .imageContainer {
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  max-width: 578px;
+  flex: 1 1 58%;
+
+  min-width: 0;
 }
 
 .image {
@@ -9,4 +11,17 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .imageContainer {
+    width: 100%;
+    max-width: 100%;
+    flex: none;
+  }
+
+  /* .image {
+    height: auto;
+    object-fit: contain;
+  } */
 }

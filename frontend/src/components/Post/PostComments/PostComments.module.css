@@ -1,14 +1,15 @@
 .postComments {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 9px;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  padding: 12px 14px;
 }
 
 .emptyComments {
-  padding: 16px 0;
+  padding: 15px 0;
   color: #8e8e8e;
   font-size: 14px;
 }

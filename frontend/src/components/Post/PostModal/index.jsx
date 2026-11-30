@@ -21,7 +21,7 @@ function PostModal() {
     // stopPropagation(), чтобы клик внутри окна не закрывал ег
     <div className={styles.overlay} onClick={handleClose}>
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-        <button onClick={handleClose}>×</button>
+        <button className={styles.modalButton} onClick={handleClose}>×</button>
 
         <PostCard postId={postId} initialPost={initialPost} />
       </div>
