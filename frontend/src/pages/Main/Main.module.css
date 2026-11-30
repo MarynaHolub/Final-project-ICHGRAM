@@ -1,0 +1,11 @@
+.main {
+  width: 100%;
+}
+
+.feed {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 404px), 404px));
+  justify-content: center;
+  gap: 32px;
+  width: 100%;
+}

@@ -1,0 +1,15 @@
+.description {
+  margin: 8px 0;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 129%;
+  overflow-wrap: anywhere;
+  font-style: italic;
+}
+
+.username {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 129%;
+  margin-right: 6px;
+}

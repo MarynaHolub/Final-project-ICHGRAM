@@ -1,5 +1,6 @@
 .profile {
   display: flex;
+  justify-content: center;
   gap: 86px;
   margin-top: 38px;
 }

@@ -39,7 +39,7 @@ function Sidebar() {
     <div className={styles.sidebar}>
       <div className={styles.container}>
         <NavLink to="/">
-          <img src="/logo.svg" alt="logo" />
+          <img src="/logo.svg" alt="logo" className={styles.logo} />
         </NavLink>
 
         <NavLink to="/home" end onClick={() => setActivePanel(null)}>

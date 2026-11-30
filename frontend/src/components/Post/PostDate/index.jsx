@@ -1,3 +1,4 @@
+import { getTimeAgo } from '../../../utils/getTimeAgo';
 import styles from './PostDate.module.css';
 
 function PostDate({ createdAt }) {
@@ -5,12 +6,7 @@ function PostDate({ createdAt }) {
   if (!createdAt) return null;
 
   // Форматируем дату
-  const date = new Date(createdAt).toLocaleDateString('de-DE', {
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric',
-  });
-
+const date = getTimeAgo(createdAt);
   return <div className={styles.postDate}>{date}</div>;
 }
 

@@ -9,14 +9,22 @@
   gap: 15px;
   align-items: center;
 
-  padding: 0 14px 14px; 
+  padding: 0 14px 14px;
   border-bottom: 1px solid var(--color-secondary);
+}
+.feedHeader {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0;
+  padding-bottom: 12px;
+  border-bottom: none;
 }
 
 .userInfo {
   display: flex;
   align-items: center;
-   gap: 15px;
+  gap: 15px;
 
   padding: 14px 14px 0;
 }
@@ -58,10 +66,10 @@
   font-size: 11px;
   line-height: 129%;
 }
-.userDescDate{
-display: flex;
-flex-direction: column;
-gap: 4px;
+.userDescDate {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 .postDate {
   font-weight: 400;

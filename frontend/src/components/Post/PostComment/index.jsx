@@ -12,7 +12,7 @@ import styles from './PostComment.module.css';
 import HeartIcon from '../../../assets/icons/like-small.svg?react';
 import HeartFilledIcon from '../../../assets/icons/like-small-full.svg?react';
 
-function PostComment({ comment }) {
+function PostComment({ comment, variant = 'modal' }) {
   const dispatch = useDispatch();
 
   // Пока текущий пользователь — user1 из mock
@@ -65,8 +65,12 @@ function PostComment({ comment }) {
   if (!user) return null;
 
   return (
-    <div className={styles.postComment}>
-      
+    // <div className={styles.postComment}>
+    <div
+      className={`${styles.postComment} ${
+        variant === 'feed' ? styles.feedComment : ''
+      }`}
+    >
       {/* Аватар комментария */}
       <div className={styles.commentAuthor}>
         <img
@@ -89,7 +93,9 @@ function PostComment({ comment }) {
           {/* Дата комментария */}
           <span className={styles.commentDate}>{date}</span>
 
-          {likesCount > 0 && <span className={styles.likeCount}>Likes: {likesCount}</span>}
+          {likesCount > 0 && (
+            <span className={styles.likeCount}>Likes: {likesCount}</span>
+          )}
         </div>
       </div>
 

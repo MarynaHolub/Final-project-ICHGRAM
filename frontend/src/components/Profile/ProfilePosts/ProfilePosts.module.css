@@ -1,5 +1,6 @@
 .posts {
   display: grid;
+  justify-content: center;
   /* grid-template-columns: repeat(3, 307px); */
   grid-template-columns: repeat(auto-fill, 307px);
   gap: 4px;
@@ -7,9 +8,15 @@
   margin-top: 74px;
 }
 
+.postImage {
+  max-width: 307px;
+  max-height: 307px;
+  display: block;
+}
+
 .post {
-  display: block; 
-  max-width: 307px; 
-  height: auto; 
-  object-fit: cover; 
+  display: block;
+  max-width: 307px;
+  height: auto;
+  object-fit: cover;
 }

@@ -1,14 +1,11 @@
 import { useDispatch, useSelector } from 'react-redux';
-
 import { users as mockUsers, follows as mockFollows } from '../../../mock.js';
-
 import { followsSelectors } from '../../../redux/slices/followSlice';
 import { followUser } from '../../../redux/thunks/followThunks';
 import PunctIcon from '../../../assets/icons/punct.svg?react';
-
 import styles from './PostHeader.module.css';
 
-function PostHeader({ userId, description, createdAt }) {
+function PostHeader({ userId, description, createdAt, variant = 'modal' }) {
   const dispatch = useDispatch();
 
   // Пока текущий пользователь — user1 из mock
@@ -51,12 +48,16 @@ function PostHeader({ userId, description, createdAt }) {
   // if (!description) return null; // Если у публикации нет описания, компонент ничего не отображает — не будет пустого блока
 
   // Форматируем дату
-  const date = new Date(createdAt).toLocaleDateString('de-DE');
-
+  const date = createdAt ? new Date(createdAt).toLocaleDateString('de-DE') : '';
 
   return (
     <div className={styles.postHeader}>
-      <div className={styles.userHeader}>
+      {/* <div className={styles.userHeader}> */}
+      <div
+        className={`${styles.userHeader} ${
+          variant === 'feed' ? styles.feedHeader : ''
+        }`}
+      >
         <img
           src={user.avatar}
           alt={`${user.username}'s avatar`}
@@ -64,6 +65,12 @@ function PostHeader({ userId, description, createdAt }) {
         />
 
         <p className={styles.username}>{user.username}</p>
+
+        {variant === 'feed' && <PunctIcon className={styles.punctIcon} />}
+
+        {variant === 'feed' && date && (
+          <span className={styles.postDate}>{date}</span>
+        )}
 
         <PunctIcon className={styles.punctIcon} />
 
@@ -79,25 +86,34 @@ function PostHeader({ userId, description, createdAt }) {
         )}
       </div>
 
-      <div className={styles.userInfo}>
+      {/* <div className={styles.userInfo}>
         <img
           src={user.avatar}
           alt={`${user.username}'s avatar`}
           className={styles.avatar}
-        />
+        /> */}
 
-        <div className={styles.userDescDate}>
-          {description && (
-            <p className={styles.postDescription}>
-              <span className={styles.username}>{user.username}</span>{' '}
-              {description}
-            </p>
-          )}
+      {variant === 'modal' && (
+        <div className={styles.userInfo}>
+          <img
+            src={user.avatar}
+            alt={`${user.username}'s avatar`}
+            className={styles.avatar}
+          />
 
-          {/* Дата публикации */}
-          {date && <span className={styles.postDate}>{date}</span>}
+          <div className={styles.userDescDate}>
+            {description && (
+              <p className={styles.postDescription}>
+                <span className={styles.username}>{user.username}</span>{' '}
+                {description}
+              </p>
+            )}
+
+            {/* Дата публикации */}
+            {date && <span className={styles.postDate}>{date}</span>}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

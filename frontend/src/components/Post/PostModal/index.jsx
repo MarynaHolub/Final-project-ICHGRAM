@@ -5,12 +5,13 @@ import styles from './PostModal.module.css';
 // useParams() возвращает объект с параметрами текущего маршрута
 
 function PostModal() {
-  const { postId } = useParams(); //  позволяет сразу достать id из объекта
+  const { id } = useParams(); //  позволяет сразу достать id из объекта
   const location = useLocation();
   const navigate = useNavigate();
 
   // Получаем публикацию из NavLink state
   const initialPost = location.state?.initialPost;
+  const focusComment = location.state?.focusComment;
 
   const handleClose = () => {
     navigate(-1);
@@ -21,9 +22,11 @@ function PostModal() {
     // stopPropagation(), чтобы клик внутри окна не закрывал ег
     <div className={styles.overlay} onClick={handleClose}>
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-        <button className={styles.modalButton} onClick={handleClose}>×</button>
+        <button className={styles.modalButton} onClick={handleClose}>
+          ×
+        </button>
 
-        <PostCard postId={postId} initialPost={initialPost} />
+        <PostCard postId={id} initialPost={initialPost} variant="modal" focusComment={focusComment} />
       </div>
     </div>
   );

@@ -3,11 +3,16 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 3px;
-  padding: 14px;
-  /* padding: 0 14px 14px; */
+  padding: 14px 14px 0;
   border-top: 1px solid var(--color-secondary);
 }
-.postIcons{
+.postFeedActions {
+  /* padding: 0; */
+   padding: 14px 0;
+  /* margin: 10px 0;  */
+  border-top: none;
+}
+.postIcons {
   display: flex;
   gap: 14px;
 }
@@ -43,7 +48,7 @@
   color: var(--color-primary);
 }
 
-.commentButton{
+.commentButton {
   border: none;
   background: none;
   cursor: pointer;

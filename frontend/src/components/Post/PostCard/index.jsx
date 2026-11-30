@@ -8,8 +8,16 @@ import PostImage from '../PostImage';
 import PostInfo from '../PostInfo';
 
 import styles from './PostCard.module.css';
+import PostHeader from '../PostHeader';
+import PostFeedInfo from '../PostFeedInfo';
+// import PostDescription from '../PostDescription';
 
-function PostCard({ postId, initialPost }) {
+function PostCard({
+  postId,
+  initialPost,
+  variant = 'modal',
+  focusComment = false,
+}) {
   const dispatch = useDispatch();
 
   // Ищем публикацию в Redux по ID
@@ -32,10 +40,28 @@ function PostCard({ postId, initialPost }) {
     return <p>Loading...</p>;
   }
 
+  if (variant === 'feed') {
+    return (
+      <article className={styles.feedCard}>
+        <PostHeader
+          userId={post.userId}
+          createdAt={post.createdAt}
+          variant="feed"
+        />
+
+        <PostImage post={post} variant="feed" />
+
+        <PostFeedInfo post={post} />
+
+        {/* <PostDescription userId={post.userId} description={post.description} /> */}
+      </article>
+    );
+  }
+
   return (
     <div className={styles.postCard}>
       <PostImage image={post.image} />
-      <PostInfo post={post} />
+      <PostInfo post={post} focusComment={focusComment} />
     </div>
   );
 }

@@ -4,6 +4,8 @@ import { selectFeedPosts } from '../../redux/selectors/selectorsPost';
 // import { useMemo } from 'react';
 // import { useParams } from 'react-router-dom';
 import { posts } from '../../mock.js';
+import PostCard from '../../components/Post/PostCard/index.jsx';
+// import PostModal from '../../components/Post/PostModal/index.jsx';
 
 // Пока Backend не подключён
 const USE_MOCK_DATA = true;
@@ -21,11 +23,22 @@ function Main() {
   return (
     <div className={styles.main}>
       <div className="container">
-        {fPosts.map((post) => (
+        {/* {fPosts.map((post) => (
           <div key={post._id}>
             <img src={post.image} alt="post" />
           </div>
-        ))}
+        ))} */}
+
+        <div className={styles.feed}>
+          {fPosts.map((post) => (
+            <PostCard
+              key={post._id}
+              postId={post._id}
+              initialPost={post}
+              variant="feed"
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -1,0 +1,23 @@
+.username {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 129%;
+  margin-right: 16px;
+}
+
+.firstComment {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 129%;
+}
+
+.viewAllComments {
+  background: none;
+  border: none;
+
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 129%;
+  color: var(--color-primary);
+  margin-bottom: 37px;
+}

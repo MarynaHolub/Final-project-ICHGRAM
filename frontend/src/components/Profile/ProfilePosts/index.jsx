@@ -17,7 +17,7 @@ function ProfilePosts({ posts }) {
               initialPost: post,
             }}
           >
-            <img src={post.image} alt={post.description} />
+            <img src={post.image} alt={post.description} className={styles.postImage}/>
           </NavLink>
         ))}
       </div>

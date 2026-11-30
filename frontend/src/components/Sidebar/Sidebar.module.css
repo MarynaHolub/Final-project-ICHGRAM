@@ -22,12 +22,13 @@
 .sidebarContent {
   display: flex;
   align-items: center;
-  cursor: pointer
+  cursor: pointer;
 }
 
 .sidebarIcon {
   width: 24px;
   height: 24px;
+  flex-shrink: 0;
 }
 
 .sidebarProfile {
@@ -42,4 +43,38 @@
   border: 2px solid var(--color-secondary);
   border-radius: 50%;
   object-fit: cover;
+
+  flex-shrink: 0;
 }
+
+@media (max-width: 1024px) {
+  .container {
+    width: 72px;
+    padding: 28px 0;
+    align-items: center;
+    gap: 29px;
+  }
+
+  .title,
+  .activeTitle {
+    display: none;
+  }
+
+  .sidebar {
+    width: 80px;
+  }
+  .sidebarContent,
+  .sidebarProfile {
+    justify-content: center;
+  }
+
+  .sidebarProfile {
+    margin-top: 72px;
+  }
+
+  .logo{
+        width: 70px;
+  }
+}
+
+

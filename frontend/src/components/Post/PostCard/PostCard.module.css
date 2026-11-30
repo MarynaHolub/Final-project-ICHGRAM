@@ -10,6 +10,19 @@
   background: #fff;
 }
 
+.feedCard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--color-secondary);
+}
+.postFeedInfo {
+  width: 100%;
+  padding: 12px 0;
+}
+
 /* Планшеты и мобильные устройства */
 @media (max-width: 768px) {
   .postCard {
