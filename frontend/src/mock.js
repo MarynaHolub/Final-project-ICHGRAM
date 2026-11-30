@@ -1,4 +1,3 @@
-
 export const users = [
   {
     _id: 'user1',
@@ -9,8 +8,6 @@ export const users = [
     avatar: 'https://i.pravatar.cc/300?img=47',
     bio: 'Работаю над проектом 🚀 | Web Developer',
     website: 'https://github.com',
-    followers: ['user2', 'user3', 'user4'],
-    following: ['user2', 'user3'],
   },
   {
     _id: 'user2',
@@ -21,8 +18,6 @@ export const users = [
     avatar: 'https://i.pravatar.cc/300?img=44',
     bio: 'Love traveling and photography 📸',
     website: 'https://example.com',
-    followers: ['user1', 'user3'],
-    following: ['user1'],
   },
   {
     _id: 'user3',
@@ -33,8 +28,6 @@ export const users = [
     avatar: 'https://i.pravatar.cc/300?img=12',
     bio: 'Frontend Developer | React enthusiast',
     website: 'https://github.com',
-    followers: ['user1', 'user2'],
-    following: ['user1', 'user2'],
   },
   {
     _id: 'user4',
@@ -45,8 +38,6 @@ export const users = [
     avatar: 'https://i.pravatar.cc/300?img=49',
     bio: 'Art, coffee and everyday moments ☕',
     website: '',
-    followers: ['user1'],
-    following: ['user2'],
   },
 ];
 
@@ -57,7 +48,7 @@ export const posts = [
     image: 'https://picsum.photos/id/1011/800/800',
 
     description: 'Каждый маленький шаг приближает к большой цели.',
-    likes: ['user2', 'user3'],
+
     createdAt: '2026-11-20T10:00:00.000Z',
   },
   {
@@ -66,16 +57,16 @@ export const posts = [
     image: 'https://picsum.photos/id/1015/800/800',
 
     description: 'Вдохновение можно найти повсюду.',
-    likes: ['user2'],
+
     createdAt: '2026-11-22T12:30:00.000Z',
   },
   {
     _id: 'post3',
     userId: 'user2',
     image: 'https://picsum.photos/id/1025/800/800',
-  
+
     description: 'Meet my little friend 🐶',
-    likes: ['user1', 'user3'],
+
     createdAt: '2026-11-21T14:00:00.000Z',
   },
   {
@@ -84,7 +75,7 @@ export const posts = [
     image: 'https://picsum.photos/id/1035/800/800',
 
     description: 'New places, new experiences.',
-    likes: ['user1', 'user2', 'user4'],
+
     createdAt: '2026-11-23T09:15:00.000Z',
   },
   {
@@ -93,7 +84,7 @@ export const posts = [
     image: 'https://picsum.photos/id/1040/800/800',
 
     description: 'Enjoying the little things.',
-    likes: ['user1'],
+
     createdAt: '2026-11-24T16:45:00.000Z',
   },
 ];
@@ -136,3 +127,131 @@ export const comments = [
   },
 ];
 
+export const likes = [
+  {
+    _id: 'like1',
+    userId: 'user2',
+    postId: 'post1',
+    createdAt: '2026-11-20T10:10:00.000Z',
+  },
+  {
+    _id: 'like2',
+    userId: 'user3',
+    postId: 'post1',
+    createdAt: '2026-11-20T10:15:00.000Z',
+  },
+  {
+    _id: 'like3',
+    userId: 'user2',
+    postId: 'post2',
+    createdAt: '2026-11-22T12:45:00.000Z',
+  },
+  {
+    _id: 'like4',
+    userId: 'user1',
+    postId: 'post3',
+    createdAt: '2026-11-21T14:30:00.000Z',
+  },
+  {
+    _id: 'like5',
+    userId: 'user3',
+    postId: 'post3',
+    createdAt: '2026-11-21T14:35:00.000Z',
+  },
+  {
+    _id: 'like6',
+    userId: 'user1',
+    postId: 'post4',
+    createdAt: '2026-11-23T09:30:00.000Z',
+  },
+  {
+    _id: 'like7',
+    userId: 'user2',
+    postId: 'post4',
+    createdAt: '2026-11-23T09:40:00.000Z',
+  },
+  {
+    _id: 'like8',
+    userId: 'user4',
+    postId: 'post4',
+    createdAt: '2026-11-23T09:50:00.000Z',
+  },
+  {
+    _id: 'like9',
+    userId: 'user1',
+    postId: 'post5',
+    createdAt: '2026-11-24T17:00:00.000Z',
+  },
+];
+
+export const commentLikes = [
+  {
+    _id: 'commentLike1',
+    userId: 'user1',
+    commentId: 'comment1',
+    createdAt: '2026-11-20T11:10:00.000Z',
+  },
+  {
+    _id: 'commentLike2',
+    userId: 'user3',
+    commentId: 'comment1',
+    createdAt: '2026-11-20T11:15:00.000Z',
+  },
+  {
+    _id: 'commentLike3',
+    userId: 'user1',
+    commentId: 'comment2',
+    createdAt: '2026-11-20T12:10:00.000Z',
+  },
+  {
+    _id: 'commentLike4',
+    userId: 'user2',
+    commentId: 'comment3',
+    createdAt: '2026-11-22T13:10:00.000Z',
+  },
+  {
+    _id: 'commentLike5',
+    userId: 'user3',
+    commentId: 'comment4',
+    createdAt: '2026-11-21T15:10:00.000Z',
+  },
+];
+
+export const follows = [
+  {
+    _id: 'follow1',
+    followerId: 'user1',
+    followingId: 'user2',
+    createdAt: '2026-11-20T10:00:00.000Z',
+  },
+  {
+    _id: 'follow2',
+    followerId: 'user1',
+    followingId: 'user3',
+    createdAt: '2026-11-20T11:00:00.000Z',
+  },
+  {
+    _id: 'follow3',
+    followerId: 'user2',
+    followingId: 'user1',
+    createdAt: '2026-11-21T10:00:00.000Z',
+  },
+  {
+    _id: 'follow4',
+    followerId: 'user3',
+    followingId: 'user1',
+    createdAt: '2026-11-21T11:00:00.000Z',
+  },
+  {
+    _id: 'follow5',
+    followerId: 'user3',
+    followingId: 'user2',
+    createdAt: '2026-11-22T10:00:00.000Z',
+  },
+  {
+    _id: 'follow6',
+    followerId: 'user4',
+    followingId: 'user2',
+    createdAt: '2026-11-22T11:00:00.000Z',
+  },
+];

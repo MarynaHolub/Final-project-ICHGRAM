@@ -1,0 +1,30 @@
+.postActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 0;
+}
+
+.likeButton {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #262626;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.liked {
+  color: #ed4956;
+}
+
+.likeButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.likesCount {
+  font-size: 14px;
+  font-weight: 600;
+}

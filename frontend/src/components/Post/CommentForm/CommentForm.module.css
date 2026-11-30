@@ -1,0 +1,48 @@
+.commentForm {
+  position: relative;
+  width: 100%;
+  border-top: 1px solid #dbdbdb;
+}
+
+.inputContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+.emojiButton {
+  border: none;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.submitButton {
+  border: none;
+  background: none;
+  color: #0095f6;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submitButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.emojiPicker {
+  position: absolute;
+  right: 0;
+  bottom: 55px;
+  z-index: 10;
+}

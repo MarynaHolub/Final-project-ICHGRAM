@@ -1,13 +1,27 @@
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import PostCard from '../PostCard';
 import styles from './PostModal.module.css';
 
-function PostModal({ postId, initialPost, onClose }) {
+// useParams() возвращает объект с параметрами текущего маршрута
+
+function PostModal() {
+  const { postId } = useParams(); //  позволяет сразу достать id из объекта
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Получаем публикацию из NavLink state
+  const initialPost = location.state?.initialPost;
+
+  const handleClose = () => {
+    navigate(-1);
+  };
+
   return (
     // Закрытие окна при клике на затемнённую область.
     // stopPropagation(), чтобы клик внутри окна не закрывал ег
-    <div className={styles.overlay} onClick={onClose}>
+    <div className={styles.overlay} onClick={handleClose}>
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-        <button onClick={onClose}>×</button>
+        <button onClick={handleClose}>×</button>
 
         <PostCard postId={postId} initialPost={initialPost} />
       </div>
@@ -16,3 +30,4 @@ function PostModal({ postId, initialPost, onClose }) {
 }
 
 export default PostModal;
+// NavLink передаёт ID через URL, Route определяет имя параметра (:id), а useParams() извлекает его в компоненте

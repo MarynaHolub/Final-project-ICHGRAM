@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import './App.css';
 import Layout from './components/Layout';
 import Main from './pages/Main';
@@ -16,12 +16,15 @@ import PublicRoute from './components/PublicRoute';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import EditProfile from './pages/EditProfile';
-import PostCard from './components/Post/PostCard';
+import PostModal from './components/Post/PostModal';
 
 function App() {
+
+  const location = useLocation();
+  const backgroundLocation = location.state?.backgroundLocation
   return (
     <div className="app">
-      <Routes>
+      <Routes location={backgroundLocation || location}>
         {/* <Route path="/" element={<RouteRedirect />} /> */}
 
         <Route element={<PublicRoute />}>
@@ -43,10 +46,16 @@ function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/edit" element={<EditProfile />} />
             <Route path="/profile/:id" element={<Profile />} />
-            <Route path="/post/:id" element={<PostCard />} />
+            
           </Route>
         </Route>
       </Routes>
+
+      {backgroundLocation && (
+        <Routes>
+          <Route path="/post/:id" element={<PostModal />} />
+        </Routes>
+      )}
     </div>
   );
 }

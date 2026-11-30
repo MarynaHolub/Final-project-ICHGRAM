@@ -1,0 +1,149 @@
+/* .postComment {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.commentContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.commentAuthor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.username {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.commentText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.commentDate {
+  color: #8e8e8e;
+  font-size: 11px;
+}
+
+.likeButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: none;
+  color: #8e8e8e;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.likeButton span:first-child {
+  font-size: 16px;
+}
+
+.liked {
+  color: #ed4956;
+}
+
+.likeButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+} */
+
+
+
+.postComment {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.commentContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.commentAuthor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.username {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.commentText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.commentDate {
+  color: #8e8e8e;
+  font-size: 11px;
+}
+
+.likeButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+  padding: 2px 4px;
+  border: none;
+  background: transparent;
+  color: #8e8e8e;
+  cursor: pointer;
+}
+
+.likeButton span:first-child {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.likeButton span:last-child {
+  font-size: 10px;
+}
+
+.liked {
+  color: #ed4956;
+}
+
+.likeButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
