@@ -5,7 +5,7 @@ import Main from './pages/Main';
 import Search from './pages/Search';
 import Explore from './pages/Explore';
 import Messages from './pages/Messages';
-import Notifications from './pages/Notifications';
+// import Notifications from './pages/Notifications';
 import Create from './pages/Create';
 import Profile from './pages/Profile';
 import Login from './pages/LogIn';
@@ -41,7 +41,7 @@ function App() {
             <Route path="/search" element={<Search />} />
             <Route path="/explore" element={<Explore />} />
             <Route path="/messages" element={<Messages />} />
-            <Route path="/notifications" element={<Notifications />} />
+            {/* <Route path="/notifications" element={<Notifications />} /> */}
             <Route path="/create" element={<Create />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/edit" element={<EditProfile />} />

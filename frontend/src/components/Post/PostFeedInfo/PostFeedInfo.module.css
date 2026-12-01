@@ -1,8 +1,22 @@
+.firstComment{
+  display: flex;
+  align-items: center;
+}
+
 .username {
   font-weight: 400;
   font-size: 12px;
-  line-height: 129%;
-  margin-right: 16px;
+  /* line-height: 129%; */
+  padding-right: 16px;
+ 
+}
+.separator {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  background-color: #000;
+  margin-right: 4px;
+  vertical-align: middle;
 }
 
 .firstComment {
@@ -20,4 +34,5 @@
   line-height: 129%;
   color: var(--color-primary);
   margin-bottom: 37px;
+  cursor: pointer;
 }

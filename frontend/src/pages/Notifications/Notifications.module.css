@@ -1,0 +1,24 @@
+/* .notifications {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding-top: 20px;
+}
+
+.title {
+  margin-bottom: 16px;
+font-weight: 700;
+font-size: 24px;
+line-height: 125%;
+}
+
+.notificationList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty {
+  color: #8e8e8e;
+  font-size: 14px;
+} */

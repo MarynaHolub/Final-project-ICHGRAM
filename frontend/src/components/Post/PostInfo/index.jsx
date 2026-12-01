@@ -42,7 +42,7 @@ function PostInfo({ post, focusComment = false  }) {
         }}
       />
 
-      <PostDate createdAt={post.createdAt} />
+      <span className={styles.postDate}><PostDate createdAt={post.createdAt} /></span>
 
       <CommentForm postId={post._id} inputRef={commentInputRef} />
     </div>

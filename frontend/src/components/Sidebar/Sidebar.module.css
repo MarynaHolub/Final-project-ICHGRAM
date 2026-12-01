@@ -1,3 +1,9 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
 .container {
   padding: 28px 25px;
   display: flex;
@@ -72,9 +78,7 @@
     margin-top: 72px;
   }
 
-  .logo{
-        width: 70px;
+  .logo {
+    width: 70px;
   }
 }
-
-

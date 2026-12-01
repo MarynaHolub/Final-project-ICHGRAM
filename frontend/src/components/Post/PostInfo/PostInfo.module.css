@@ -6,10 +6,14 @@
   min-height: 0;
 }
 
+.postDate {
+  padding: 3px 14px 14px;
+}
+
 @media (max-width: 768px) {
   .postInfo {
     width: 100%;
-    flex: none;  
+    flex: none;
   }
 }
 

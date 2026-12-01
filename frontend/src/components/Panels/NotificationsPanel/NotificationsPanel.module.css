@@ -1,0 +1,34 @@
+.notifications {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding-top: 20px;
+}
+.list {
+  margin-bottom: 16px;
+}
+.title {
+  margin: 16px 24px;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 125%;
+}
+
+.sectionTitle {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 125%;
+  margin: 16px 24px;
+}
+
+.notificationList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty {
+  color: var(--color-primary);
+  font-size: 14px;
+  padding: 24px;
+}

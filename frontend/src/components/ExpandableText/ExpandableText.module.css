@@ -1,0 +1,14 @@
+.container {
+  overflow-wrap: anywhere;
+}
+
+.moreButton {
+  border: none;
+  background: none;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 129%;
+  color: var(--color-primary);
+  cursor: pointer;
+ 
+}

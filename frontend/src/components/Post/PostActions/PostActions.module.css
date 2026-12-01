@@ -5,10 +5,11 @@
   gap: 3px;
   padding: 14px 14px 0;
   border-top: 1px solid var(--color-secondary);
+ 
 }
 .postFeedActions {
   /* padding: 0; */
-   padding: 14px 0;
+  padding: 14px 0 8px;
   /* margin: 10px 0;  */
   border-top: none;
 }
@@ -25,10 +26,6 @@
   cursor: pointer;
 }
 
-/* .liked {
-  color: #ed4956;
-} */
-
 .likeButton:disabled {
   opacity: 0.5;
   cursor: default;
@@ -40,13 +37,6 @@
   line-height: 129%;
 }
 
-.postDate {
-  font-weight: 400;
-  font-size: 10px;
-  line-height: 133%;
-  letter-spacing: 0.02em;
-  color: var(--color-primary);
-}
 
 .commentButton {
   border: none;

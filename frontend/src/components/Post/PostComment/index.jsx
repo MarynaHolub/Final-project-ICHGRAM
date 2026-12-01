@@ -11,6 +11,7 @@ import { commentLikesSelectors } from '../../../redux/slices/commentLikeSlice.js
 import styles from './PostComment.module.css';
 import HeartIcon from '../../../assets/icons/like-small.svg?react';
 import HeartFilledIcon from '../../../assets/icons/like-small-full.svg?react';
+import { getTimeAgo } from '../../../utils/getTimeAgo.js';
 
 function PostComment({ comment, variant = 'modal' }) {
   const dispatch = useDispatch();
@@ -58,9 +59,7 @@ function PostComment({ comment, variant = 'modal' }) {
   };
 
   // Форматируем дату
-  const date = comment.createdAt
-    ? new Date(comment.createdAt).toLocaleDateString('de-DE')
-    : '';
+  const date = getTimeAgo(comment.createdAt);
 
   if (!user) return null;
 

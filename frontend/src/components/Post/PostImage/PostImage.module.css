@@ -1,9 +1,9 @@
 .imageContainer {
   width: 100%;
   max-width: 578px;
-  flex: 1 1 58%;
-
-  min-width: 0;
+  /* flex: 1 1 58%; */
+    min-width: 0;  
+  /* разрешает сжиматься до любого размера */
 }
 
 .image {

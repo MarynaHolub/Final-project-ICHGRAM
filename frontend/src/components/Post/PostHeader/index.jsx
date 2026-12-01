@@ -4,6 +4,8 @@ import { followsSelectors } from '../../../redux/slices/followSlice';
 import { followUser } from '../../../redux/thunks/followThunks';
 import PunctIcon from '../../../assets/icons/punct.svg?react';
 import styles from './PostHeader.module.css';
+// import { getTimeAgo } from '../../../utils/getTimeAgo.js';
+import PostDate from '../PostDate/index.jsx';
 
 function PostHeader({ userId, description, createdAt, variant = 'modal' }) {
   const dispatch = useDispatch();
@@ -48,7 +50,7 @@ function PostHeader({ userId, description, createdAt, variant = 'modal' }) {
   // if (!description) return null; // Если у публикации нет описания, компонент ничего не отображает — не будет пустого блока
 
   // Форматируем дату
-  const date = createdAt ? new Date(createdAt).toLocaleDateString('de-DE') : '';
+  // const date = getTimeAgo(createdAt);
 
   return (
     <div className={styles.postHeader}>
@@ -68,9 +70,11 @@ function PostHeader({ userId, description, createdAt, variant = 'modal' }) {
 
         {variant === 'feed' && <PunctIcon className={styles.punctIcon} />}
 
-        {variant === 'feed' && date && (
+        {/* {variant === 'feed' && date && (
           <span className={styles.postDate}>{date}</span>
-        )}
+        )} */}
+        
+        {variant === 'feed' && createdAt && <PostDate createdAt={createdAt} />}
 
         <PunctIcon className={styles.punctIcon} />
 
@@ -104,13 +108,15 @@ function PostHeader({ userId, description, createdAt, variant = 'modal' }) {
           <div className={styles.userDescDate}>
             {description && (
               <p className={styles.postDescription}>
-                <span className={styles.username}>{user.username}</span>{' '}
+                <span className={styles.username}>{user.username}</span>
                 {description}
               </p>
             )}
 
             {/* Дата публикации */}
-            {date && <span className={styles.postDate}>{date}</span>}
+            {/* {date && <span className={styles.postDate}>{date}</span>} */}
+
+            {createdAt && <PostDate createdAt={createdAt} />}
           </div>
         </div>
       )}

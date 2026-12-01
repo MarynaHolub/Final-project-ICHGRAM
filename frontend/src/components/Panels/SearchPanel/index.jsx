@@ -1,21 +1,22 @@
 import { useState } from 'react';
-import styles from '../../../styles/Panel.module.css';
+import panelStyles from '../Panel.module.css';
+import styles from './SearchPanel.module.css'
 
 function SearchPanel({ isOpen, onClose }) {
   const [searchedWord, setSearchedWord] = useState('');
 
   return (
-    <>
+    <div>
       {isOpen && (
         <div
-          className={styles.overlay}
+          className={panelStyles.overlay}
           onClick={onClose}
         />
       )}
 
       <div
-        className={`${styles.panel} ${
-          isOpen ? styles.open : ''
+        className={`${panelStyles.panel} ${
+          isOpen ? panelStyles.open : ''
         }`}
       >
         <p className={styles.title}>Search</p>
@@ -32,7 +33,7 @@ function SearchPanel({ isOpen, onClose }) {
 
         {/* здесь будут все найденные */}
       </div>
-    </>
+    </div>
   );
 }
 

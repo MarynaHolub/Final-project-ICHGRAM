@@ -13,7 +13,7 @@ function PostDescription({ userId, description }) {
 
   return (
     <p className={styles.description}>
-      <span className={styles.username}>{user.username}</span>{' '}
+      <span className={styles.username}>{user.username}</span>
       {description}
     </p>
   );

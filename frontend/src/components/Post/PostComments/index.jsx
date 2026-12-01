@@ -18,7 +18,7 @@ function PostComments({ postId }) {
     : mockComments.filter((comment) => comment.postId === postId);
 
   if (!comments.length) {
-    return <div className={styles.emptyComments}>No comments yet.</div>;
+    return <div className={styles.emptyComments}>No comments yet</div>;
   }
 
   return (

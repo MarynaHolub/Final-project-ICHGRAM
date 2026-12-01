@@ -8,6 +8,7 @@ import PostActions from '../PostActions';
 import PostDescription from '../PostDescription';
 
 import styles from './PostFeedInfo.module.css';
+import ExpandableText from '../../ExpandableText/index.jsx';
 
 function PostFeedInfo({ post }) {
   const navigate = useNavigate();
@@ -47,24 +48,17 @@ function PostFeedInfo({ post }) {
 
   return (
     <div className={styles.postFeedInfo}>
-      <PostActions
-        postId={post._id}
-        onCommentClick={handleCommentClick}
-      />
+      <PostActions postId={post._id} onCommentClick={handleCommentClick} />
 
-      <PostDescription
-        userId={post.userId}
-        description={post.description}
-      />
+      <PostDescription userId={post.userId} description={post.description} />
 
       {/* Первый комментарий */}
       {firstComment && commentAuthor && (
-        <p className={styles.firstComment}>
-          <span className={styles.username}>
-            {commentAuthor.username}
-          </span>
-          {firstComment.text}
-        </p>
+        <div className={styles.firstComment}>
+          <span className={styles.username}>{commentAuthor.username}</span>
+          <span className={styles.separator}></span>
+          <ExpandableText text={firstComment.text} maxLength="1" />
+        </div>
       )}
 
       {/* Все комментарии */}

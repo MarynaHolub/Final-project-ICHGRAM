@@ -5,6 +5,7 @@ import { selectFeedPosts } from '../../redux/selectors/selectorsPost';
 // import { useParams } from 'react-router-dom';
 import { posts } from '../../mock.js';
 import PostCard from '../../components/Post/PostCard/index.jsx';
+import ConfirmIcon from '../../components/Post/ConfirmIcon/index.jsx';
 // import PostModal from '../../components/Post/PostModal/index.jsx';
 
 // Пока Backend не подключён
@@ -39,6 +40,8 @@ function Main() {
             />
           ))}
         </div>
+
+        <ConfirmIcon />
       </div>
     </div>
   );

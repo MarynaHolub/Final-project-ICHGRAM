@@ -9,7 +9,14 @@
 }
 
 .emptyComments {
-  padding: 15px 0;
+  padding: 15px;
+  /* padding-bottom: 200px; */
   color: #8e8e8e;
-  font-size: 14px;
+  font-size: 11px;
+
+  flex: 1;
+  overflow-y: auto;   
+  /* если содержимое не помещается, появляется вертикальная прокрутка.Если всё помещается, прокрутки нет. */
+  min-height: 0;
+  /* разрешает элементу становиться меньше высоты его содержимого */
 }

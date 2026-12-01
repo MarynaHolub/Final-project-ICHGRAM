@@ -1,5 +1,5 @@
 .description {
-  margin: 8px 0;
+  margin: 0 0 16px;
   font-weight: 400;
   font-size: 12px;
   line-height: 129%;
@@ -12,4 +12,5 @@
   font-size: 12px;
   line-height: 129%;
   margin-right: 6px;
+  font-style: normal;
 }

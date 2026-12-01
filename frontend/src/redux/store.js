@@ -6,6 +6,7 @@ import followReducer from './slices/followSlice';
 import commentReducer from './slices/commentSlice';
 import likeReducer from './slices/likeSlice';
 import commentLikeReducer from './slices/commentLikeSlice';
+import notificationReducer from './slices/notificationSlice';
 
 const store = configureStore({
   reducer: {
@@ -16,6 +17,7 @@ const store = configureStore({
     likes: likeReducer,
     commentLikes: commentLikeReducer,
     follows: followReducer,
+    notifications: notificationReducer,
   },
 });
 

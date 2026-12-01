@@ -255,3 +255,36 @@ export const follows = [
     createdAt: '2026-11-22T11:00:00.000Z',
   },
 ];
+
+export const notifications = [
+  {
+    _id: 'notification1',
+    recipientId: 'user1',
+    senderId: 'user2',
+    type: 'like',
+    postId: 'post1',
+    commentId: null,
+    isRead: false,
+    createdAt: '2026-12-01T17:30:00.000Z',
+  },
+  {
+    _id: 'notification2',
+    recipientId: 'user1',
+    senderId: 'user3',
+    type: 'comment',
+    postId: 'post2',
+    commentId: 'comment1',
+    isRead: false,
+    createdAt: '2026-12-01T16:30:00.000Z',
+  },
+  {
+    _id: 'notification3',
+    recipientId: 'user1',
+    senderId: 'user4',
+    type: 'follow',
+    postId: null,
+    commentId: null,
+    isRead: true,
+    createdAt: '2026-12-01T15:30:00.000Z',
+  },
+];

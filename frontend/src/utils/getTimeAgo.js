@@ -13,11 +13,11 @@ export const getTimeAgo = (createdAt) => {
     (now.getMonth() - date.getMonth());
 
   if (minutes < 1) return 'just now';
-  if (minutes < 60) return `${minutes}m ago`;
-  if (hours < 24) return `${hours}h ago`;
-  if (days < 7) return `${days}d ago`;
-  if (weeks < 4) return `${weeks}w ago`;
-  if (months < 12) return `${months}mo ago`;
+  if (minutes < 60) return `${minutes} min`;
+  if (hours < 24) return `${hours} h`;
+  if (days < 7) return `${days} day`;
+  if (weeks < 4) return `${weeks} wek`;
+  if (months < 12) return `${months} mo`;
 
-  return `${Math.floor(months / 12)}y ago`;
+  return `${Math.floor(months / 12)} y`;
 };
