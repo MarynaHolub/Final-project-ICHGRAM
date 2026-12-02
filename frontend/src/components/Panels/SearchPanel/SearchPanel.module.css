@@ -1,0 +1,89 @@
+.searchPanel {
+  padding: 16px 24px;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.title {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 125%;
+  margin-bottom: 39px;
+}
+.titleRecent {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 125%;
+  margin: 46px 8px 26px;
+}
+.input {
+  border-radius: 8px;
+    width: 100%;
+ 
+  height: 40px;
+  border: none;
+  background: #efefef;
+  padding: 10px;
+
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--color-primary);
+  
+}
+
+.inputWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.clearButton {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  padding: 0;
+
+  font-size: 20px;
+  line-height: 1;
+  color:  #efefef;
+  cursor: pointer;
+}
+
+.clearButton:hover {
+  color: #3d3b3b;
+}
+.userItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--color-secondary);
+  object-fit: cover;
+}
+
+.userInfo p {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 129%;
+}
+
+.userInfo span {
+  font-size: 12px;
+  color: #8e8e8e;
+}

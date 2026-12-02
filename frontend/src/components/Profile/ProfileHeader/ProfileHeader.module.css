@@ -25,6 +25,7 @@
   display: flex;
   /* gap: 20px; */
   align-items: center;
+  justify-content: center;
 }
 .username {
   font-weight: 400;
@@ -89,4 +90,34 @@
   font-size: 14px;
   line-height: 129%;
   color: #00376b;
+}
+
+@media (max-width: 768px) {
+  .profile {
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .avatar {
+    display: block;
+    margin: 0 auto;
+  }
+  .counts {
+    flex-direction: column;
+
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .editOrMessageBtn {
+    padding: 7px 42px;
+    margin-left: 0;
+  }
 }

@@ -29,3 +29,16 @@
   margin-bottom: 61px;
   text-align: center;
 }
+
+@media (max-width: 768px){
+  .nav{
+    /* flex-direction: column;
+    gap: 6px; */
+    display: none;
+  }
+  .copyright{
+    /* margin-top: 8px;
+    margin-bottom: 8px; */
+        display: none;
+  }
+}

@@ -22,6 +22,7 @@
 
 @media (max-width: 1024px) {
   .sidebar {
-    width: auto;
+    /* width: auto; */
+    width: 76px;
   }
 }

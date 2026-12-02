@@ -39,6 +39,26 @@ export const users = [
     bio: 'Art, coffee and everyday moments ☕',
     website: '',
   },
+  {
+  _id: 'user5',
+  name: 'Emma Wilson',
+  username: 'emma_wilson',
+  email: 'emma@example.com',
+  password: 'password123',
+  avatar: 'https://i.pravatar.cc/300?img=32',
+  bio: 'Travel, nature and photography 🌿',
+  website: 'https://example.com',
+},
+{
+  _id: 'user6',
+  name: 'Daniel Brown',
+  username: 'daniel_brown',
+  email: 'daniel@example.com',
+  password: 'password123',
+  avatar: 'https://i.pravatar.cc/300?img=11',
+  bio: 'Living creatively ✨',
+  website: 'https://example.com',
+},
 ];
 
 export const posts = [
@@ -87,6 +107,76 @@ export const posts = [
 
     createdAt: '2026-11-24T16:45:00.000Z',
   },
+  {
+  _id: 'post6',
+  userId: 'user4',
+  image: 'https://picsum.photos/id/1062/800/800',
+  description: 'Enjoying a beautiful day! ☀️',
+  createdAt: '2026-11-25T10:00:00.000Z',
+},
+{
+  _id: 'post7',
+  userId: 'user4',
+  image: 'https://picsum.photos/id/1016/800/800',
+  description: 'Beautiful nature 🌿',
+  createdAt: '2026-11-25T10:00:00.000Z',
+},
+{
+  _id: 'post8',
+  userId: 'user4',
+  image: 'https://picsum.photos/id/1018/800/800',
+  description: 'A little adventure 🏔️',
+  createdAt: '2026-11-26T11:00:00.000Z',
+},
+{
+  _id: 'post9',
+  userId: 'user5',
+  image: 'https://picsum.photos/id/1019/800/800',
+  description: 'Morning in the mountains',
+  createdAt: '2026-11-26T12:00:00.000Z',
+},
+{
+  _id: 'post10',
+  userId: 'user5',
+  image: 'https://picsum.photos/id/1020/800/800',
+  description: 'Summer memories ☀️',
+  createdAt: '2026-11-27T09:00:00.000Z',
+},
+{
+  _id: 'post11',
+  userId: 'user5',
+  image: 'https://picsum.photos/id/1021/800/800',
+  description: 'Exploring new places',
+  createdAt: '2026-11-27T14:00:00.000Z',
+},
+{
+  _id: 'post12',
+  userId: 'user6',
+  image: 'https://picsum.photos/id/1022/800/800',
+  description: 'Simple moments',
+  createdAt: '2026-11-28T10:00:00.000Z',
+},
+{
+  _id: 'post13',
+  userId: 'user6',
+  image: 'https://picsum.photos/id/1023/800/800',
+  description: 'Weekend inspiration',
+  createdAt: '2026-11-28T15:00:00.000Z',
+},
+{
+  _id: 'post14',
+  userId: 'user6',
+  image: 'https://picsum.photos/id/1024/800/800',
+  description: 'Nature is amazing 🌲',
+  createdAt: '2026-11-29T12:00:00.000Z',
+},
+{
+  _id: 'post15',
+  userId: 'user4',
+  image: 'https://picsum.photos/id/1026/800/800',
+  description: 'Another beautiful day',
+  createdAt: '2026-11-30T10:00:00.000Z',
+},
 ];
 
 export const comments = [

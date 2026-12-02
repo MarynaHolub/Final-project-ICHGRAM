@@ -4,7 +4,7 @@
 
 .feed {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 404px), 404px));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 404px));
   justify-content: center;
   gap: 32px;
   width: 100%;

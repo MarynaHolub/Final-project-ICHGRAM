@@ -34,9 +34,15 @@
   left: 245px;
   bottom: 158px;
   width: calc(100% - 245px);
- 
 
   background: rgba(0, 0, 0, 0.35);
 
   z-index: 99;
+}
+
+@media (max-width: 1024px) {
+  .panel {
+    left: 76px;
+    width: 220px;
+  }
 }

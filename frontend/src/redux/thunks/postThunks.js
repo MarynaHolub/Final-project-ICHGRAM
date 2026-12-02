@@ -1,6 +1,7 @@
 // import axios from 'axios';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { posts } from '../../mock';
+import { shuffleArray } from '../../utils/shuffleArray';
 
 // Временно имитируем авторизованного пользователя
 const currentUserId = 'user1';
@@ -29,18 +30,51 @@ export const fetchFeedPosts = createAsyncThunk(
 );
 
 // Получить публикации пользователей, на которых текущий пользователь не подписан
+// export const fetchExplorePosts = createAsyncThunk(
+//   'posts/fetchExplorePosts',
+//   async (_, thunkAPI) => {
+//     try {
+//       // const response = await axios.get('/api/posts/explore');
+//       // return response.data;
+
+//       const explorePosts = posts.filter(
+//         (post) =>
+//           post.userId !== currentUserId && !followingIds.includes(post.userId),
+//       );
+//       return explorePosts;
+//     } catch (error) {
+//       return thunkAPI.rejectWithValue(
+//         error.response?.data?.message || error.message,
+//       );
+//     }
+//   },
+// );
+
+// Получить публикации пользователей, на которых текущий пользователь не подписан
 export const fetchExplorePosts = createAsyncThunk(
   'posts/fetchExplorePosts',
   async (_, thunkAPI) => {
     try {
+      // Позже:
       // const response = await axios.get('/api/posts/explore');
       // return response.data;
 
+      // Получаем текущее состояние Redux
+      const state = thunkAPI.getState();
+
+      // Получаем подписки текущего пользователя
+      const followingIds = Object.values(state.follows.entities)
+        .filter((follow) => follow?.followerId === currentUserId)
+        .map((follow) => follow.followingId);
+
+      // Исключаем собственные публикации и публикации подписок
       const explorePosts = posts.filter(
         (post) =>
           post.userId !== currentUserId && !followingIds.includes(post.userId),
       );
-      return explorePosts;
+
+      // Перемешиваем публикации
+      return shuffleArray(explorePosts);
     } catch (error) {
       return thunkAPI.rejectWithValue(
         error.response?.data?.message || error.message,

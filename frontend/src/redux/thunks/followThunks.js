@@ -1,4 +1,3 @@
-
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { follows } from '../../mock';
 
@@ -34,17 +33,15 @@ export const followUser = createAsyncThunk(
 
       // Не разрешаем подписываться на самого себя
       if (followingId === currentUserId) {
-        return thunkAPI.rejectWithValue(
-          'Нельзя подписаться на самого себя',
-        );
+        return thunkAPI.rejectWithValue('Нельзя подписаться на самого себя');
       }
 
       // Проверяем существующую подписку
       const state = thunkAPI.getState();
 
-      const existingFollow = state.follows.follows.find(
+      const existingFollow = Object.values(state.follows.entities).find(
         (follow) =>
-          follow.followerId === currentUserId &&
+          follow?.followerId === currentUserId &&
           follow.followingId === followingId,
       );
 

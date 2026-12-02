@@ -78,7 +78,7 @@ function ProfileHeader({ user, countPosts, isOwner = true }) {
                 Edit profile
               </NavLink>
             ) : (
-              <div>
+              <div className={styles.buttons}>
                 <button
                   type="button"
                   className={styles.followBtn}
