@@ -26,9 +26,7 @@ function PostInfo({ post, focusComment = false  }) {
   return (
     <div className={styles.postInfo}>
       <PostHeader userId={post.userId} description={post.description} createdAt={post.createdAt} />
-
       <PostComments postId={post._id} />
-
       <PostActions
         postId={post._id}
         variant='feed'
@@ -43,7 +41,6 @@ function PostInfo({ post, focusComment = false  }) {
       />
 
       <span className={styles.postDate}><PostDate createdAt={post.createdAt} /></span>
-
       <CommentForm postId={post._id} inputRef={commentInputRef} />
     </div>
   );

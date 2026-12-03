@@ -1,0 +1,40 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 50%);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.actionButton,
+.deleteButton {
+  padding: 16px;
+  border: none;
+  border-bottom: 1px solid #dbdbdb;
+  background: transparent;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 150%;
+  text-align: center;
+  cursor: pointer;
+}
+
+.deleteButton {
+  color: #ed4956;
+  font-weight: 700;
+}
+
+.actionButton:last-child {
+  border-bottom: none;
+}

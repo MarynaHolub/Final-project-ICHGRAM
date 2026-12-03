@@ -48,12 +48,8 @@ function PostCard({
           createdAt={post.createdAt}
           variant="feed"
         />
-
         <PostImage post={post} variant="feed" />
-
         <PostFeedInfo post={post} />
-
-        {/* <PostDescription userId={post.userId} description={post.description} /> */}
       </article>
     );
   }

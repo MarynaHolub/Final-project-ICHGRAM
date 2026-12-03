@@ -22,9 +22,9 @@ function PostModal() {
     // stopPropagation(), чтобы клик внутри окна не закрывал ег
     <div className={styles.overlay} onClick={handleClose}>
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-        <button className={styles.modalButton} onClick={handleClose}>
+        {/* <button className={styles.modalButton} onClick={handleClose}>
           ×
-        </button>
+        </button> */}
 
         <PostCard postId={id} initialPost={initialPost} variant="modal" focusComment={focusComment} />
       </div>

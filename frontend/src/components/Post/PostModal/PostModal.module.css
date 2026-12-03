@@ -24,7 +24,7 @@
   overflow: auto;
 }
 
-.modalButton {
+/* .modalButton {
   position: absolute;
   top: 12px;
   right: 12px;
@@ -45,7 +45,7 @@
  
   font-size: 28px;
   cursor: pointer;
-}
+} */
 
 @media (max-width: 768px) {
   .modal {
