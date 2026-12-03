@@ -1,7 +1,10 @@
+import { useSelector } from 'react-redux';
 import { Navigate, Outlet } from 'react-router-dom';
 
 function PrivateRoute() {
-  const isAuthenticated = false; // пока условно
+    const isAuthenticated = useSelector(
+    (state) => state.auth.isAuthenticated,
+  );
 
   return isAuthenticated
     ? <Outlet />

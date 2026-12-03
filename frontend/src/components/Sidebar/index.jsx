@@ -16,6 +16,9 @@ import defaultIcon from '../../assets/icons/default-icon.svg';
 import { useState } from 'react';
 import SearchPanel from '../Panels/SearchPanel';
 import NotificationsPanel from '../Panels/NotificationsPanel';
+import { useDispatch } from 'react-redux';
+import { logout } from '../../redux/slices/authSlice';
+import logOutIcon from '../../assets/icons/logout.svg'
 
 function Sidebar() {
   const [activePanel, setActivePanel] = useState(null);
@@ -36,13 +39,18 @@ function Sidebar() {
   const handleCreateClick = () => {
     setActivePanel(null);
 
-    // console.log('Location before navigate:', location);
-
     navigate('/create', {
       state: {
         backgroundLocation: location,
       },
     });
+  };
+
+  const dispatch = useDispatch();
+
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate('/login', { replace: true });
   };
 
   return (
@@ -219,6 +227,11 @@ function Sidebar() {
             </div>
           )}
         </NavLink>
+
+        <button onClick={handleLogout} className={styles.logOutIcon}>
+          <img src={logOutIcon} alt="logout" />
+          <span>Log out</span>
+        </button>
       </div>
 
       <SearchPanel

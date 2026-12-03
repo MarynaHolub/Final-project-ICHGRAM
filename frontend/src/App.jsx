@@ -18,6 +18,7 @@ import ResetPassword from './pages/ResetPassword';
 import EditProfile from './pages/EditProfile';
 import PostModal from './components/Post/PostModal';
 import CreatePostModal from './components/Post/CreatePostModal';
+// import NotFound from './pages/NotFound/NotFound';
 
 function App() {
   const location = useLocation();
@@ -38,16 +39,14 @@ function App() {
           <Route element={<Layout />}> */}
           <Route path="/" element={<Layout />}>
             <Route path="/home" element={<Main />} />
-
             <Route path="/explore" element={<Explore />} />
             <Route path="/messages" element={<Messages />} />
-
-            {/* <Route path="/create" element={<Create />} /> */}
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/edit" element={<EditProfile />} />
             <Route path="/profile/:id" element={<Profile />} />
           </Route>
         </Route>
+        {/* <Route path="*" element={<NotFound />} /> */}
       </Routes>
 
       {backgroundLocation && (

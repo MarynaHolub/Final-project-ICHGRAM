@@ -1,11 +1,10 @@
+import { useSelector } from 'react-redux';
 import { Navigate, Outlet } from 'react-router-dom';
 
 function PublicRoute() {
-  const isAuthenticated = false; // пока условно
+  const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
 
-  return isAuthenticated
-    ? <Navigate to="/home" replace />
-    : <Outlet />;  // Место для дочернего компонента
+  return isAuthenticated ? <Navigate to="/home" replace /> : <Outlet />; // Место для дочернего компонента
 }
 
 export default PublicRoute;

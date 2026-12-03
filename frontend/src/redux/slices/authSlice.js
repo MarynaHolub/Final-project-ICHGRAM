@@ -20,6 +20,7 @@ const authSlice = createSlice({
         ...action.payload,
       };
     },
+    logout: () => initialState,
   },
 
   extraReducers: (builder) => {
@@ -84,7 +85,7 @@ const authSlice = createSlice({
   },
 });
 
-export const { updateUser } = authSlice.actions;  // updateUser — синхронный reducer
+export const { updateUser, logout } = authSlice.actions;  // updateUser — синхронный reducer
 
 export default authSlice.reducer;
 
