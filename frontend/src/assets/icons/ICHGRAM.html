@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<!-- saved from url=(0030)http://localhost:5173/messages -->
+<html lang="en"><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/content/location/location.js" id="eppiocemhmnlbhjplcgkofciiegomcon"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/extend-native-history-api.js"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/requests.js"></script><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+    <script type="module" src="./ICHGRAM_files/client"></script>
+
+    
+    <link rel="icon" type="image/svg+xml" href="http://localhost:5173/favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./ICHGRAM_files/css2" rel="stylesheet">
+    <title>ICHGRAM</title>
+  <script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="9919b885-668b-4ad0-8bc6-62c268df38ca" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/200.js"></script><script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="9919b885-668b-4ad0-8bc6-62c268df38ca" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/101.js"></script><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/index.css">*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family:  "Roboto", sans-serif;
+    color: #000;
+}
+
+:root {
+  --font-size-base: 16px;
+  --font-size-sm: 14px;
+  --font-size-lg: 20px;
+  --font-size-xl: 28px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* Layout
+  --container-width: 1200px;
+  --border-radius: 8px;
+  --border-radius-lg: 16px; */
+
+  /* Colors  */
+  --color-primary: #737373;
+  --color-secondary: #DBDBDB;
+
+  /*
+  --color-background: #f8fafc;
+  --color-white: #ffffff;
+  --color-text: #151515;
+  --color-border: #e2e8f0;
+  --color-error: #ef4444;
+  --color-success: #22c55e; */
+
+  /* Effects 
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.1); */
+}
+
+.container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 20px;
+}</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/App.css"></style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Sidebar/Sidebar.module.css">._sidebar_boa78_1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+._container_boa78_13 {
+  padding: 28px 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 29px;
+}
+
+._title_boa78_27 {
+  margin-left: 16px;
+  font-weight: 400;
+  font-size: var(--font-size-base);
+  line-height: 125%;
+}
+
+._activeTitle_boa78_41 {
+  margin-left: 16px;
+  font-weight: 700;
+  font-size: var(--font-size-base);
+  line-height: 125%;
+}
+
+._sidebarContent_boa78_55 {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+._sidebarIcon_boa78_67 {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+._sidebarProfile_boa78_79 {
+  margin-top: 71px;
+  display: flex;
+  align-items: center;
+}
+
+._sidebarProfileIcon_boa78_91 {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-secondary);
+  border-radius: 50%;
+  object-fit: cover;
+
+  flex-shrink: 0;
+}
+
+._logOutIcon_boa78_111 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+._logOutIcon_boa78_111 img {
+  display: block;
+}
+._logOutIcon_boa78_111 span {
+  font-weight: 400;
+  font-size: var(--font-size-base);
+  line-height: 125%;
+}
+
+
+@media (max-width: 1024px) {
+  ._container_boa78_13 {
+    width: 72px;
+    padding: 28px 0;
+    align-items: center;
+    gap: 29px;
+  }
+
+  ._title_boa78_27,
+  ._activeTitle_boa78_41 {
+    display: none;
+  }
+
+  ._sidebar_boa78_1 {
+    width: 76px;
+  }
+  ._sidebarContent_boa78_55,
+  ._sidebarProfile_boa78_79 {
+    justify-content: center;
+  }
+
+  ._sidebarProfile_boa78_79 {
+    margin-top: 72px;
+  }
+
+  ._logo_boa78_199 {
+    width: 70px;
+  }
+  ._logOutIcon_boa78_111{
+  flex-direction: column;
+  gap: 6px;
+}
+}
+
+
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Panels/Panel.module.css">._panel_1oukj_1 {
+  position: fixed;
+  top: 0;
+  left: 245px;
+
+  width: 397px;
+  /* height: 100vh; */
+  bottom: 158px;
+
+  background: #fff;
+  border-right: 1px solid #dbdbdb;
+  border-radius: 0 16px 16px 0;
+  /* box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15); */
+  box-shadow: 4px 0 12px -4px rgba(0, 0, 0, 0.15);
+
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+
+  visibility: hidden;
+  pointer-events: none;
+
+  z-index: 100;
+}
+
+._open_1oukj_49 {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+._overlay_1oukj_61 {
+  position: fixed;
+  top: 0;
+  left: 245px;
+  bottom: 158px;
+  width: calc(100% - 245px);
+
+  background: rgba(0, 0, 0, 0.35);
+
+  z-index: 99;
+}
+
+@media (max-width: 1024px) {
+  ._panel_1oukj_1 {
+    left: 76px;
+    width: 220px;
+    height: 100vh;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Panels/SearchPanel/SearchPanel.module.css">._searchPanel_ooifd_1 {
+  padding: 16px 24px;
+}
+
+._results_ooifd_9 {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+._title_ooifd_19 {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 125%;
+  margin-bottom: 39px;
+}
+._titleRecent_ooifd_31 {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 125%;
+  margin: 46px 8px 26px;
+}
+._input_ooifd_43 {
+  border-radius: 8px;
+    width: 100%;
+ 
+  height: 40px;
+  border: none;
+  background: #efefef;
+  padding: 10px;
+
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--color-primary);
+  
+}
+
+._inputWrapper_ooifd_73 {
+  position: relative;
+  width: 100%;
+}
+
+._clearButton_ooifd_83 {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  padding: 0;
+
+  font-size: 20px;
+  line-height: 1;
+  color:  #efefef;
+  cursor: pointer;
+}
+
+._clearButton_ooifd_83:hover {
+  color: #3d3b3b;
+}
+._userItem_ooifd_127 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+._avatar_ooifd_141 {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--color-secondary);
+  object-fit: cover;
+}
+
+._userInfo_ooifd_157 p {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 129%;
+}
+
+._userInfo_ooifd_157 span {
+  font-size: 12px;
+  color: #8e8e8e;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Panels/NotificationsPanel/NotificationsPanel.module.css">._notifications_wv2y8_1 {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding-top: 20px;
+}
+._list_wv2y8_13 {
+  margin-bottom: 16px;
+}
+._title_wv2y8_19 {
+  margin: 16px 24px;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 125%;
+}
+
+._sectionTitle_wv2y8_33 {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 125%;
+  margin: 16px 24px;
+}
+
+._notificationList_wv2y8_47 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+._empty_wv2y8_59 {
+  color: var(--color-primary);
+  font-size: 14px;
+  padding: 24px;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/NotificationItem/NotificationItem.module.css">._notificationItem_1ey75_1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 8px 24px;
+  border-radius: 8px;
+}
+
+._notificationItem_1ey75_1 {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+._notificationItem_1ey75_1:hover {
+  background-color: #f5f5f5;
+}
+
+._unread_1ey75_39 {
+  background-color: #f0f4ff;
+}
+
+._avatar_1ey75_47 {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+._content_1ey75_63 {
+  flex: 1;
+  min-width: 0;
+}
+
+._message_1ey75_73 {
+  margin: 0;
+font-weight: 400;
+font-size: 14px;
+line-height: 129%;
+}
+
+._date_1ey75_87 {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #8e8e8e;
+}
+
+._postImage_1ey75_101 {
+  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  flex-shrink: 0;
+}</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Footer/Footer.module.css">._footer_1as3l_1 {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 200;
+
+  background: #fff;
+}
+
+._nav_1as3l_21 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 42px;
+  margin-top: 24px;
+}
+
+._link_1as3l_37,
+._copyright_1as3l_39 {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 133%;
+  color: var(--color-primary);
+}
+
+._copyright_1as3l_39 {
+  margin-top: 45px;
+  margin-bottom: 61px;
+  text-align: center;
+}
+
+@media (max-width: 768px){
+  ._nav_1as3l_21{
+    /* flex-direction: column;
+    gap: 6px; */
+    display: none;
+  }
+  ._copyright_1as3l_39{
+    /* margin-top: 8px;
+    margin-bottom: 8px; */
+        display: none;
+  }
+}</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Layout/Layout.module.css">._layout_rxory_1 {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+._content_rxory_11 {
+  display: flex;
+  flex: 1;  
+  /* Занимает свободное пространство */
+}
+._sidebar_rxory_21 {
+  width: 245px;
+  flex-shrink: 0;
+
+  border-right: 2px solid var(--color-secondary);
+}
+
+._main_rxory_35 {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  ._sidebar_rxory_21 {
+    /* width: auto; */
+    width: 76px;
+  }
+}</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/pages/Main/Main.module.css">._main_x9dk6_1 {
+  width: 100%;
+}
+
+._feed_x9dk6_9 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 404px));
+  justify-content: center;
+  gap: 32px;
+  width: 100%;
+}</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/PostImage/PostImage.module.css">._imageContainer_18csv_1 {
+  width: 100%;
+  max-width: 578px;
+  /* flex: 1 1 58%; */
+  min-width: 0;
+  /* разрешает сжиматься до любого размера */
+}
+
+._image_18csv_1 {
+  display: block;
+  width: 100%;
+  height: 100%;
+    /* height: auto; */
+  object-fit: cover;
+}
+
+._imageLink_18csv_33 {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+._clickable_18csv_45 {
+  display: block;
+  /* width: 404px;
+  height: 506px; */
+  /* width: 100%; */
+  max-width: 404px;
+  aspect-ratio: 404 / 506;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  /* .imageContainer {
+    width: 100%;
+    max-width: 100%;
+    flex: none;
+  }
+
+.clickable{
+  width: 100%;
+  height: 100%;
+} */
+
+  ._imageContainer_18csv_1 {
+    width: 100%;
+    max-width: 100%;
+    /* flex: 1 1 100%; */
+        flex: none;
+  }
+
+  ._clickable_18csv_45 {
+    max-width: 100%;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/PostHeader/PostHeader.module.css">._postHeader_bbsqw_1 {
+  display: flex;
+  flex-direction: column;
+  /* padding: 12px 0; */
+  padding-top: 12px;
+}
+._userHeader_bbsqw_13 {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+
+  padding: 0 14px 14px;
+  border-bottom: 1px solid var(--color-secondary);
+}
+._feedHeader_bbsqw_29 {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0;
+  padding-bottom: 12px;
+  border-bottom: none;
+}
+
+._userInfo_bbsqw_47 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 14px 14px 0;
+}
+
+._avatar_bbsqw_63 {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+._username_bbsqw_77 {
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 129%;
+  color: #262626;
+  margin-right: 6px;
+}
+
+._followBtn_bbsqw_93 {
+  border: none;
+  background: none;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 129%;
+  text-align: center;
+  color: #0095f6;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+._followBtn_bbsqw_93:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+._postDescription_bbsqw_127 {
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 129%;
+}
+._userDescDate_bbsqw_137 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+._postDate_bbsqw_147 {
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 133%;
+  letter-spacing: 0.02em;
+  color: var(--color-primary);
+}
+
+._actions_bbsqw_163 {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 2;
+
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/PostDate/PostDate.module.css">._postDate_qs532_1 {
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 133%;
+  letter-spacing: 0.02em;
+  color: var(--color-primary);
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/PostActionsModal/PostActionsModal.module.css">._overlay_1se8n_1 {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 50%);
+}
+
+._modal_1se8n_21 {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+}
+
+._actionButton_1se8n_39,
+._deleteButton_1se8n_41 {
+  padding: 16px;
+  border: none;
+  border-bottom: 1px solid #dbdbdb;
+  background: transparent;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 150%;
+  text-align: center;
+  cursor: pointer;
+}
+
+._deleteButton_1se8n_41 {
+  color: #ed4956;
+  font-weight: 700;
+}
+
+._actionButton_1se8n_39:last-child {
+  border-bottom: none;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/PostComment/PostComment.module.css">._postComment_spdvv_1 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+}
+
+._commentContent_spdvv_17 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+._commentAuthor_spdvv_33 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+._avatar_spdvv_45 {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+._username_spdvv_59 {
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 129%;
+
+  color: #262626;
+  margin-right: 6px;
+}
+
+._commentText_spdvv_77 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 129%;
+  overflow-wrap: anywhere;
+}
+
+._commentDate_spdvv_93 {
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 133%;
+  letter-spacing: 0.02em;
+  color: var(--color-primary);
+}
+._commentDateCount_spdvv_107 {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+._likeCount_spdvv_119 {
+  font-weight: 600;
+  font-size: 10px;
+  line-height: 133%;
+  text-align: center;
+  color: #737373;
+}
+._likeButton_spdvv_133 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+  padding: 2px 4px;
+  border: none;
+  background: transparent;
+  color: #8e8e8e;
+  cursor: pointer;
+}
+
+._likeButton_spdvv_133 svg {
+  display: block;
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+
+/* .likeButton span:first-child {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.likeButton span:last-child {
+  font-size: 10px;
+} */
+
+/* .liked {
+  color: #ed4956;
+} */
+
+._likeButton_spdvv_133:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/PostComments/PostComments.module.css">._postComments_odn53_1 {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px;
+}
+
+._emptyComments_odn53_21 {
+  padding: 15px;
+  /* padding-bottom: 200px; */
+  color: #8e8e8e;
+  font-size: 11px;
+
+  flex: 1;
+  overflow-y: auto;   
+  /* если содержимое не помещается, появляется вертикальная прокрутка.Если всё помещается, прокрутки нет. */
+  min-height: 0;
+  /* разрешает элементу становиться меньше высоты его содержимого */
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/PostActions/PostActions.module.css">._postActions_10dmk_1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 14px 14px 0;
+  border-top: 1px solid var(--color-secondary);
+ 
+}
+._postFeedActions_10dmk_19 {
+  /* padding: 0; */
+  padding: 14px 0 8px;
+  /* margin: 10px 0;  */
+  border-top: none;
+}
+._postIcons_10dmk_31 {
+  display: flex;
+  gap: 14px;
+}
+._likeButton_10dmk_39 {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #262626;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+._likeButton_10dmk_39:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+._likesCount_10dmk_67 {
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 129%;
+}
+
+
+._commentButton_10dmk_81 {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/CommentForm/CommentForm.module.css">._commentForm_1rlc6_1 {
+  /* position: relative; */
+  width: 100%;
+  /* box-sizing: border-box; Учитываем padding внутри 100% ширины */
+  border-top: 1px solid var(--color-secondary);
+  padding: 12px 16px;
+
+  margin-top: auto;
+}
+._inputContainer_1rlc6_19 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+._emojiWrapper_1rlc6_33 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+._emojiPicker_1rlc6_45 {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 12px);
+  z-index: 10;
+}
+._emojiButton_1rlc6_57 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* Запрещаем кнопке сжиматься */
+  padding: 0; /* Убираем стандартные отступы кнопки */
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+._smileIcon_1rlc6_79 {
+  width: 24px;
+  height: 24px;
+  display: block; /* Убирает лишний строчный отступ снизу */
+}
+
+._input_1rlc6_19 {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+._submitButton_1rlc6_109 {
+  flex-shrink: 0; /* Запрещаем кнопке Send сжиматься */
+  padding: 0;
+  border: none;
+  background: none;
+  color: #0095f6;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 129%;
+  text-align: center;
+  cursor: pointer;
+}
+
+._submitButton_1rlc6_109:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/PostInfo/PostInfo.module.css">._postInfo_zfu48_1 {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 42%;
+  min-width: 0;
+  min-height: 0;
+}
+
+._postDate_zfu48_17 {
+  padding: 3px 14px 14px;
+}
+
+@media (max-width: 768px) {
+  ._postInfo_zfu48_1 {
+    width: 100%;
+    flex: none;
+  }
+}
+
+/* отключает прежнее распределение 42/58 и позволяет блоку занять собственную высоту по содержимому. */
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/PostCard/PostCard.module.css">._postCard_gi46n_1 {
+  display: flex;
+  max-width: 1000px; /* Ограничиваем ширину, иначе растянется на весь экран */
+  width: 100%; /* Чтобы корректно сжималась на узких экранах */
+  min-width: 0;
+  margin: 0 auto; 
+
+  border-radius: 0 3px 3px 0;
+  /* overflow: hidden;  */
+  background: #fff;
+}
+
+._feedCard_gi46n_25 {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--color-secondary);
+}
+._postFeedInfo_gi46n_41 {
+  width: 100%;
+  padding: 12px 0;
+}
+
+/* Планшеты и мобильные устройства */
+@media (max-width: 768px) {
+  ._postCard_gi46n_1 {
+    flex-direction: column;
+    max-width: 578px;
+    width: calc(100% - 32px);
+  }
+}
+
+/* Маленькие экраны */
+@media (max-width: 480px) {
+  ._postCard_gi46n_1 {
+    width: calc(100% - 24px);
+    border-radius: 3px;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/PostDescription/PostDescription.module.css">._description_b3olf_1 {
+  margin: 0 0 16px;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 129%;
+  overflow-wrap: anywhere;
+  font-style: italic;
+}
+
+._username_b3olf_19 {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 129%;
+  margin-right: 6px;
+  font-style: normal;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/PostFeedInfo/PostFeedInfo.module.css">._firstComment_1gegh_1{
+  display: flex;
+  align-items: center;
+}
+
+._username_1gegh_11 {
+  font-weight: 400;
+  font-size: 12px;
+  /* line-height: 129%; */
+  padding-right: 16px;
+ 
+}
+._separator_1gegh_25 {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  background-color: #000;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+._firstComment_1gegh_1 {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 129%;
+}
+
+._viewAllComments_1gegh_55 {
+  background: none;
+  border: none;
+
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 129%;
+  color: var(--color-primary);
+  margin-bottom: 37px;
+  cursor: pointer;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/ExpandableText/ExpandableText.module.css">._container_1gxaz_1 {
+  overflow-wrap: anywhere;
+}
+
+._moreButton_1gxaz_9 {
+  border: none;
+  background: none;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 129%;
+  color: var(--color-primary);
+  cursor: pointer;
+ 
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/ConfirmIcon/ConfirmIcon.module.css">._confirmIcon_10d9d_1{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 38px;
+    margin-bottom: 250px;
+}
+._img_10d9d_17{
+    display: block;
+    width: 82px;
+    height: 82px;
+    margin: 0 auto;
+}
+
+._title_10d9d_31 {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 129%;
+  text-align: center;
+}
+
+._text_10d9d_45 {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 129%;
+  text-align: center;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/pages/Explore/Explore.module.css">
+._explore_15g8d_3 {
+  padding: 89px 123px;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(250px, 316px));
+  grid-auto-rows: 316px;
+  grid-auto-flow: row;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 99px;
+}
+
+._explore_15g8d_3 a {
+  display: block;
+  overflow: hidden;
+  min-width: 0;
+}
+
+._explore_15g8d_3 img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Вертикальные изображения справа */
+._explore_15g8d_3 a:nth-child(3),
+._explore_15g8d_3 a:nth-child(n + 11):nth-child(10n + 1) {
+  grid-column: 3;
+  grid-row: span 2;
+}
+
+/* Вертикальные изображения слева */
+._explore_15g8d_3 a:nth-child(10n + 6) {
+  grid-column: 1;
+  grid-row: span 2;
+}
+
+/* Две колонки */
+@media (max-width: 1024px) {
+  ._explore_15g8d_3 {
+    padding: 20px 10px;
+    grid-template-columns: repeat(2, minmax(0, 316px));
+    grid-auto-rows: auto;
+    justify-content: center;
+  }
+
+  ._explore_15g8d_3 a:nth-child(3),
+  ._explore_15g8d_3 a:nth-child(10n + 6),
+  ._explore_15g8d_3 a:nth-child(n + 11):nth-child(10n + 1) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* Одна колонка */
+@media (max-width: 768px) {
+  ._explore_15g8d_3 {
+    grid-template-columns: minmax(0, 316px);
+  }
+}</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/pages/Messages/Messages.module.css">._messagesContainer_19en7_1 {
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 180px);
+  min-height: 600px;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+._header_19en7_19 {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 125%;
+  margin: 37px 24px 58px;
+}
+
+._chats_19en7_33 {
+  width: 397px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--color-secondary);
+  overflow-y: auto;
+}
+
+._chatsHeader_19en7_47 {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-secondary);
+}
+
+._chatsList_19en7_65 {
+  display: flex;
+  flex-direction: column;
+}
+
+._chat_19en7_33 {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+
+._chatHeader_19en7_91 {
+  height: 53px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--color-secondary);
+}
+
+._chatBody_19en7_109 {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  padding: 24px;
+  overflow: hidden;
+}
+
+._userInfo_19en7_127 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+._messageDate_19en7_141 {
+  flex-shrink: 0;
+}
+._messagesList_19en7_147 {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 17px;
+  overflow-y: auto;
+}
+
+._messageInput_19en7_167 {
+  flex-shrink: 0;
+}
+
+
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Messages/ChatItem/ChatItem.module.css">._chatItem_1ewvn_1 {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 12px;
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+._chatItem_1ewvn_1:hover {
+  background-color: #fafafa;
+}
+
+._active_1ewvn_33 {
+  background-color: #efefef;
+}
+
+._avatar_1ewvn_41 {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--color-secondary);
+  object-fit: cover;
+}
+
+._content_1ewvn_59 {
+  flex: 1;
+  min-width: 0;
+}
+
+._username_1ewvn_69 {
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+._message_1ewvn_81 {
+  overflow: hidden;
+  font-size: 12px;
+  color: #8e8e8e;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+._time_1ewvn_97 {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #8e8e8e;
+}</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Messages/ChatHeader/ChatHeader.module.css">._chatHeader_8l9mp_1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+._avatar_8l9mp_15 {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  border: 1px solid var(--color-secondary);
+}
+
+._username_8l9mp_29 {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 125%;
+}
+
+
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Messages/ChatUserInfo/ChatUserInfo.module.css">._userInfo_scf62_1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 63px;
+  text-align: center;
+}
+
+._avatar_scf62_19 {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid var(--color-secondary);
+  object-fit: cover;
+}
+
+._username_scf62_35 {
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 126%;
+  text-align: center;
+}
+
+._usernameDesc_scf62_49 {
+  display: flex;
+  align-items: center;
+}
+._usernameDesc_scf62_49 span {
+  padding: 0 6px;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+  color: var(--color-primary);
+}
+
+._profileLink_scf62_75 {
+  margin-top: 18px;
+  padding: 8px 50px;
+  border-radius: 8px;
+  background-color: #efefef;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Messages/MessageDate/MessageDate.module.css">._date_of892_1 {
+ 
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 133%;
+  text-align: center;
+  color: #65676b;
+  margin-top: 18px;
+  margin-bottom: 160px;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Messages/MessageItem/MessageItem.module.css">._message_8qf51_1 {
+  display: flex;
+  width: 100%;
+}
+._messageRow_8qf51_9 {
+  display: flex;
+  gap: 8px;
+}
+._own_8qf51_17 {
+  justify-content: flex-end;
+}
+
+._other_8qf51_25 {
+  justify-content: flex-start;
+}
+
+._bubble_8qf51_33 {
+  max-width: 70%;
+  padding: 22px 18px;
+  border-radius: 16px;
+  background-color: #efefef;
+}
+._textOwn_8qf51_45 {
+  color: #fff;
+}
+._own_8qf51_17 ._bubble_8qf51_33 {
+  background-color: #4d00ff;
+  color: #fff;
+}
+._avatar_8qf51_59 {
+  border-radius: 14px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-secondary);
+}
+._text_8qf51_45,
+._textOwn_8qf51_45 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 129%;
+
+  overflow-wrap: anywhere;
+}
+._textOwn_8qf51_45,
+._timeOwn_8qf51_91 {
+  color: #fff;
+}
+
+._time_8qf51_91,
+._timeOwn_8qf51_91 {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  text-align: right;
+  opacity: 0.7;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Messages/MessageInput/MessageInput.module.css">._messageInput_str5v_1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 66px 17px;
+  
+}
+
+._input_str5v_17 {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 51px;
+  border: 1px solid #dbdbdb;
+  border-radius: 24px;
+  outline: none;
+  font-size: 14px;
+}
+
+._input_str5v_17:focus {
+  border-color: #3797f0;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/pages/Profile/Profile.module.css"></style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Profile/ProfileHeader/ProfileHeader.module.css">._profile_vz300_1 {
+  display: flex;
+  justify-content: center;
+  gap: 86px;
+  margin-top: 38px;
+}
+
+._avatar_vz300_15 {
+  width: 150px;
+  height: 150px;
+  border: 1px solid var(--color-secondary);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+._content_vz300_31,
+._description_vz300_33 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+._headers_vz300_47 {
+  display: flex;
+  /* gap: 20px; */
+  align-items: center;
+  justify-content: center;
+}
+._username_vz300_59 {
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 126%;
+  margin-right: 20px;
+}
+
+._editOrMessageBtn_vz300_73 {
+  border-radius: 8px;
+  background: #efefef;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+  padding: 8px 64px;
+  border: none;
+  margin-left: 8px;
+}
+
+._followBtn_vz300_97 {
+  border-radius: 8px;
+  background: #0095f6;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+  color: #fff;
+  padding: 7px 42px;
+  border: none;
+  cursor: pointer;
+}
+._counts_vz300_121 {
+  display: flex;
+  gap: 120px;
+}
+._count_vz300_121 {
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 113%;
+}
+
+._bio_vz300_141 {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 129%;
+}
+
+._link_vz300_153::before {
+  content: ''; /* Обязательное свойство для работы псевдоэлемента */
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0; /* Чтобы иконка не сжималась, если текст длинный */
+  background-image: url("data:image/svg+xml,%3csvg%20width='12'%20height='12'%20viewBox='0%200%2012%2012'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M4.70271%202.5615L5.31671%201.9475C5.92353%201.34082%206.74649%201.00004%207.60456%201.00013C8.46264%201.00023%209.28553%201.34119%209.89221%201.948C10.4989%202.55482%2010.8397%203.37778%2010.8396%204.23585C10.8395%205.09393%2010.4985%205.91682%209.89171%206.5235L9.27821%207.137M6.97671%209.4385L6.36271%2010.0525C5.7559%2010.6592%204.93293%2011%204.07486%2010.9999C3.21678%2010.9998%202.39389%2010.6588%201.78721%2010.052C1.18053%209.44519%200.83975%208.62222%200.839844%207.76415C0.839938%206.90607%201.1809%206.08318%201.78771%205.4765L2.40121%204.863'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2300376B'/%3e%3cpath%20d='M4.0752%207.7645L7.6042%204.2355'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke='%2300376B'/%3e%3c/svg%3e");
+  background-size: contain;
+  background-repeat: no-repeat;
+  padding-right: 8px;
+}
+._link_vz300_153 {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  color: #00376b;
+}
+
+@media (max-width: 768px) {
+  ._profile_vz300_1 {
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  ._avatar_vz300_15 {
+    display: block;
+    margin: 0 auto;
+  }
+  ._counts_vz300_121 {
+    flex-direction: column;
+
+    justify-content: center;
+    gap: 8px;
+  }
+
+  ._buttons_vz300_223 {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+  }
+
+  ._editOrMessageBtn_vz300_73 {
+    padding: 7px 42px;
+    margin-left: 0;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Profile/ProfilePosts/ProfilePosts.module.css">._posts_1r4fi_1 {
+  display: grid;
+  justify-content: center;
+  /* grid-template-columns: repeat(3, 307px); */
+  /* grid-template-columns: repeat(auto-fill, 307px); */
+  /* grid-template-columns: repeat(auto-fit, minmax(0, 307px)); */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 307px));
+  gap: 4px;
+  width: 100%;
+  margin-top: 74px;
+}
+
+._postImage_1r4fi_25 {
+  max-width: 307px;
+  max-height: 307px;
+  display: block;
+}
+
+._post_1r4fi_1 {
+  display: block;
+  /* max-width: 307px; */
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/pages/LogIn/Login.module.css">._wrapper_3n41r_1 {
+  display: flex;
+  justify-content: center;
+  padding-top: 93px;
+
+  gap: 32px;
+}
+._img_3n41r_15 {
+  width: 380px;
+}
+._logo_3n41r_21 {
+  display: block;
+  margin: 0 auto;
+  margin-top: 30px;
+}
+
+._content_3n41r_33 {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+._firstBlock_3n41r_45 {
+  padding: 0 40px;
+  padding-bottom: 23px;
+
+  border: 1px solid var(--color-secondary);
+}
+
+._divide_3n41r_59 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 115%;
+  margin-bottom: 70px;
+  color: var(--color-primary);
+}
+
+._divide_3n41r_59::before,
+._divide_3n41r_59::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-secondary);
+}
+
+._forgotPassword_3n41r_99 {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 133%;
+  text-align: center;
+  color: #00376b;
+}
+
+._SecondBlock_3n41r_117 {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 23px 74px;
+
+  border: 1px solid var(--color-secondary);
+}
+
+._SecondBlockContent_3n41r_135 {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+}
+
+._SecondBlockAsk_3n41r_149 {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+  color: #0095f6;
+}
+
+
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Forms/LoginForm/LoginForm.module.css">._loginForm_174al_1 {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 268px;
+}
+
+._input_174al_15 {
+  padding: 10px 0;
+  padding-left: 8px;
+  width: 100%;
+  border: 1px solid #dbdbdb;
+  border-radius: 3px;
+  width: 268px;
+
+  background: #fafafa;
+}
+
+._button_174al_37 {
+    width: 100%;
+  margin-top: 8px;
+  margin-bottom: 22px;
+  border-radius: 8px;
+  border: none;
+
+  background: #0095f6;
+  padding: 7px 113px;
+  color: white;
+}
+
+._error_174al_61 {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 133%;
+  color: #ff0014;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/pages/Register/Register.module.css">._wrapper_nivqk_1 {
+  padding-top: 81px;
+ 
+  height: 100vh;
+}
+
+._logo_nivqk_13 {
+  display: block;
+  margin: 0 auto;
+  margin-top: 19px;
+}
+
+._content_nivqk_25 {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+._firstBlock_nivqk_37 {
+  padding: 0 40px;
+  padding-bottom: 23px;
+
+  border: 1px solid var(--color-secondary);
+}
+
+._firstBlockTitle_nivqk_51 {
+  max-width: 255px;
+  margin-bottom: 36px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 125%;
+  text-align: center;
+  color: var(--color-primary);
+}
+
+._divide_nivqk_71 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 115%;
+  margin-bottom: 70px;
+  color: var(--color-primary);
+}
+
+._divide_nivqk_71::before,
+._divide_nivqk_71::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-secondary);
+}
+
+._forgotPassword_nivqk_111 {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 133%;
+  text-align: center;
+  color: #00376b;
+}
+
+._SecondBlock_nivqk_129 {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 26px 96px;
+  /* padding: 0 74px; */
+
+  border: 1px solid var(--color-secondary);
+}
+
+._SecondBlockContent_nivqk_149 {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+}
+
+._SecondBlockAsk_nivqk_163 {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+  color: #0095f6;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Forms/RegisterForm/RegisterForm.module.css">._registerForm_10jt0_1 {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 268px;
+}
+
+._input_10jt0_15 {
+  padding: 10px 0;
+  padding-left: 8px;
+  width: 100%;
+  border: 1px solid #dbdbdb;
+  border-radius: 3px;
+
+  background: #fafafa;
+}
+._textContent_10jt0_33 {
+  max-width: 266px;
+  margin-top: 10px;
+  margin-bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+._text_10jt0_33 {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 133%;
+  text-align: center;
+  color: var(--color-primary);
+}
+._span_10jt0_63 {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 133%;
+  text-align: center;
+  color: #00376b;
+}
+._button_10jt0_77 {
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: none;
+  width: 100%;
+  background: #0095f6;
+  padding: 7px 0;
+  color: white;
+}
+
+._error_10jt0_97 {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 133%;
+  color: #ff0014;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/pages/ForgotPassword/ForgotPassword.module.css">._forgotPassword_75g1m_1 {
+  min-height: 100vh;
+}
+
+._logo_75g1m_9 {
+  margin-left: 44px;
+}
+
+._line_75g1m_17 {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-secondary);
+}
+
+._wrapper_75g1m_31 {
+  padding-top: 84px;
+
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+}
+
+._content_75g1m_47 {
+  width: 390px;
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  border: 1px solid var(--color-secondary);
+  padding: 0 45px;
+  padding-top: 25px;
+}
+
+._img_75g1m_69 {
+  width: 96px;
+  display: block;
+  margin: 0 auto;
+}
+
+._firstBlock_75g1m_81 {
+  padding: 0 40px;
+  padding-bottom: 23px;
+}
+
+._firstBlockTitle_75g1m_91 {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 125%;
+  text-align: center;
+  margin: 14px 0;
+}
+
+._firstBlockContent_75g1m_107 {
+  width: 300px;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+  color: var(--color-primary);
+}
+
+._divide_75g1m_125 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  margin-top: 60px;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 115%;
+
+  color: var(--color-primary);
+}
+
+._divide_75g1m_125::before,
+._divide_75g1m_125::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-secondary);
+}
+
+._register_75g1m_167 {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 84px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+  color: #262626;
+}
+
+._SecondBlock_75g1m_189 {
+  width: 389px;
+  background: #fafafa;
+  border: 1px solid var(--color-secondary);
+}
+
+._SecondBlockLink_75g1m_201 {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  padding: 13px 0;
+  text-align: center;
+  color: #262626;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Forms/ForgotPasswordForm/ForgotPasswordForm.module.css">._forgotPasswordForm_6mfck_1 {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 300px;
+}
+
+._input_6mfck_15 {
+  padding: 10px 0;
+  padding-left: 9px;
+  width: 100%;
+  border: 1px solid #dbdbdb;
+  border-radius: 6px;
+
+  margin-top: 16px;
+  background: #fafafa;
+}
+
+._button_6mfck_37 {
+  width: 100%;
+  border-radius: 8px;
+  border: none;
+
+  background: #0095f6;
+  padding: 7px 0;
+
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+  color: #fff;
+}
+
+._error_6mfck_67 {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 133%;
+  color: #ff0014;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/pages/ResetPassword/ResetPassword.module.css">._forgotPassword_1jep8_1 {
+  min-height: 100vh;
+}
+
+._logo_1jep8_9 {
+  margin-left: 44px;
+}
+
+._line_1jep8_17 {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-secondary);
+}
+
+._wrapper_1jep8_31 {
+  padding-top: 84px;
+  padding-bottom: 220px;
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+}
+
+._content_1jep8_47 {
+  width: 390px;
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  border: 1px solid var(--color-secondary);
+  padding: 0 45px;
+  padding-top: 25px;
+}
+
+._img_1jep8_69 {
+  width: 96px;
+  display: block;
+  margin: 0 auto;
+}
+
+._firstBlock_1jep8_81 {
+  padding: 0 40px;
+  padding-bottom: 23px;
+}
+
+._firstBlockTitle_1jep8_91 {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 125%;
+  text-align: center;
+  margin: 14px 0;
+}
+
+._firstBlockContent_1jep8_107 {
+  width: 300px;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+  color: var(--color-primary);
+  margin-bottom: 16px;
+}
+
+._divide_1jep8_127 {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  margin-top: 60px;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 115%;
+
+  color: var(--color-primary);
+}
+
+._divide_1jep8_127::before,
+._divide_1jep8_127::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-secondary);
+}
+
+._register_1jep8_169 {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 84px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+  color: #262626;
+}
+
+._SecondBlock_1jep8_191 {
+  width: 389px;
+  background: #fafafa;
+  border: 1px solid var(--color-secondary);
+}
+
+._SecondBlockLink_1jep8_203 {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  padding: 13px 0;
+  text-align: center;
+  color: #262626;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Forms/ResetPasswordForm/ResetPasswordForm.module.css">._forgotPasswordForm_301fv_1 {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 300px;
+}
+
+._input_301fv_15 {
+  padding: 10px 0;
+  padding-left: 9px;
+  width: 100%;
+  border: 1px solid #dbdbdb;
+  border-radius: 6px;
+  background: #fafafa;
+}
+
+._button_301fv_33 {
+  width: 100%;
+  border-radius: 8px;
+  border: none;
+
+  background: #0095f6;
+  padding: 7px 0;
+
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+  color: #fff;
+}
+
+._error_301fv_63 {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 133%;
+  color: #ff0014;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/ImageUpload/ImageUpload.module.css">._label_4wcrn_1 {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+  color: #fff;
+  border: none;
+
+  border-radius: 8px;
+  padding: 8px 16px;
+  background: #0095f6;
+
+  cursor: pointer;
+}
+
+._previewPhoto_4wcrn_31 {
+  width: 100%;
+  max-width: 100px;
+  /* max-height: 100px; */
+  object-fit: cover;
+  border-radius: 8px;
+}
+._error_4wcrn_45 {
+  padding-top: 8px;
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/pages/EditProfile/EditProfile.module.css">
+._editProfile_vyq9r_3 {
+  margin: 48px auto 0;
+  width: 100%;
+  max-width: 610px;
+}
+
+._title_vyq9r_15 {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 125%;
+}
+
+._content_vyq9r_27 {
+  margin-top: 44px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 610px;
+  padding: 16px;
+  background: #efefef;
+}
+
+._text_vyq9r_51 {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 125%;
+}
+
+._bio_vyq9r_63 {
+  margin-top: 9px;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 129%;
+  color: var(--color-primary);
+}
+
+._iconProfile_vyq9r_79 {
+  flex-shrink: 0;
+  border: 1px solid var(--color-secondary);
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+}
+
+._photo_vyq9r_97 {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+._form_vyq9r_107 {
+  margin-top: 33px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 610px;
+}
+
+._input_vyq9r_125, ._textArea_vyq9r_125 {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #dbdbdb;
+  border-radius: 12px;
+  padding: 12px 17px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+}
+._textArea_vyq9r_125{
+   resize: none;
+}
+._inputColor_vyq9r_151 {
+  color: #00376b;
+}
+
+._btn_vyq9r_159 {
+  align-self: flex-start;
+  margin-top: 31px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: center;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 93px;
+  background: #0095f6;
+  cursor: pointer;
+}
+
+/* Планшеты */
+@media (max-width: 768px) {
+  ._editProfile_vyq9r_3 {
+    margin-top: 32px;
+  }
+  ._content_vyq9r_27 {
+    margin-top: 30px;
+  }
+  ._form_vyq9r_107 {
+    margin-top: 28px;
+  }
+}
+
+/* Мобильные */
+@media (max-width: 480px) {
+  ._editProfile_vyq9r_3 {
+    margin-top: 24px;
+  }
+  ._title_vyq9r_15 {
+    font-size: 18px;
+  }
+  ._content_vyq9r_27 {
+    margin-top: 24px;
+    padding: 12px;
+    gap: 10px;
+  }
+  ._text_vyq9r_51 {
+    font-size: 14px;
+  }
+  ._bio_vyq9r_63 {
+    font-size: 12px;
+  }
+  ._iconProfile_vyq9r_79 {
+    width: 48px;
+    height: 48px;
+  }
+  ._photo_vyq9r_97 {
+    font-size: 12px;
+  }
+  ._form_vyq9r_107 {
+    margin-top: 24px;
+    gap: 16px;
+  }
+  ._btn_vyq9r_159 {
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/PostModal/PostModal.module.css">._overlay_18s9y_1 {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+._modal_18s9y_25 {
+  position: relative;
+  width: 90%;
+  max-width: 1000px;
+  max-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-color: #ffffff;
+  border-radius: 4px;
+  overflow: auto;
+}
+
+/* .modalButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+
+  width: 12px;
+  height: 12px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  color: #000000;
+ 
+  font-size: 28px;
+  cursor: pointer;
+} */
+
+@media (max-width: 768px) {
+  ._modal_18s9y_25 {
+    /* width: 100%; */
+     width: auto;
+    /* max-width: 100%;
+    max-height: 100vh;
+    min-height: 100vh; */
+    border-radius: 0;
+  }
+}</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/pages/Create/Create.module.css">._headerBorder_xs3ec_1 {
+  position: relative;
+  border-bottom: 1px solid var(--color-primary);
+}
+._error_xs3ec_9 {
+  color: #ed4956;
+  font-size: 13px;
+  line-height: 140%;
+  margin: 8px 0;
+  text-align: center;
+
+  position: absolute;
+  bottom: 0;
+  right: 20px;
+}
+._header_xs3ec_1 {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 150%;
+  text-align: center;
+  padding: 11.5px 0;
+  padding-left: 16px;
+}
+
+._button_xs3ec_49,
+._removeButton_xs3ec_51 {
+  padding: 15px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: right;
+  color: #0095f6;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+._button_xs3ec_49 {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+._removeButton_xs3ec_51 {
+  /* position: absolute;
+  top: 0;
+  right: 70px; */
+  display: none;
+}
+._content_xs3ec_95 {
+  display: flex;
+}
+
+._form_xs3ec_103 {
+  flex: 2;
+  max-width: 573px;
+  max-height: 521px;
+}
+._textArea_xs3ec_113 {
+  width: 100%;
+  max-width: 302px;
+  border: none;
+  padding: 8px;
+  margin: 0 18px;
+  resize: none;
+}
+
+._charCounter_xs3ec_131 {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 133%;
+  text-align: right;
+  color: #c7c7c7;
+  margin-right: 20px;
+}
+._customLabel_xs3ec_147 {
+  /* display: block;
+  margin: 0 auto;
+  max-width: 573px;
+  height: 521px;
+  background-color: #fafafa; */
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fafafa;
+  width: 100%;
+  height: 521px;
+}
+._customPhoto_xs3ec_175 {
+  display: block;
+  margin: 0 auto;
+  max-width: 573px;
+  /* max-height: 521px; */
+  height: 521px;
+  border-radius: 0%;
+  object-fit: contain;
+}
+._contentRight_xs3ec_193 {
+  flex: 1;
+  max-width: 573px;
+  /* height: 521px; */
+  border-left: 1px solid var(--color-secondary);
+}
+
+._userInfo_xs3ec_207 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  /* margin-bottom: 16px; */
+}
+
+._avatar_xs3ec_223 {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+._username_xs3ec_237 {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+}
+
+/* .iconEmoji path {
+  fill: currentColor; /* тогда цвет можно менять обычным свойством color 
+}
+.iconEmoji{
+    fill: var(--color-primary);
+}
+ .iconEmoji{
+    stroke: var(--color-primary);
+} */
+
+._buttonEmoji_xs3ec_269 {
+  padding-left: 18px;
+  border: none;
+  background: none;
+  color: var(--color-primary);
+}
+
+._border_xs3ec_283 {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-secondary);
+}
+
+@media (max-width: 768px) {
+  ._header_xs3ec_1 {
+    text-align: start;
+  }
+  /* .removeButton {
+    right: 50px;
+  } */
+  ._content_xs3ec_95 {
+    flex-direction: column;
+  }
+  ._textArea_xs3ec_113 {
+    margin: 0;
+    max-width: 260px;
+  }
+}
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/components/Post/CreatePostModal/CreatePostModal.module.css">._overlay_1cehd_1 {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+ background-color: rgba(0, 0, 0, 0.75);
+}
+
+._modal_1cehd_25 {
+  position: relative;
+  width: 90%;
+  max-width: 913px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  background: #fff;
+  border-radius: 12px;
+}
+
+</style><style type="text/css" data-vite-dev-id="C:/Users/ICH/Desktop/ICH_FullStack/Final-Project-ICHGRAM/frontend/src/pages/NotFound/NotFound.module.css">._notFound_13hjv_1 {
+  display: flex;
+  gap: 44px;
+  margin: 94px 119px;
+}
+
+._img_13hjv_13 {
+  width: 380px;
+}
+._title_13hjv_19 {
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 56%;
+}
+._text_13hjv_29 {
+  margin-top: 24px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 125%;
+  color: var(--color-primary);
+  max-width: 475px;
+}
+._homeButton_13hjv_45 {
+  font-weight: 600;
+}
+</style></head>
+  <body __processed_d06cbd9f-4905-487d-844a-3febd9b6a1bb__="true" bis_register="W3sibWFzdGVyIjp0cnVlLCJleHRlbnNpb25JZCI6ImVwcGlvY2VtaG1ubGJoanBsY2drb2ZjaWllZ29tY29uIiwiYWRibG9ja2VyU3RhdHVzIjp7IkRJU1BMQVkiOiJlbmFibGVkIiwiRkFDRUJPT0siOiJlbmFibGVkIiwiVFdJVFRFUiI6ImVuYWJsZWQiLCJSRURESVQiOiJlbmFibGVkIiwiUElOVEVSRVNUIjoiZW5hYmxlZCIsIklOU1RBR1JBTSI6ImVuYWJsZWQiLCJUSUtUT0siOiJlbmFibGVkIiwiTElOS0VESU4iOiJlbmFibGVkIiwiQ09ORklHIjoiZGlzYWJsZWQifSwidmVyc2lvbiI6IjIuMy4wIiwic2NvcmUiOjIwMzAwMH1d">
+    <div id="root" bis_skin_checked="1"><div class="app" bis_skin_checked="1"><div class="_layout_rxory_1" bis_skin_checked="1"><div class="_content_rxory_11" bis_skin_checked="1"><aside class="_sidebar_rxory_21"><div class="_sidebar_boa78_1" bis_skin_checked="1"><div class="_container_boa78_13" bis_skin_checked="1"><a class="" href="http://localhost:5173/" data-discover="true"><img alt="logo" class="_logo_boa78_199" src="./ICHGRAM_files/logo.svg"></a><a class="" href="http://localhost:5173/home" data-discover="true"><div class="_sidebarContent_boa78_55" bis_skin_checked="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="_sidebarIcon_boa78_67"><path d="M9.005 16.545C9.005 15.7501 9.32075 14.9878 9.8828 14.4258C10.4448 13.8638 11.2071 13.548 12.002 13.548C12.3957 13.5479 12.7855 13.6253 13.1492 13.7758C13.5129 13.9264 13.8434 14.1471 14.1218 14.4254C14.4002 14.7038 14.6211 15.0342 14.7718 15.3979C14.9224 15.7615 15 16.1513 15 16.545V22H22V11.543L12 2L2 11.543V22H9.005V16.545Z" stroke-width="2" stroke-linejoin="round" stroke="black"></path></svg><span class="_title_boa78_27">Home</span></div></a><div class="_sidebarContent_boa78_55" bis_skin_checked="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="_sidebarIcon_boa78_67"><path d="M19 10.5C19 12.1811 18.5015 13.8245 17.5675 15.2223C16.6335 16.6202 15.306 17.7096 13.7528 18.353C12.1996 18.9963 10.4906 19.1647 8.84174 18.8367C7.1929 18.5087 5.67834 17.6992 4.4896 16.5104C3.30085 15.3217 2.4913 13.8071 2.16333 12.1583C1.83535 10.5094 2.00368 8.80036 2.64703 7.24719C3.29037 5.69402 4.37984 4.3665 5.77766 3.43251C7.17547 2.49852 8.81886 2 10.5 2C12.7543 2 14.9164 2.89553 16.5104 4.48959C18.1045 6.08365 19 8.24566 19 10.5Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"></path><path d="M16.511 16.511L22 22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"></path></svg><span class="_title_boa78_27">Search</span></div><a class="" href="http://localhost:5173/explore" data-discover="true"><div class="_sidebarContent_boa78_55" bis_skin_checked="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="_sidebarIcon_boa78_67"><path d="M13.941 13.953L7.58099 16.424L10.06 10.056L16.42 7.58496L13.941 13.953Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"></path><path d="M10.06 10.056L13.949 13.945L7.58099 16.424L10.06 10.056Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"></path><path d="M22.501 12.005C22.501 17.804 17.8 22.505 12.001 22.505C6.20202 22.505 1.50101 17.804 1.50101 12.005C1.50101 6.20602 6.20202 1.505 12.001 1.505C17.8 1.505 22.501 6.20602 22.501 12.005Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"></path></svg><span class="_title_boa78_27">Explore</span></div></a><a aria-current="page" class="active" href="http://localhost:5173/messages" data-discover="true"><div class="_sidebarContent_boa78_55" bis_skin_checked="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="_sidebarIcon_boa78_67"><rect width="24" height="24" fill="white"></rect><path d="M12.003 2.00098C13.303 1.95924 14.5981 2.17924 15.8115 2.64792C17.0248 3.11661 18.1315 3.8244 19.0659 4.72925C20.0003 5.63411 20.7432 6.71755 21.2506 7.91521C21.758 9.11286 22.0194 10.4003 22.0194 11.701C22.0194 13.0017 21.758 14.2891 21.2506 15.4868C20.7432 16.6844 20.0003 17.7679 19.0659 18.6727C18.1315 19.5776 17.0248 20.2854 15.8115 20.754C14.5981 21.2227 13.303 21.4427 12.003 21.401C11.0251 21.4037 10.0513 21.2745 9.10796 21.017C8.93097 20.9687 8.74274 20.9828 8.57496 21.057L6.59096 21.933C6.47099 21.9857 6.33992 22.0082 6.20923 21.9985C6.07854 21.9888 5.95223 21.9472 5.84137 21.8773C5.73052 21.8074 5.6385 21.7114 5.5734 21.5977C5.50829 21.4839 5.47209 21.356 5.46796 21.225L5.41396 19.445C5.40945 19.3369 5.38322 19.2308 5.33683 19.133C5.29045 19.0353 5.22485 18.9478 5.14396 18.876C4.14013 17.9724 3.34075 16.8649 2.79926 15.6275C2.25776 14.3902 1.98662 13.0515 2.00396 11.701C1.99636 10.3995 2.25209 9.10999 2.75579 7.90993C3.25948 6.70987 4.00071 5.6241 4.9349 4.71794C5.86909 3.81178 6.97693 3.10395 8.19177 2.63703C9.4066 2.17011 10.7023 1.95376 12.003 2.00098Z" fill="black" stroke-width="1.739" stroke-miterlimit="10" stroke="black"></path><path d="M17.7901 10.132C17.8736 10.0008 17.9081 9.8444 17.8875 9.6903C17.8668 9.5362 17.7923 9.39437 17.6772 9.28989C17.562 9.1854 17.4137 9.12499 17.2583 9.11933C17.1029 9.11368 16.9505 9.16314 16.8281 9.25897L14.2721 11.309C14.1631 11.3915 14.0302 11.4364 13.8934 11.4367C13.7567 11.4371 13.6235 11.3929 13.5141 11.311L11.0601 9.46998C10.886 9.33963 10.6868 9.24673 10.4751 9.19712C10.2633 9.14752 10.0436 9.14227 9.82969 9.18172C9.61581 9.22117 9.41242 9.30446 9.2323 9.42635C9.05218 9.54824 8.89924 9.7061 8.7831 9.88998L6.2161 13.87C6.13181 14.001 6.09667 14.1576 6.11691 14.3121C6.13716 14.4666 6.21147 14.6089 6.32666 14.7138C6.44185 14.8187 6.59048 14.8793 6.74617 14.8851C6.90185 14.8908 7.05453 14.8411 7.1771 14.745L9.7331 12.696C9.8422 12.6132 9.97531 12.5682 10.1123 12.5678C10.2492 12.5675 10.3826 12.6118 10.4921 12.694L12.9441 14.534C13.1182 14.6645 13.3175 14.7575 13.5293 14.8072C13.7412 14.8569 13.9611 14.8622 14.1751 14.8228C14.3891 14.7833 14.5926 14.7 14.7728 14.578C14.953 14.456 15.106 14.298 15.2221 14.114L17.7901 10.132Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"></path></svg><span class="_activeTitle_boa78_41">Messages</span></div></a><div class="_sidebarContent_boa78_55" bis_skin_checked="1"><svg width="23" height="21" viewBox="0 0 23 21" fill="none" xmlns="http://www.w3.org/2000/svg" class="_sidebarIcon_boa78_67"><path d="M16.2961 2.00309C17.6105 2.07576 18.8429 2.665 19.7248 3.6424C20.6067 4.6198 21.0665 5.90614 21.0041 7.22109C21.0041 10.2931 18.3521 12.1801 15.8071 14.4431C13.2951 16.6861 11.9421 17.9121 11.5041 18.1951C11.0271 17.8861 9.36107 16.3721 7.20107 14.4431C4.64507 12.1711 2.00407 10.2661 2.00407 7.22109C1.94164 5.90614 2.40146 4.6198 3.28333 3.6424C4.1652 2.665 5.39764 2.07576 6.71207 2.00309C7.44022 1.98103 8.16163 2.14828 8.80578 2.48849C9.44994 2.82871 9.99479 3.33026 10.3871 3.94409C11.2271 5.11909 11.3671 5.70709 11.5071 5.70709C11.6471 5.70709 11.7851 5.11909 12.6171 3.94109C13.0071 3.32442 13.5522 2.82089 14.1978 2.48081C14.8434 2.14073 15.5669 1.976 16.2961 2.00309ZM16.2961 0.00309361C15.388 -0.0259796 14.4851 0.150177 13.6545 0.518445C12.824 0.886713 12.0872 1.4376 11.4991 2.13009C10.9114 1.43962 10.1762 0.890001 9.34762 0.521846C8.51905 0.15369 7.61835 -0.0235932 6.71207 0.00309361C4.86694 0.0752455 3.12545 0.875077 1.86841 2.22769C0.611371 3.5803 -0.0589338 5.37563 0.00407174 7.22109C0.00407174 10.8311 2.55407 13.0481 5.01907 15.1911C5.30207 15.4371 5.58807 15.6851 5.87207 15.9381L6.89907 16.8561C8.01911 17.9219 9.19334 18.9292 10.4171 19.8741C10.7409 20.0837 11.1183 20.1953 11.5041 20.1953C11.8898 20.1953 12.2673 20.0837 12.5911 19.8741C13.8538 18.9004 15.0641 17.8606 16.2171 16.7591L17.1391 15.9351C17.4321 15.6751 17.7291 15.4161 18.0241 15.1611C20.3581 13.1361 23.0041 10.8411 23.0041 7.22109C23.0671 5.37563 22.3968 3.5803 21.1397 2.22769C19.8827 0.875077 18.1412 0.0752455 16.2961 0.00309361Z" fill="black"></path></svg><span class="_title_boa78_27">Notifications</span></div><div bis_skin_checked="1"><div class="_sidebarContent_boa78_55" bis_skin_checked="1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="_sidebarIcon_boa78_67"><path d="M2 12V15.45C2 18.299 2.698 19.455 3.606 20.394C4.546 21.303 5.704 22.002 8.552 22.002H15.448C18.296 22.002 19.454 21.302 20.394 20.394C21.302 19.455 22 18.3 22 15.45V8.552C22 5.703 21.302 4.546 20.394 3.607C19.454 2.7 18.296 2 15.448 2H8.552C5.704 2 4.546 2.699 3.606 3.607C2.698 4.547 2 5.703 2 8.552V12Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"></path><path d="M6.545 12.001H17.455" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"></path><path d="M12.003 6.545V17.455" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="black"></path></svg><span class="_title_boa78_27">Create</span></div></div><a class="" href="http://localhost:5173/profile" data-discover="true"><div class="_sidebarProfile_boa78_79" bis_skin_checked="1"><img alt="Profile" class="_sidebarProfileIcon_boa78_91" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20height='24px'%20width='24px'%20fill='%231f1f1f'%3e%3cpath%20d='M12,12q-1.65,0-2.82-1.18T8,8q0-1.65,1.18-2.82T12,4q1.65,0,2.82,1.18T16,8q0,1.65-1.18,2.82T12,12Zm-8,8v-2.8q0-0.85,0.44-1.56t1.16-1.09q1.55-0.78,3.15-1.16T12,13q1.65,0,3.25,0.39t3.15,1.16q0.72,0.38,1.16,1.09T20,17.2V20H4Zm2-2h12v-0.8q0-0.28-0.14-0.5t-0.36-0.35q-1.35-0.68-2.72-1.01T12,15q-1.4,0-2.78,0.34T6.5,16.35q-0.23,0.13-0.36,0.35T6,17.2V18Zm6-8q0.83,0,1.41-0.59T14,8q0-0.83-0.59-1.41T12,6q-0.83,0-1.41,0.59T10,8q0,0.83,0.59,1.41T12,10Zm0-2Zm0,10Z'/%3e%3c/svg%3e"><span class="_title_boa78_27">Profile</span></div></a><button class="_logOutIcon_boa78_111"><img alt="logout" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20height='24px'%20width='24px'%20fill='%231f1f1f'%3e%3cpath%20d='M5,21q-0.83,0-1.41-0.59T3,19V5Q3,4.17%203.59,3.59T5,3h7V5H5V19h7v2H5Zm11-4l-1.38-1.45L17.18,13H9V11h8.18L14.63,8.45L16,7l5,5l-5,5Z'/%3e%3c/svg%3e"><span>Log out</span></button></div><div bis_skin_checked="1"><div class="_panel_1oukj_1 " bis_skin_checked="1"><div class="_searchPanel_ooifd_1" bis_skin_checked="1"><p class="_title_ooifd_19">Search</p><div class="_inputWrapper_ooifd_73" bis_skin_checked="1"><input class="_input_ooifd_43" placeholder="Search" type="text" value=""></div><p class="_titleRecent_ooifd_31">Recent</p></div></div></div></div></aside><main class="_main_rxory_35"><div class="_messagesContainer_19en7_1" bis_skin_checked="1"><div class="_chats_19en7_33" bis_skin_checked="1"><div class="_header_19en7_19" bis_skin_checked="1">itcareerhub</div><div bis_skin_checked="1"><button type="button" class="_chatItem_1ewvn_1 _active_1ewvn_33"><img alt="anna_smith" class="_avatar_1ewvn_41" src="./ICHGRAM_files/300"><div class="_content_1ewvn_59" bis_skin_checked="1"><p class="_username_1ewvn_69">anna_smith</p><p class="_message_1ewvn_81">Are you working on your project?</p></div><span class="_time_1ewvn_97">10:30</span></button><button type="button" class="_chatItem_1ewvn_1 "><img alt="alex_johnson" class="_avatar_1ewvn_41" src="./ICHGRAM_files/300(1)"><div class="_content_1ewvn_59" bis_skin_checked="1"><p class="_username_1ewvn_69">alex_johnson</p><p class="_message_1ewvn_81">Hello! How are you?</p></div><span class="_time_1ewvn_97">15:45</span></button></div></div><div class="_chat_19en7_33" bis_skin_checked="1"><div class="_chatHeader_19en7_91" bis_skin_checked="1"><div class="_chatHeader_8l9mp_1" bis_skin_checked="1"><img alt="anna_smith" class="_avatar_8l9mp_15" src="./ICHGRAM_files/300"><p class="_username_8l9mp_29">anna_smith</p></div></div><div class="_chatBody_19en7_109" bis_skin_checked="1"><div class="_userInfo_19en7_127" bis_skin_checked="1"><div class="_userInfo_scf62_1" bis_skin_checked="1"><img alt="anna_smith" class="_avatar_scf62_19" src="./ICHGRAM_files/300"><p class="_username_scf62_35">anna_smith</p><div class="_usernameDesc_scf62_49" bis_skin_checked="1"><span>anna_smith</span><svg width="3" height="3" viewBox="0 0 3 3" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M-0.000442147 1.38455V1.14704C-0.000442147 0.814909 0.103831 0.540709 0.312378 0.324439C0.524786 0.108168 0.812504 3.24249e-05 1.17553 3.24249e-05C1.54242 3.24249e-05 1.83207 0.108168 2.04447 0.324439C2.25688 0.540709 2.36309 0.814909 2.36309 1.14704V1.38455C2.36309 1.71282 2.25688 1.98509 2.04447 2.20136C1.83593 2.41377 1.54821 2.51997 1.18132 2.51997C0.818297 2.51997 0.530579 2.41377 0.318171 2.20136C0.105762 1.98509 -0.000442147 1.71282 -0.000442147 1.38455Z" fill="black"></path></svg><span>ICHgram</span></div><a class="_profileLink_scf62_75" href="http://localhost:5173/profile/user2" data-discover="true">View Profile</a></div></div><div class="_messageDate_19en7_141" bis_skin_checked="1"><div class="_date_of892_1" bis_skin_checked="1">Dec 04, 2026, 12:42 AM</div></div><div class="_messagesList_19en7_147" bis_skin_checked="1"><div class="_message_8qf51_1 _other_8qf51_25" bis_skin_checked="1"><div class="_messageRow_8qf51_9" bis_skin_checked="1"><img alt="anna_smith" class="_avatar_8qf51_59" src="./ICHGRAM_files/300"><div class="_bubble_8qf51_33" bis_skin_checked="1"><p class="_text_8qf51_45">Hi! How are you?</p><span class="_time_8qf51_91">10:25 AM</span></div></div></div><div class="_message_8qf51_1 _own_8qf51_17" bis_skin_checked="1"><div class="_messageRow_8qf51_9" bis_skin_checked="1"><div class="_bubble_8qf51_33" bis_skin_checked="1"><p class="_textOwn_8qf51_45">I am fine, thank you!</p><span class="_timeOwn_8qf51_91">10:27 AM</span></div><img alt="kateryna_g" class="_avatar_8qf51_59" src="./ICHGRAM_files/300(2)"></div></div><div class="_message_8qf51_1 _other_8qf51_25" bis_skin_checked="1"><div class="_messageRow_8qf51_9" bis_skin_checked="1"><img alt="anna_smith" class="_avatar_8qf51_59" src="./ICHGRAM_files/300"><div class="_bubble_8qf51_33" bis_skin_checked="1"><p class="_text_8qf51_45">Are you working on your project?</p><span class="_time_8qf51_91">10:30 AM</span></div></div></div><div class="_message_8qf51_1 _own_8qf51_17" bis_skin_checked="1"><div class="_messageRow_8qf51_9" bis_skin_checked="1"><div class="_bubble_8qf51_33" bis_skin_checked="1"><p class="_textOwn_8qf51_45">как дела</p><span class="_timeOwn_8qf51_91">12:41 AM</span></div><img alt="kateryna_g" class="_avatar_8qf51_59" src="./ICHGRAM_files/300(2)"></div></div><div class="_message_8qf51_1 _own_8qf51_17" bis_skin_checked="1"><div class="_messageRow_8qf51_9" bis_skin_checked="1"><div class="_bubble_8qf51_33" bis_skin_checked="1"><p class="_textOwn_8qf51_45">прпрпрпрпрпрпрпрпрпивет</p><span class="_timeOwn_8qf51_91">12:41 AM</span></div><img alt="kateryna_g" class="_avatar_8qf51_59" src="./ICHGRAM_files/300(2)"></div></div><div class="_message_8qf51_1 _own_8qf51_17" bis_skin_checked="1"><div class="_messageRow_8qf51_9" bis_skin_checked="1"><div class="_bubble_8qf51_33" bis_skin_checked="1"><p class="_textOwn_8qf51_45">Maryna</p><span class="_timeOwn_8qf51_91">12:42 AM</span></div><img alt="kateryna_g" class="_avatar_8qf51_59" src="./ICHGRAM_files/300(2)"></div></div><div class="_message_8qf51_1 _own_8qf51_17" bis_skin_checked="1"><div class="_messageRow_8qf51_9" bis_skin_checked="1"><div class="_bubble_8qf51_33" bis_skin_checked="1"><p class="_textOwn_8qf51_45">ыотсотсолвслвы</p><span class="_timeOwn_8qf51_91">12:42 AM</span></div><img alt="kateryna_g" class="_avatar_8qf51_59" src="./ICHGRAM_files/300(2)"></div></div><div class="_message_8qf51_1 _own_8qf51_17" bis_skin_checked="1"><div class="_messageRow_8qf51_9" bis_skin_checked="1"><div class="_bubble_8qf51_33" bis_skin_checked="1"><p class="_textOwn_8qf51_45">совытлсоытл\ос\</p><span class="_timeOwn_8qf51_91">12:42 AM</span></div><img alt="kateryna_g" class="_avatar_8qf51_59" src="./ICHGRAM_files/300(2)"></div></div><div class="_message_8qf51_1 _own_8qf51_17" bis_skin_checked="1"><div class="_messageRow_8qf51_9" bis_skin_checked="1"><div class="_bubble_8qf51_33" bis_skin_checked="1"><p class="_textOwn_8qf51_45">чфсчфысфыс</p><span class="_timeOwn_8qf51_91">12:42 AM</span></div><img alt="kateryna_g" class="_avatar_8qf51_59" src="./ICHGRAM_files/300(2)"></div></div></div></div><div class="_messageInput_19en7_167" bis_skin_checked="1"><form class="_messageInput_str5v_1"><input placeholder="Write a message..." class="_input_str5v_17" type="text" value="" name="text"></form></div></div></div></main></div><div class="_footer_1as3l_1" bis_skin_checked="1"><nav class="_nav_1as3l_21"><a class="_link_1as3l_37" href="http://localhost:5173/" data-discover="true">Home</a><a class="_link_1as3l_37" href="http://localhost:5173/search" data-discover="true">Search</a><a class="_link_1as3l_37" href="http://localhost:5173/explore" data-discover="true">Explore</a><a aria-current="page" class="_link_1as3l_37 active" href="http://localhost:5173/messages" data-discover="true">Messages</a><a class="_link_1as3l_37" href="http://localhost:5173/notifications" data-discover="true">Notifications</a><a class="_link_1as3l_37" href="http://localhost:5173/create" data-discover="true">Create</a></nav><p class="_copyright_1as3l_39">© 2026 ICHgram</p></div></div></div></div>
+    <script type="module" src="./ICHGRAM_files/main.jsx"></script>
+  
+
+</body></html>

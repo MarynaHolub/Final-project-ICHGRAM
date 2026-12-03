@@ -1,0 +1,21 @@
+.messageInput {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 66px 17px;
+  
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 51px;
+  border: 1px solid #dbdbdb;
+  border-radius: 24px;
+  outline: none;
+  font-size: 14px;
+}
+
+.input:focus {
+  border-color: #3797f0;
+}

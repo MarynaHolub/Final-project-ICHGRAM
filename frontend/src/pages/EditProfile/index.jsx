@@ -89,8 +89,10 @@ function EditProfile() {
             className={styles.iconProfile}
           />
           <div>
-            <p className={styles.text}>{user.username}</p>
-            <p className={styles.bio}>{user.bio}</p>
+            {/* <p className={styles.text}>{user.username}</p>
+            <p className={styles.bio}>{user.bio}</p> */}
+            <p className={styles.text}>{username}</p>
+            <p className={styles.bio}>{bio}</p>
           </div>
 
           <div className={styles.photo}>

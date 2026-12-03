@@ -1,0 +1,57 @@
+.message {
+  display: flex;
+  width: 100%;
+}
+.messageRow {
+  display: flex;
+  gap: 8px;
+}
+.own {
+  justify-content: flex-end;
+}
+
+.other {
+  justify-content: flex-start;
+}
+
+.bubble {
+  max-width: 70%;
+  padding: 22px 18px;
+  border-radius: 16px;
+  background-color: #efefef;
+}
+.textOwn {
+  color: #fff;
+}
+.own .bubble {
+  background-color: #4d00ff;
+  color: #fff;
+}
+.avatar {
+  border-radius: 14px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-secondary);
+}
+.text,
+.textOwn {
+  margin: 0;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 129%;
+
+  overflow-wrap: anywhere;
+}
+.textOwn,
+.timeOwn {
+  color: #fff;
+}
+
+.time,
+.timeOwn {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  text-align: right;
+  opacity: 0.7;
+}

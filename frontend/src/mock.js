@@ -378,3 +378,54 @@ export const notifications = [
     createdAt: '2026-12-01T15:30:00.000Z',
   },
 ];
+
+export const chats = [
+  {
+    _id: 'conversation1',
+    participants: ['user1', 'user2'],
+    createdAt: '2026-12-01T10:00:00',
+    updatedAt: '2026-12-03T10:30:00',
+  },
+  {
+    _id: 'conversation2',
+    participants: ['user1', 'user3'],
+    createdAt: '2026-12-02T14:00:00',
+    updatedAt: '2026-12-02T15:45:00',
+  },
+];
+
+
+export const messages = [
+  {
+    _id: 'message1',
+    chatId: 'conversation1',
+    senderId: 'user2',
+    text: 'Hi! How are you?',
+    createdAt: '2026-12-03T10:25:00',
+    isRead: true,
+  },
+  {
+    _id: 'message2',
+    chatId: 'conversation1',
+    senderId: 'user1',
+    text: 'I am fine, thank you!',
+    createdAt: '2026-12-03T10:27:00',
+    isRead: true,
+  },
+  {
+    _id: 'message3',
+    chatId: 'conversation1',
+    senderId: 'user2',
+    text: 'Are you working on your project?',
+    createdAt: '2026-12-03T10:30:00',
+    isRead: false,
+  },
+  {
+    _id: 'message4',
+    chatId: 'conversation2',
+    senderId: 'user3',
+    text: 'Hello! How are you?',
+    createdAt: '2026-12-02T15:45:00',
+    isRead: false,
+  },
+];

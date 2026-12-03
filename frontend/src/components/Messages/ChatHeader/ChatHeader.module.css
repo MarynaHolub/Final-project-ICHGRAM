@@ -1,0 +1,21 @@
+.chatHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  border: 1px solid var(--color-secondary);
+}
+
+.username {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 125%;
+}
+
+

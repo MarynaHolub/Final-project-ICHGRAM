@@ -1,0 +1,88 @@
+.messagesContainer {
+  display: flex;
+  width: 100%;
+  height: calc(100vh - 180px);
+  min-height: 600px;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.header {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 125%;
+  margin: 37px 24px 58px;
+}
+
+.chats {
+  width: 397px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--color-secondary);
+  overflow-y: auto;
+}
+
+.chatsHeader {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-secondary);
+}
+
+.chatsList {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.chatHeader {
+  height: 53px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--color-secondary);
+}
+
+.chatBody {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.messageDate {
+  flex-shrink: 0;
+}
+.messagesList {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 17px;
+  overflow-y: auto;
+}
+
+.messageInput {
+  flex-shrink: 0;
+}
+
+
