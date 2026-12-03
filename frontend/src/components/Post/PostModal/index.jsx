@@ -1,8 +1,7 @@
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import PostCard from '../PostCard';
 import styles from './PostModal.module.css';
-
-// useParams() возвращает объект с параметрами текущего маршрута
+import { useEffect } from 'react';
 
 function PostModal() {
   const { id } = useParams(); //  позволяет сразу достать id из объекта
@@ -17,6 +16,21 @@ function PostModal() {
     navigate(-1);
   };
 
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        navigate(-1);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [navigate]);
+
   return (
     // Закрытие окна при клике на затемнённую область.
     // stopPropagation(), чтобы клик внутри окна не закрывал ег
@@ -26,11 +40,19 @@ function PostModal() {
           ×
         </button> */}
 
-        <PostCard postId={id} initialPost={initialPost} variant="modal" focusComment={focusComment} />
+        <PostCard
+          postId={id}
+          initialPost={initialPost}
+          variant="modal"
+          focusComment={focusComment}
+        />
       </div>
     </div>
   );
 }
 
 export default PostModal;
+
 // NavLink передаёт ID через URL, Route определяет имя параметра (:id), а useParams() извлекает его в компоненте
+
+// useParams() возвращает объект с параметрами текущего маршрута

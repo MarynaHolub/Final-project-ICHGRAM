@@ -40,9 +40,10 @@
   right: 0;
 }
 .removeButton {
-  position: absolute;
+  /* position: absolute;
   top: 0;
-  right: 70px;
+  right: 70px; */
+  display: none;
 }
 .content {
   display: flex;
@@ -105,7 +106,7 @@
   align-items: center;
   gap: 12px;
   padding: 18px;
-  margin-bottom: 16px;
+  /* margin-bottom: 16px; */
 }
 
 .avatar {
@@ -147,9 +148,9 @@
   .header {
     text-align: start;
   }
-  .removeButton {
+  /* .removeButton {
     right: 50px;
-  }
+  } */
   .content {
     flex-direction: column;
   }

@@ -89,7 +89,9 @@ function Create() {
             buttonContent={<UploadIcon />}
           />
 
-          {(localError || createError) && <p className={styles.error}>{localError || createError}</p>}
+          {(localError || createError) && (
+            <p className={styles.error}>{localError || createError}</p>
+          )}
 
           <button
             type="submit"
@@ -114,10 +116,11 @@ function Create() {
             <textarea
               id="description"
               value={description}
-              maxlength={200}
+              maxLength={200}
               onChange={(e) => setDescription(e.target.value)}
               rows="8"
               className={styles.textArea}
+              placeholder="Describe what your post is about"
             />
           </div>
 
