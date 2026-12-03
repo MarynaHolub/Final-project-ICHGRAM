@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { users as mockUsers, follows as mockFollows } from '../../../mock.js';
 import { followsSelectors } from '../../../redux/slices/followSlice';
-import { followUser } from '../../../redux/thunks/followThunks';
+import { followUser, unfollowUser } from '../../../redux/thunks/followThunks';
 import PunctIcon from '../../../assets/icons/punct.svg?react';
 import styles from './PostHeader.module.css';
 import PostDate from '../PostDate/index.jsx';
@@ -40,9 +40,13 @@ function PostHeader({ userId, description, createdAt, variant = 'modal' }) {
   // Состояние выполнения действия
   const actionLoading = useSelector((state) => state.follows.actionLoading);
 
-  // Подписываемся на автора
-  const handleFollow = () => {
-    dispatch(followUser(userId));
+  // Подписываемся на автора или отписываемся
+  const handleFollowToggle = () => {
+    if (isFollowing) {
+      dispatch(unfollowUser(userId));
+    } else {
+      dispatch(followUser(userId));
+    }
   };
 
   if (!user) return null; // Если нет пользователя, компонент ничего не отображает — не будет пустого блока
@@ -65,14 +69,14 @@ function PostHeader({ userId, description, createdAt, variant = 'modal' }) {
         {variant === 'feed' && createdAt && <PostDate createdAt={createdAt} />}
         <PunctIcon className={styles.punctIcon} />
 
-        {!isOwner && !isFollowing && (
+        {!isOwner && (
           <button
             type="button"
             className={styles.followBtn}
-            onClick={handleFollow}
+            onClick={handleFollowToggle}
             disabled={actionLoading}
           >
-            Follow
+            {isFollowing ? 'Unfollow' : 'Follow'}
           </button>
         )}
 

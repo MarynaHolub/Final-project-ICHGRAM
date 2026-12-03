@@ -1,0 +1,25 @@
+.notFound {
+  display: flex;
+  gap: 44px;
+  margin: 94px 119px;
+}
+
+.img {
+  width: 380px;
+}
+.title {
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 56%;
+}
+.text {
+  margin-top: 24px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 125%;
+  color: var(--color-primary);
+  max-width: 475px;
+}
+.homeButton {
+  font-weight: 600;
+}

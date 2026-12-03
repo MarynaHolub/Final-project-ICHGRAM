@@ -121,7 +121,7 @@ function EditProfile() {
             onChange={(e) => setBio(e.target.value)}
             maxLength={150}
             rows={3}
-            className={styles.input}
+            className={styles.textArea}
           />
 
           <button type="submit" className={styles.btn}>

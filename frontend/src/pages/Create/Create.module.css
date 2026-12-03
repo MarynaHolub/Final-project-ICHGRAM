@@ -88,7 +88,8 @@
   display: block;
   margin: 0 auto;
   max-width: 573px;
-  max-height: 521px;
+  /* max-height: 521px; */
+  height: 521px;
   border-radius: 0%;
   object-fit: contain;
 }

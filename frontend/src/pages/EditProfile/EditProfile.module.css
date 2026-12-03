@@ -1,27 +1,34 @@
+
 .editProfile {
-  margin-top: 48px;
+  margin: 48px auto 0;
+  width: 100%;
+  max-width: 610px;
 }
+
 .title {
   font-weight: 700;
   font-size: 20px;
   line-height: 125%;
 }
+
 .content {
   margin-top: 44px;
   display: flex;
   align-items: center;
   gap: 16px;
   border-radius: 20px;
-  width: 610px;
+  width: 100%;
+  max-width: 610px;
   padding: 16px;
-
   background: #efefef;
 }
+
 .text {
   font-weight: 700;
   font-size: 16px;
   line-height: 125%;
 }
+
 .bio {
   margin-top: 9px;
   font-weight: 400;
@@ -29,49 +36,108 @@
   line-height: 129%;
   color: var(--color-primary);
 }
+
 .iconProfile {
+  flex-shrink: 0;
   border: 1px solid var(--color-secondary);
   border-radius: 50%;
-
   width: 56px;
   height: 56px;
   object-fit: cover;
 }
+
 .photo {
-  margin-left: 111px;
+  margin-left: auto;
+  flex-shrink: 0;
 }
+
 .form {
   margin-top: 33px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+  width: 100%;
+  max-width: 610px;
 }
-.input {
+
+.input, .textArea {
+  box-sizing: border-box;
+  width: 100%;
   border: 1px solid #dbdbdb;
   border-radius: 12px;
-  width: 610px;
   padding: 12px 17px;
-
   font-weight: 600;
   font-size: 14px;
   line-height: 129%;
 }
+.textArea{
+   resize: none;
+}
 .inputColor {
   color: #00376b;
 }
+
 .btn {
   align-self: flex-start;
-  margin-top: 51px;
-
+  margin-top: 31px;
   font-weight: 600;
   font-size: 14px;
   line-height: 129%;
   text-align: center;
   color: #fff;
   border: none;
-
   border-radius: 8px;
   padding: 7px 93px;
   background: #0095f6;
   cursor: pointer;
+}
+
+/* Планшеты */
+@media (max-width: 768px) {
+  .editProfile {
+    margin-top: 32px;
+  }
+  .content {
+    margin-top: 30px;
+  }
+  .form {
+    margin-top: 28px;
+  }
+}
+
+/* Мобильные */
+@media (max-width: 480px) {
+  .editProfile {
+    margin-top: 24px;
+  }
+  .title {
+    font-size: 18px;
+  }
+  .content {
+    margin-top: 24px;
+    padding: 12px;
+    gap: 10px;
+  }
+  .text {
+    font-size: 14px;
+  }
+  .bio {
+    font-size: 12px;
+  }
+  .iconProfile {
+    width: 48px;
+    height: 48px;
+  }
+  .photo {
+    font-size: 12px;
+  }
+  .form {
+    margin-top: 24px;
+    gap: 16px;
+  }
+  .btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px;
+  }
 }

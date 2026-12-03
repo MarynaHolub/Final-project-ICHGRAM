@@ -89,7 +89,7 @@ function ImageUpload({
         </div>
       )}
 
-      {error && <p>{error}</p>}
+      {error && <p className={styles.error}>{error}</p>}
     </div>
   );
 }
