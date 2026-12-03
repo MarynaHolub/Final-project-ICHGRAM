@@ -1,23 +1,27 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-
+import styles from './Create.module.css';
 import ImageUpload from '../../components/ImageUpload';
 import { fileToDataUrl } from '../../utils/fileToDataUrl.js';
 import { createPost } from '../../redux/thunks/postThunks';
 import EmojiPicker from '../../components/EmojiPicker';
 import smileIcon from '../../assets/icons/smile.svg';
+import UploadIcon from '../../assets/icons/uploadIcon.svg?react';
+import { users as mockUsers } from '../../mock.js';
 
 function Create() {
   const dispatch = useDispatch();
 
   const { createLoading, createError } = useSelector((state) => state.posts);
 
-  const [image, setImage] = useState(null);
+  const reduxUser = useSelector((state) => state.auth.user);
+  const currentUser =
+    reduxUser || mockUsers.find((user) => user._id === 'user1');
 
+  const [image, setImage] = useState(null);
   const [description, setDescription] = useState('');
   const [localError, setLocalError] = useState(null);
   const [uploadKey, setUploadKey] = useState(0);
-
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
   const handleEmojiSelect = (emoji) => {
@@ -45,7 +49,6 @@ function Create() {
       await dispatch(
         createPost({
           image: imageUrl,
-
           description,
         }),
       ).unwrap();
@@ -65,39 +68,68 @@ function Create() {
   };
 
   return (
-    <div>
-      <h2>Create new Post</h2>
+    <div className={styles.wrapper}>
+      <div className={styles.headerBorder}>
+        <h2 className={styles.header}>Create new post</h2>
+      </div>
 
-      <form onSubmit={handleSubmit}>
-        <ImageUpload
-          type="post"
-          onImageSelect={handlePostImageSelect}
-          key={uploadKey}
-        />
-
-        <button
-          type="button"
-          onClick={() => setShowEmojiPicker((prev) => !prev)}
-        >
-          <img src={smileIcon} alt="Choose emoji" />
-        </button>
-
-        {showEmojiPicker && <EmojiPicker onEmojiSelect={handleEmojiSelect} />}
-
-        <div>
-          <textarea
-            id="description"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
+      <div className={styles.content}>
+        <form onSubmit={handleSubmit} className={styles.form}>
+          <ImageUpload
+            type="post"
+            onImageSelect={handlePostImageSelect}
+            key={uploadKey}
+            labelClassName={styles.customLabel}
+            previewPhotoClassName={styles.customPhoto}
+            removeButtonClassName={styles.removeButton}
+            buttonContent={<UploadIcon />}
           />
+
+          {(localError || createError) && <p>{localError || createError}</p>}
+
+          <button
+            type="submit"
+            disabled={!image || createLoading}
+            className={styles.button}
+          >
+            {createLoading ? 'Sharing...' : 'Share'}
+          </button>
+        </form>
+
+        <div className={styles.contentRight}>
+          <div className={styles.userInfo}>
+            <img
+              src={currentUser?.avatar}
+              alt={currentUser?.username}
+              className={styles.avatar}
+            />
+            <span className={styles.username}>{currentUser?.username}</span>
+          </div>
+
+          <div>
+            <textarea
+              id="description"
+              value={description}
+              maxlength={200}
+              onChange={(e) => setDescription(e.target.value)}
+              rows="8"
+              className={styles.textArea}
+            />
+          </div>
+
+          <div className={styles.charCounter}>{description.length} / 200</div>
+
+          <button
+            type="button"
+            onClick={() => setShowEmojiPicker((prev) => !prev)}
+            className={styles.buttonEmoji}
+          >
+            <img src={smileIcon} alt="Choose emoji" className={styles.iconEmoji} />
+          </button>
+
+          {showEmojiPicker && <EmojiPicker onEmojiSelect={handleEmojiSelect} />}
         </div>
-
-        {(localError || createError) && <p>{localError || createError}</p>}
-
-        <button type="submit" disabled={!image || createLoading}>
-          {createLoading ? 'Sharing...' : 'Share'}
-        </button>
-      </form>
+      </div>
     </div>
   );
 }

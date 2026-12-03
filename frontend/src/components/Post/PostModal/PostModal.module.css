@@ -12,18 +12,15 @@
 
 .modal {
   position: relative;
-
   width: 90%;
   max-width: 1000px;
   max-height: 90vh;
-
   display: flex;
   justify-content: center;
   align-items: center;
 
   background-color: #ffffff;
   border-radius: 4px;
-
   overflow: auto;
 }
 

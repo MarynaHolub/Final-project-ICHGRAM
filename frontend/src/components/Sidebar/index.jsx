@@ -1,5 +1,5 @@
 import styles from './Sidebar.module.css';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import HomeIcon from '../../assets/icons/home.svg?react';
 import HomeActiveIcon from '../../assets/icons/home-filled.svg?react';
 import SearchIcon from '../../assets/icons/search.svg?react';
@@ -30,10 +30,20 @@ function Sidebar() {
     );
   };
 
+  const navigate = useNavigate();
   const location = useLocation();
 
-  console.log('Current URL:', location.pathname);
-  console.log('Active panel:', activePanel);
+  const handleCreateClick = () => {
+    setActivePanel(null);
+
+    // console.log('Location before navigate:', location);
+
+    navigate('/create', {
+      state: {
+        backgroundLocation: location,
+      },
+    });
+  };
 
   return (
     <div className={styles.sidebar}>
@@ -169,7 +179,7 @@ function Sidebar() {
           </span>
         </div>
 
-        <NavLink to="/create" end onClick={() => setActivePanel(null)}>
+        {/* <NavLink to="/create" end onClick={() => setActivePanel(null)}>
           {({ isActive }) => (
             <div className={styles.sidebarContent}>
               <CreateIcon className={styles.sidebarIcon} />
@@ -182,7 +192,14 @@ function Sidebar() {
               </span>
             </div>
           )}
-        </NavLink>
+        </NavLink> */}
+
+        <div onClick={handleCreateClick}>
+          <div className={styles.sidebarContent}>
+            <CreateIcon className={styles.sidebarIcon} />
+            <span className={styles.title}>Create</span>
+          </div>
+        </div>
 
         <NavLink to="/profile" onClick={() => setActivePanel(null)}>
           {({ isActive }) => (
@@ -220,3 +237,8 @@ export default Sidebar;
 
 // NavLink автоматически добавляет класс active, когда текущий URL соответствует маршруту
 // Для точных маршрутов исп - end
+
+// useNavigate() позволяет перейти на /create;
+// useLocation() получает текущий маршрут;
+// backgroundLocation передаёт текущий маршрут в состояние навигации;
+// setActivePanel(null) закрывает открытые панели.

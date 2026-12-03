@@ -2,11 +2,11 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import './App.css';
 import Layout from './components/Layout';
 import Main from './pages/Main';
-import Search from './pages/Search';
+
 import Explore from './pages/Explore';
 import Messages from './pages/Messages';
-// import Notifications from './pages/Notifications';
-import Create from './pages/Create';
+
+// import Create from './pages/Create';
 import Profile from './pages/Profile';
 import Login from './pages/LogIn';
 import Register from './pages/Register';
@@ -17,11 +17,11 @@ import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import EditProfile from './pages/EditProfile';
 import PostModal from './components/Post/PostModal';
+import CreatePostModal from './components/Post/CreatePostModal';
 
 function App() {
-
   const location = useLocation();
-  const backgroundLocation = location.state?.backgroundLocation
+  const backgroundLocation = location.state?.backgroundLocation;
   return (
     <div className="app">
       <Routes location={backgroundLocation || location}>
@@ -38,15 +38,14 @@ function App() {
           <Route element={<Layout />}> */}
           <Route path="/" element={<Layout />}>
             <Route path="/home" element={<Main />} />
-            <Route path="/search" element={<Search />} />
+
             <Route path="/explore" element={<Explore />} />
             <Route path="/messages" element={<Messages />} />
-            {/* <Route path="/notifications" element={<Notifications />} /> */}
-            <Route path="/create" element={<Create />} />
+
+            {/* <Route path="/create" element={<Create />} /> */}
             <Route path="/profile" element={<Profile />} />
             <Route path="/profile/edit" element={<EditProfile />} />
             <Route path="/profile/:id" element={<Profile />} />
-            
           </Route>
         </Route>
       </Routes>
@@ -54,6 +53,7 @@ function App() {
       {backgroundLocation && (
         <Routes>
           <Route path="/post/:id" element={<PostModal />} />
+          <Route path="/create" element={<CreatePostModal />} />
         </Routes>
       )}
     </div>

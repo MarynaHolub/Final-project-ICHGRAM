@@ -130,10 +130,18 @@ export const createPost = createAsyncThunk(
       // const response = await axios.post('/api/posts', formData);
       // return response.data;
 
+      // Получаем текущего авторизованного пользователя
+      const state = thunkAPI.getState();
+      const currentUser = state.auth.user;
+
+      if (!currentUser) {
+        return thunkAPI.rejectWithValue('User is not authorized');
+      }
+
       // Временно имитируем создание публикации
       const newPost = {
         _id: `post-${Date.now()}`,
-        userId: currentUserId,
+        userId: currentUser._id,
         image,
         description,
         createdAt: new Date().toISOString(),

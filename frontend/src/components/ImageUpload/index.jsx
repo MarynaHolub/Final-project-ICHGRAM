@@ -2,7 +2,14 @@ import { useEffect, useState } from 'react';
 import styles from './ImageUpload.module.css';
 import { validateImage } from '../../utils/validateImage';
 
-function ImageUpload({ onImageSelect, type = 'post' }) {
+function ImageUpload({
+  onImageSelect,
+  type = 'post',
+  labelClassName = '',
+  previewPhotoClassName = '',
+  removeButtonClassName = '',
+  buttonContent = 'New photo',
+}) {
   const [preview, setPreview] = useState(null);
   const [error, setError] = useState('');
 
@@ -47,7 +54,7 @@ function ImageUpload({ onImageSelect, type = 'post' }) {
 
   const handleRemove = () => {
     if (preview) {
-      URL.revokeObjectURL(preview);  // освобождать память через URL.revokeObjectURL()
+      URL.revokeObjectURL(preview); // освобождать память через URL.revokeObjectURL()
     }
 
     setPreview(null);
@@ -57,21 +64,26 @@ function ImageUpload({ onImageSelect, type = 'post' }) {
 
   return (
     <div className={styles.upload}>
-      <label className={styles.label}>
-        New photo
+      {!preview && (
+      <label className={`${styles.label} ${labelClassName}`}>
+        {buttonContent}
         <input
           type="file"
           accept="image/jpeg,image/png,image/webp"
           onChange={handleChange}
           hidden
         />
-      </label>
+      </label>)}
 
       {preview && (
         <div className={styles.preview}>
-          <img src={preview} alt="Preview" className={styles.previewPhoto} />
+          <img
+            src={preview}
+            alt="Preview"
+            className={`${styles.previewPhoto} ${previewPhotoClassName}`}
+          />
 
-          <button type="button" onClick={handleRemove}>
+          <button type="button" onClick={handleRemove} className={removeButtonClassName}>
             Remove
           </button>
         </div>

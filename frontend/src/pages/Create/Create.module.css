@@ -1,0 +1,123 @@
+.headerBorder {
+  position: relative;
+  border-bottom: 1px solid var(--color-primary);
+}
+
+.header {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 150%;
+  text-align: center;
+  padding: 11.5px 0;
+}
+
+.button,
+.removeButton {
+  padding: 15px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+  text-align: right;
+  color: #0095f6;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.button {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.removeButton {
+  position: absolute;
+  top: 0;
+  right: 70px;
+}
+.content {
+  display: flex;
+}
+
+.form {
+  flex: 2;
+  max-width: 573px;
+  max-height: 521px;
+}
+.textArea {
+  width: 100%;
+  border: none;
+  padding: 8px;
+  resize: none;
+}
+
+.charCounter {
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 133%;
+  text-align: right;
+  color: #c7c7c7;
+  margin-right: 20px;
+}
+.customLabel {
+  display: block;
+  margin: 0 auto;
+  max-width: 573px;
+  height: 521px;
+  background-color: #fafafa;
+}
+.customPhoto {
+  display: block;
+  margin: 0 auto;
+  max-width: 573px;
+  max-height: 521px;
+  border-radius: 0%;
+  object-fit: contain;
+}
+.contentRight {
+  margin-bottom: 13px;
+  padding: 18px;
+  flex: 1;
+  max-width: 573px;
+  height: 521px;
+  border-bottom: 1px solid var(--color-primary);
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid var(--color-secondary);
+}
+
+.username {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 129%;
+}
+
+.iconEmoji path {
+  fill: currentColor; /* тогда цвет можно менять обычным свойством color */
+}
+
+.buttonEmoji {
+  border: none;
+  background: none;
+  color: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+  .header {
+    text-align: start;
+  }
+  /* .wrapper {
+    display: flex;
+    flex-direction: column;
+  } */
+}
