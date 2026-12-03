@@ -8,6 +8,7 @@ import EmojiPicker from '../../components/EmojiPicker';
 import smileIcon from '../../assets/icons/smile.svg';
 import UploadIcon from '../../assets/icons/uploadIcon.svg?react';
 import { users as mockUsers } from '../../mock.js';
+import { useNavigate } from 'react-router-dom';
 
 function Create() {
   const dispatch = useDispatch();
@@ -24,6 +25,8 @@ function Create() {
   const [uploadKey, setUploadKey] = useState(0);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
+  const navigate = useNavigate();
+
   const handleEmojiSelect = (emoji) => {
     setDescription((prev) => prev + emoji);
     setShowEmojiPicker(false);
@@ -38,7 +41,6 @@ function Create() {
     e.preventDefault();
 
     if (!image) return;
-
     setLocalError(null);
 
     try {
@@ -55,11 +57,13 @@ function Create() {
 
       // Очищаем форму после успешного создания
       setImage(null);
-
       setDescription('');
 
       // Сбрасываем ImageUpload
       setUploadKey((prev) => prev + 1);
+
+      // Закрываем модальное окно
+      navigate(-1);
     } catch (error) {
       setLocalError(
         typeof error === 'string' ? error : 'Не удалось создать публикацию',
@@ -85,7 +89,7 @@ function Create() {
             buttonContent={<UploadIcon />}
           />
 
-          {(localError || createError) && <p>{localError || createError}</p>}
+          {(localError || createError) && <p className={styles.error}>{localError || createError}</p>}
 
           <button
             type="submit"
@@ -124,8 +128,13 @@ function Create() {
             onClick={() => setShowEmojiPicker((prev) => !prev)}
             className={styles.buttonEmoji}
           >
-            <img src={smileIcon} alt="Choose emoji" className={styles.iconEmoji} />
+            <img
+              src={smileIcon}
+              alt="Choose emoji"
+              className={styles.iconEmoji}
+            />
           </button>
+          <div className={styles.border}></div>
 
           {showEmojiPicker && <EmojiPicker onEmojiSelect={handleEmojiSelect} />}
         </div>
