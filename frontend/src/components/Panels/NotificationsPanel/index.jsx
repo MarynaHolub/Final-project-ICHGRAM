@@ -34,6 +34,7 @@ function NotificationsPanel({ isOpen, onClose }) {
               <NotificationItem
                 key={notification._id}
                 notification={notification}
+                onClose={onClose}
               />
             ))
           ) : (
@@ -49,6 +50,7 @@ function NotificationsPanel({ isOpen, onClose }) {
               <NotificationItem
                 key={notification._id}
                 notification={notification}
+                onClose={onClose}
               />
             ))}
           </div>

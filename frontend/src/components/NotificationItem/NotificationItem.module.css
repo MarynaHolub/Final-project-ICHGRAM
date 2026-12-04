@@ -55,3 +55,28 @@ line-height: 129%;
   object-fit: cover;
   flex-shrink: 0;
 }
+
+
+.profileButton,
+.postButton {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.username {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profileButton:hover,
+.username:hover,
+.postButton:hover {
+  opacity: 0.8;
+}

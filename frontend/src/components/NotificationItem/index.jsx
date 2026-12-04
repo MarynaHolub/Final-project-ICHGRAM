@@ -1,38 +1,59 @@
+
 import { useSelector, useDispatch } from 'react-redux';
+import { useNavigate, useLocation } from 'react-router-dom';
+
 import { users as mockUsers, posts as mockPosts } from '../../mock.js';
 import styles from './NotificationItem.module.css';
 
 import { markAsRead } from '../../redux/slices/notificationSlice.js';
 
-function NotificationItem({ notification }) {
+function NotificationItem({ notification, onClose }) {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  // При клике помечаем уведомление как прочитанное
-  const handleClick = () => {
-    if (!notification.isRead) {
-      dispatch(markAsRead(notification._id));
-    }
-  };
-
-  // Получаем пользователей из Redux или mock
   const usersFromRedux = useSelector((state) => state.users.users);
-
-  // Получаем публикации из Redux или mock
   const postsFromRedux = useSelector((state) => state.posts);
 
-  // Ищем публикацию сначала в Redux, затем в mock
+  // Ищем публикацию в Redux или mock
   const post =
     postsFromRedux.entities?.[notification.postId] ||
     mockPosts.find((item) => item._id === notification.postId);
 
-  // Сначала ищем пользователя в Redux, затем в mock
+  // Ищем автора уведомления
   const sender =
     usersFromRedux.find((user) => user._id === notification.senderId) ||
     mockUsers.find((user) => user._id === notification.senderId);
 
   if (!sender) return null;
 
-  // Формируем текст в зависимости от типа уведомления
+  // Помечаем уведомление как прочитанное
+  const handleClick = () => {
+    if (!notification.isRead) {
+      dispatch(markAsRead(notification._id));
+    }
+  };
+
+  // Переход в профиль автора
+  const handleProfileClick = () => {
+    handleClick();
+    navigate(`/profile/${sender._id}`);
+    onClose();
+  };
+
+  // Переход к публикации
+  const handlePostClick = () => {
+    if (!post) return;
+
+    handleClick();
+
+    navigate(`/post/${post._id}`, {
+      state: { backgroundLocation: location },
+    });
+
+    onClose();
+  };
+
   const messages = {
     like: 'liked your post',
     comment: 'commented on your post',
@@ -49,31 +70,47 @@ function NotificationItem({ notification }) {
       className={`${styles.notificationItem} ${
         !notification.isRead ? styles.unread : ''
       }`}
-      onClick={handleClick}
     >
-      <img
-        src={sender.avatar}
-        alt={sender.username}
-        className={styles.avatar}
-      />
+      <button
+        type="button"
+        className={styles.profileButton}
+        onClick={handleProfileClick}
+        aria-label={`Open ${sender.username}'s profile`}
+      >
+        <img
+          src={sender.avatar}
+          alt={sender.username}
+          className={styles.avatar}
+        />
+      </button>
 
       <div className={styles.content}>
         <p className={styles.message}>
-          <strong>{sender.username}</strong> {messages[notification.type]}
+          <button
+            type="button"
+            className={styles.username}
+            onClick={handleProfileClick}
+          >
+            {sender.username}
+          </button>{' '}
+          {messages[notification.type]}
         </p>
 
         <span className={styles.date}>{date}</span>
       </div>
 
-      {post && <img src={post.image} alt="Post" className={styles.postImage} />}
+      {post && (
+        <button
+          type="button"
+          className={styles.postButton}
+          onClick={handlePostClick}
+          aria-label="Open post"
+        >
+          <img src={post.image} alt="Post" className={styles.postImage} />
+        </button>
+      )}
     </div>
   );
 }
 
 export default NotificationItem;
-
-// Пользователь открывает Notifications — уведомления остаются в своих разделах.
-// Кликает на непрочитанное уведомление.
-// Вызывается dispatch(markAsRead(notification._id)).
-// В Redux свойство isRead меняется на true.
-// Компонент автоматически перерисовывается, и уведомление перемещается из New в Earlier.
