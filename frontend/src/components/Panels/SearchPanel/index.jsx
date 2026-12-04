@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-
+import { useNavigate } from 'react-router-dom';
 import panelStyles from '../Panel.module.css';
 import styles from './SearchPanel.module.css';
 import { fetchUsers } from '../../../redux/thunks/userThunks';
@@ -9,6 +9,7 @@ function SearchPanel({ isOpen, onClose }) {
   const [searchedWord, setSearchedWord] = useState('');
 
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   // Получаем пользователей из Redux
   const users = useSelector((state) => state.users.users);
@@ -68,7 +69,16 @@ function SearchPanel({ isOpen, onClose }) {
               {filteredUsers.length > 0 ? (
                 <div className={styles.results}>
                   {filteredUsers.map((user) => (
-                    <div className={styles.userItem} key={user._id}>
+                    // <div className={styles.userItem} key={user._id}>
+                    <div
+                      className={styles.userItem}
+                      key={user._id}
+                      onClick={() => {
+                        navigate(`/profile/${user._id}`);
+                        onClose();
+                        setSearchedWord('');
+                      }}
+                    >
                       <img
                         className={styles.avatar}
                         src={user.avatar}

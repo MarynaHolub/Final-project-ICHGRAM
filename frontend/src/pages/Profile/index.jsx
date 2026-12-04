@@ -1,5 +1,6 @@
 import styles from './Profile.module.css';
-import { users, posts } from '../../mock.js';
+
+import { users as mockUsers, posts as mockPosts } from '../../mock.js';
 
 import ProfileHeader from '../../components/Profile/ProfileHeader';
 import ProfilePosts from '../../components/Profile/ProfilePosts';
@@ -7,29 +8,31 @@ import ProfilePosts from '../../components/Profile/ProfilePosts';
 import { useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useMemo } from 'react';
-import { makeSelectUserPosts } from '../../redux/selectors/selectorsPost.js';
 
-// const user = users[0];
-// const userPosts = posts.filter(post => post.userId === user._id)
+import { makeSelectUserPosts } from '../../redux/selectors/selectorsPost.js';
 
 // Пока Backend не подключён
 const USE_MOCK_DATA = true;
 
 // Имитация авторизованного пользователя
-const mockCurrentUser = users[0];
+const mockCurrentUser = mockUsers[0];
 
 function Profile() {
-  const { userId } = useParams();
-  const reduxCurrentUser = useSelector((state) => state.auth.user);
+  const { id } = useParams();
 
-  // Определяем текущего пользователя
-  // const currentUser = USE_MOCK_DATA ? mockCurrentUser : reduxCurrentUser;
-  // Если в Redux уже есть пользователь, берём его.
-  // Иначе используем моковые данные.
+  // Получаем текущего пользователя
+  const reduxCurrentUser = useSelector((state) => state.auth.user);
   const currentUser = reduxCurrentUser || mockCurrentUser;
 
+  // Получаем пользователей из Redux или mock
+  const reduxUsers = useSelector((state) => state.users.users);
+  const users = USE_MOCK_DATA ? mockUsers : reduxUsers;
+
   // Определяем ID профиля
-  const profileId = userId || currentUser?._id;
+  const profileId = id || currentUser?._id;
+
+  // Находим пользователя, чей профиль открываем
+  const user = users.find((user) => user._id === profileId);
 
   // Получаем публикации из Redux
   const selectUserPosts = useMemo(
@@ -39,26 +42,16 @@ function Profile() {
 
   const reduxUserPosts = useSelector(selectUserPosts);
 
-  /////// Пока используем моковые данные
+  // Получаем публикации из mock
+  const mockUserPosts = mockPosts.filter((post) => post.userId === profileId);
 
-  // Получаем пользователя, чей профиль открываем
-  // const user = USE_MOCK_DATA
-  //   ? profileId === currentUser?._id
-  //     ? currentUser
-  //     : users.find((user) => user._id === profileId)
-  //   : null;
-
-  const user = users[1];
-
-  // const mockUserPosts = posts.filter((post) => post.userId === profileId);
-  const mockUserPosts = posts.filter((post) => post.userId === user._id);
-
-  // Выбираем источник данных
+  // Выбираем источник публикаций
   const userPosts = USE_MOCK_DATA ? mockUserPosts : reduxUserPosts;
 
-  if (!user) return <p>User not found</p>;
+  // Проверяем, свой ли это профиль
+  const isOwner = currentUser?._id === profileId;
 
-  const isOwner = currentUser?._id === user?._id;
+  if (!user) return <p>User not found</p>;
 
   return (
     <div className={styles.profile}>

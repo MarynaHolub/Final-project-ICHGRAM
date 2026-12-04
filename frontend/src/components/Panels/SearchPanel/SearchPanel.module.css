@@ -21,8 +21,8 @@
 }
 .input {
   border-radius: 8px;
-    width: 100%;
- 
+  width: 100%;
+
   height: 40px;
   border: none;
   background: #efefef;
@@ -31,7 +31,6 @@
   font-weight: 300;
   font-size: 16px;
   color: var(--color-primary);
-  
 }
 
 .inputWrapper {
@@ -54,7 +53,7 @@
 
   font-size: 20px;
   line-height: 1;
-  color:  #efefef;
+  color: #efefef;
   cursor: pointer;
 }
 
@@ -66,8 +65,11 @@
   align-items: center;
   gap: 12px;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
-
+.userItem:hover {
+  background-color: var(--color-hover);
+}
 .avatar {
   width: 38px;
   height: 38px;
