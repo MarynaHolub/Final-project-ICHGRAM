@@ -1,13 +1,10 @@
-import { users as mockUsers } from '../../../mock.js';
+// import { users as mockUsers } from '../../../mock.js';
 import { useSelector } from 'react-redux';
-
+import { selectUserById } from '../../../redux/slices/userSlice.js';
 import styles from './PostDescription.module.css';
 
 function PostDescription({ userId, description }) {
-  const usersFromRedux = useSelector((state) => state.users.users);
-  const users = usersFromRedux.length ? usersFromRedux : mockUsers;
-
-  const user = users.find((user) => user._id === userId);
+  const user = useSelector((state) => selectUserById(state, userId));
 
   if (!user || !description) return null;
 

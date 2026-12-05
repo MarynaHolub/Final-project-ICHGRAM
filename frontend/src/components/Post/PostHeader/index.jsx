@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { users as mockUsers, follows as mockFollows } from '../../../mock.js';
+import { follows as mockFollows } from '../../../mock.js';
 import { followsSelectors } from '../../../redux/slices/followSlice';
 import { followUser, unfollowUser } from '../../../redux/thunks/followThunks';
 import PunctIcon from '../../../assets/icons/punct.svg?react';
@@ -8,20 +8,24 @@ import PostDate from '../PostDate/index.jsx';
 import actions from '../../../assets/icons/actions.svg';
 import { useState } from 'react';
 import PostActionsModal from '../PostActionsModal/index.jsx';
+import { selectUserById } from '../../../redux/slices/userSlice';
 
-function PostHeader({ userId, description, createdAt, variant = 'modal' }) {
+function PostHeader({
+  userId,
+  author,
+  description,
+  createdAt,
+  variant = 'modal',
+}) {
   const [showActions, setShowActions] = useState(false);
   const dispatch = useDispatch();
 
-  // Пока текущий пользователь — user1 из mock
-  const currentUserId = 'user1';
 
-  // Получаем пользователей из Redux
-  const usersFromRedux = useSelector((state) => state.users.users);
-  // Если Redux пустой, используем mock
-  const users = usersFromRedux.length ? usersFromRedux : mockUsers;
-  // Находим автора публикации
-  const user = users.find((user) => user._id === userId);
+  const currentUserId = useSelector((state) => state.auth.user?._id);
+
+  // const user = useSelector((state) => selectUserById(state, userId));
+  const userFromRedux = useSelector((state) => selectUserById(state, userId));
+  const user = author || userFromRedux;
 
   // Получаем подписки из Redux
   const followsFromRedux = useSelector(followsSelectors.selectAll);

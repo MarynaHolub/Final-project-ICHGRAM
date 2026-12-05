@@ -8,7 +8,7 @@ export const fetchUserById = createAsyncThunk(
   async (userId, thunkAPI) => {
     try {
       // const response = await axios.get(`/api/users/${userId}`);
-      const response = await api.get('/users/${userId}');
+      const response = await api.get(`/users/${userId}`);
       return response.data;
     } catch (error) {
       return thunkAPI.rejectWithValue(

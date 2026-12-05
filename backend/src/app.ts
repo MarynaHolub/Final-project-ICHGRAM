@@ -7,6 +7,7 @@ import errorHandler from './middleware/errorHandler.js';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import logger from './middleware/logger.js';
+import postRoutes from './routes/post.routes.js';
 
 const PORT: number = Number(process.env.PORT) || 3000;
 const MONGO_URL: string = String(process.env.MONGO_URL);
@@ -29,6 +30,8 @@ app.use(cookieParser());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/posts', postRoutes);
+
 
 
 

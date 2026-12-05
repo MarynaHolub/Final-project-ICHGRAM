@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { fileToDataUrl } from '../../utils/fileToDataUrl.js';
 import { updateUser } from '../../redux/slices/authSlice.js';
 import { useNavigate } from 'react-router-dom';
+import defaultAvatar from '../../assets/icons/default-icon.svg';
 
 // Пока Backend не подключён
 // const USE_MOCK_DATA = true;
@@ -43,7 +44,7 @@ function EditProfile() {
   // }, [user]);
 
   const avatarPreview = useMemo(() => {
-    if (!avatar) return user?.avatar;
+    if (!avatar) return user?.avatar || defaultAvatar;
 
     return URL.createObjectURL(avatar);
   }, [avatar, user?.avatar]);

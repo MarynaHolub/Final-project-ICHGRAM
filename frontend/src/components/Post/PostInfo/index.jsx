@@ -7,7 +7,7 @@ import CommentForm from '../CommentForm';
 import styles from './PostInfo.module.css';
 import { useEffect, useRef } from 'react';
 
-function PostInfo({ post, focusComment = false  }) {
+function PostInfo({ post, focusComment = false }) {
   const commentInputRef = useRef(null);
 
   // Если открыли публикацию через кнопку комментария,
@@ -25,12 +25,16 @@ function PostInfo({ post, focusComment = false  }) {
 
   return (
     <div className={styles.postInfo}>
-      <PostHeader userId={post.userId} description={post.description} createdAt={post.createdAt} />
+      <PostHeader
+        userId={post.userId}
+        author={post.author}
+        description={post.description}
+        createdAt={post.createdAt}
+      />
       <PostComments postId={post._id} />
       <PostActions
         postId={post._id}
-        variant='feed'
-        // createdAt={post.createdAt}
+        variant="feed"
         onCommentClick={() => {
           commentInputRef.current?.focus();
           commentInputRef.current?.scrollIntoView({
@@ -40,7 +44,9 @@ function PostInfo({ post, focusComment = false  }) {
         }}
       />
 
-      <span className={styles.postDate}><PostDate createdAt={post.createdAt} /></span>
+      <span className={styles.postDate}>
+        <PostDate createdAt={post.createdAt} />
+      </span>
       <CommentForm postId={post._id} inputRef={commentInputRef} />
     </div>
   );

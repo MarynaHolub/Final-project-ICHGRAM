@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import panelStyles from '../Panel.module.css';
 import styles from './SearchPanel.module.css';
 import { fetchUsers } from '../../../redux/thunks/userThunks';
+import { selectAllUsers } from '../../../redux/slices/userSlice.js';
+import defaultAvatar from '../../../assets/icons/default-icon.svg';
 
 function SearchPanel({ isOpen, onClose }) {
   const [searchedWord, setSearchedWord] = useState('');
@@ -12,7 +14,7 @@ function SearchPanel({ isOpen, onClose }) {
   const navigate = useNavigate();
 
   // Получаем пользователей из Redux
-  const users = useSelector((state) => state.users.users);
+ const users = useSelector(selectAllUsers);
 
   useEffect(() => {
     // Загружаем пользователей, если Redux пока пустой
@@ -81,7 +83,7 @@ function SearchPanel({ isOpen, onClose }) {
                     >
                       <img
                         className={styles.avatar}
-                        src={user.avatar}
+                        src={user.avatar || defaultAvatar}
                         alt={user.username}
                       />
 

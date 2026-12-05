@@ -5,6 +5,7 @@ import {
   fetchRegisterUser,
   fetchResetPassword,
   fetchCurrentUser,
+  fetchUpdateUser,
 } from '../thunks/authThunks';
 
 const initialState = {
@@ -63,7 +64,6 @@ const authSlice = createSlice({
         state.isLoading = false;
         state.error = action.payload || action.error.message;
       })
-
       .addCase(fetchForgotPassword.pending, (state) => {
         state.isLoading = true;
         state.error = null;
@@ -103,6 +103,18 @@ const authSlice = createSlice({
         state.isLoading = false;
         state.user = null;
         state.isAuthenticated = false;
+      })
+      .addCase(fetchUpdateUser.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(fetchUpdateUser.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.user = action.payload;
+      })
+      .addCase(fetchUpdateUser.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload || action.error.message;
       });
   },
 });

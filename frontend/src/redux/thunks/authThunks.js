@@ -55,20 +55,6 @@ export const fetchResetPassword = createAsyncThunk(
   },
 );
 
-export const fetchUsers = createAsyncThunk(
-  'auth/fetchUsers',
-  async (data, { rejectWithValue }) => {
-    try {
-      // const response = await axios.post(`${API_URL}/users`, data);
-      const response = await api.post('/auth/users', data);
-      return response.data;
-    } catch (error) {
-      return rejectWithValue(error.response?.data?.message || 'Operation Reset failed');
-    }
-  },
-);
-
-
 export const fetchCurrentUser = createAsyncThunk(
   'auth/fetchCurrentUser',
   async (_, { rejectWithValue }) => {
@@ -78,6 +64,21 @@ export const fetchCurrentUser = createAsyncThunk(
     } catch (error) {
       return rejectWithValue(
         error.response?.data?.message || 'Authentication failed',
+      );
+    }
+  },
+);
+
+// Обновление профиля пользователя
+export const fetchUpdateUser = createAsyncThunk(
+  'auth/fetchUpdateUser',
+  async ({ userId, userData }, { rejectWithValue }) => {
+    try {
+      const response = await api.patch(`/users/${userId}`, userData);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message || 'Failed to update profile',
       );
     }
   },

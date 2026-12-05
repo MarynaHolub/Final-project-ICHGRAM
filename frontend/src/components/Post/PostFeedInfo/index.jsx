@@ -1,7 +1,7 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 
-import { comments as mockComments, users as mockUsers } from '../../../mock.js';
+import { comments as mockComments } from '../../../mock.js';
 import { selectCommentsByPostId } from '../../../redux/selectors/selectorsComment.js';
 
 import PostActions from '../PostActions';
@@ -9,6 +9,7 @@ import PostDescription from '../PostDescription';
 
 import styles from './PostFeedInfo.module.css';
 import ExpandableText from '../../ExpandableText/index.jsx';
+import { selectAllUsers } from '../../../redux/slices/userSlice.js';
 
 function PostFeedInfo({ post }) {
   const navigate = useNavigate();
@@ -27,8 +28,9 @@ function PostFeedInfo({ post }) {
   const firstComment = comments[0];
 
   // Получаем пользователей
-  const usersFromRedux = useSelector((state) => state.users.users);
-  const users = usersFromRedux.length ? usersFromRedux : mockUsers;
+  // const usersFromRedux = useSelector((state) => state.users.users);
+  // const users = usersFromRedux.length ? usersFromRedux : mockUsers;
+  const users = useSelector(selectAllUsers);
 
   // Находим автора первого комментария
   const commentAuthor = firstComment

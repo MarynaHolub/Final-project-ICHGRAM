@@ -14,7 +14,6 @@ import PostFeedInfo from '../PostFeedInfo';
 
 function PostCard({
   postId,
-  initialPost,
   variant = 'modal',
   focusComment = false,
 }) {
@@ -26,7 +25,8 @@ function PostCard({
   );
 
   // Если публикации нет в Redux, используем mock
-  const post = postRedux || initialPost;
+  // const post = postRedux || initialPost;
+   const post = postRedux;
 
   // Если публикации нет ни в Redux, ни в mock,
   // запрашиваем её (понадобится для Backend)
@@ -45,6 +45,7 @@ function PostCard({
       <article className={styles.feedCard}>
         <PostHeader
           userId={post.userId}
+          author={post.author}
           createdAt={post.createdAt}
           variant="feed"
         />

@@ -1,12 +1,16 @@
+import { createSlice, createEntityAdapter } from '@reduxjs/toolkit';
 import { fetchUserById, fetchUsers } from '../thunks/userThunks';
-import { createSlice } from '@reduxjs/toolkit';
+import { fetchUpdateUser } from '../thunks/authThunks';
 
-const initialState = {
-  users: [],
+const usersAdapter = createEntityAdapter({
+  selectId: (user) => user._id,
+});
+
+const initialState = usersAdapter.getInitialState({
   selectedUser: null,
   isLoading: false,
   error: null,
-};
+});
 
 const userSlice = createSlice({
   name: 'users',
@@ -19,7 +23,7 @@ const userSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // Получение пользователя
+      // Получение пользователя по ID
       .addCase(fetchUserById.pending, (state) => {
         state.isLoading = true;
         state.error = null;
@@ -27,6 +31,7 @@ const userSlice = createSlice({
       .addCase(fetchUserById.fulfilled, (state, action) => {
         state.isLoading = false;
         state.selectedUser = action.payload;
+        usersAdapter.upsertOne(state, action.payload);
       })
       .addCase(fetchUserById.rejected, (state, action) => {
         state.isLoading = false;
@@ -40,15 +45,32 @@ const userSlice = createSlice({
       })
       .addCase(fetchUsers.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.users = action.payload;
+        usersAdapter.setAll(state, action.payload);
       })
       .addCase(fetchUsers.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload;
+      })
+
+      // Обновление пользователя
+      .addCase(fetchUpdateUser.fulfilled, (state, action) => {
+        const updatedUser = action.payload;
+
+        usersAdapter.upsertOne(state, updatedUser);
+
+        if (state.selectedUser?._id === updatedUser._id) {
+          state.selectedUser = updatedUser;
+        }
       });
   },
 });
 
 export const { clearSelectedUser } = userSlice.actions;
+
+export const {
+  selectAll: selectAllUsers,
+  selectById: selectUserById,
+  selectIds: selectUserIds,
+} = usersAdapter.getSelectors((state) => state.users);
 
 export default userSlice.reducer;

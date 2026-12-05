@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { NavLink } from 'react-router-dom';
-
+import defaultAvatar from '../../../assets/icons/default-icon.svg';
 import {
   followUser,
   unfollowUser,
@@ -67,7 +67,7 @@ function ProfileHeader({ user, countPosts, isOwner = true }) {
   return (
     <div className="container">
       <div className={styles.profile}>
-        <img src={user.avatar} alt="avatar" className={styles.avatar} />
+        <img src={user.avatar || defaultAvatar} alt="avatar" className={styles.avatar} />
 
         <div className={styles.content}>
           <div className={styles.headers}>

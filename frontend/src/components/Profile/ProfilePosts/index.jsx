@@ -1,3 +1,4 @@
+
 import styles from './ProfilePosts.module.css';
 import { NavLink, useLocation } from 'react-router-dom';
 
@@ -14,10 +15,13 @@ function ProfilePosts({ posts }) {
             to={`/post/${post._id}`}
             state={{
               backgroundLocation: location,
-              initialPost: post,
             }}
           >
-            <img src={post.image} alt={post.description} className={styles.postImage}/>
+            <img
+              src={post.image}
+              alt={post.description || 'Post'}
+              className={styles.postImage}
+            />
           </NavLink>
         ))}
       </div>

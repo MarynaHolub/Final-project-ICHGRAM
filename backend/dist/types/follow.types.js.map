@@ -1,0 +1,1 @@
+{"version":3,"file":"follow.types.js","sourceRoot":"","sources":["../../src/types/follow.types.ts"],"names":[],"mappings":"","sourcesContent":["import type { Types } from 'mongoose';\r\n\r\nexport interface IFollow {\r\n  followerId: Types.ObjectId;\r\n  followingId: Types.ObjectId;\r\n}"]}
