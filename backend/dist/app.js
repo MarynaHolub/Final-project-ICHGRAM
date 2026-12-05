@@ -2,16 +2,26 @@ import 'dotenv/config';
 import mongoose from 'mongoose';
 import express from 'express';
 import authRoutes from './routes/auth.routes.js';
+import userRoutes from './routes/user.routes.js';
 import errorHandler from './middleware/errorHandler.js';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import logger from './middleware/logger.js';
 const PORT = Number(process.env.PORT) || 3000;
 const MONGO_URL = String(process.env.MONGO_URL);
 const app = express();
+app.use(cors({
+    origin: 'http://localhost:5173',
+    credentials: true, // разрешает работу с cookie
+}));
+app.use(logger); // logger
 app.get('/', (_req, res) => {
     res.send('Welcome to the ICHgram!');
 });
 app.use(express.json()); // middleware для обработки JSON в теле запросов
-// app.use(logger)  // logger
+app.use(cookieParser());
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 app.use(errorHandler);
 async function start() {
     try {

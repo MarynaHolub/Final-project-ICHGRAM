@@ -14,7 +14,7 @@ function ForgotPasswordForm() {
 
   const onSubmit = async (data) => {
     try {
-      await dispatch(fetchForgotPassword(data));
+      await dispatch(fetchForgotPassword(data)).unwrap();
     } catch (error) {
       console.log('Ошибка:', error);
     }

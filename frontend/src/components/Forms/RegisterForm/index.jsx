@@ -7,8 +7,10 @@ import {
   validateEmail,
   validatePassword,
 } from '../../../utils/validation.js';
+import { useNavigate } from 'react-router-dom';
 
 function RegisterForm() {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const {
     register,
@@ -19,6 +21,7 @@ function RegisterForm() {
   const onSubmit = async (data) => {
     try {
       await dispatch(fetchRegisterUser(data)).unwrap();
+      navigate('/login');
     } catch (error) {
       console.log('Ошибка:', error);
     }
@@ -41,11 +44,9 @@ function RegisterForm() {
         className={styles.input}
         type="text"
         placeholder="Full Name"
-        {...register('fullname')}
+        {...register('name')}
       />
-      {errors.fullname && (
-        <p classnName={styles.error}>{errors.fullname.message}</p>
-      )}
+      {errors.name && <p className={styles.error}>{errors.name.message}</p>}
 
       <input
         className={styles.input}
@@ -79,8 +80,10 @@ function RegisterForm() {
           to Instagram.<span className={styles.span}>Learn More</span>
         </p>
         <p className={styles.text}>
-          By signing up, you agree to our <span className={styles.span}>Terms</span>,
-          <span className={styles.span}>Privacy Policy</span> and <span className={styles.span}>Cookies Policy</span>.
+          By signing up, you agree to our{' '}
+          <span className={styles.span}>Terms</span>,
+          <span className={styles.span}>Privacy Policy</span> and{' '}
+          <span className={styles.span}>Cookies Policy</span>.
         </p>
       </div>
 

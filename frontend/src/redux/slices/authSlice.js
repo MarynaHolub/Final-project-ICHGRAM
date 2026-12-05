@@ -1,9 +1,15 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchForgotPassword, fetchLoginUser, fetchRegisterUser, fetchResetPassword } from '../thunks/authThunks';
+import {
+  fetchForgotPassword,
+  fetchLoginUser,
+  fetchRegisterUser,
+  fetchResetPassword,
+  fetchCurrentUser,
+} from '../thunks/authThunks';
 
 const initialState = {
   user: null,
-  token: null,
+  // token: null,
   isAuthenticated: false,
   isLoading: false,
   error: null,
@@ -32,11 +38,13 @@ const authSlice = createSlice({
       .addCase(fetchLoginUser.fulfilled, (state, action) => {
         state.isLoading = false;
         state.user = action.payload.user;
-        state.token = action.payload.token;
+        // state.token = action.payload.token;
         state.isAuthenticated = true;
       })
       .addCase(fetchLoginUser.rejected, (state, action) => {
         state.isLoading = false;
+        state.user = null;
+        state.isAuthenticated = false;
         state.error = action.payload || action.error.message;
       })
 
@@ -44,11 +52,12 @@ const authSlice = createSlice({
         state.isLoading = true;
         state.error = null;
       })
-      .addCase(fetchRegisterUser.fulfilled, (state, action) => {
+      .addCase(fetchRegisterUser.fulfilled, (state) => {
         state.isLoading = false;
-        state.user = action.payload.user;
-        state.token = action.payload.token;
-        state.isAuthenticated = true;
+        // state.user = action.payload.user;
+        state.user = null;
+        // state.token = action.payload.token;
+        state.isAuthenticated = false;
       })
       .addCase(fetchRegisterUser.rejected, (state, action) => {
         state.isLoading = false;
@@ -68,7 +77,6 @@ const authSlice = createSlice({
         state.isLoading = false;
         state.error = action.payload || action.error.message;
       })
-
       .addCase(fetchResetPassword.pending, (state) => {
         state.isLoading = true;
         state.error = null;
@@ -81,11 +89,25 @@ const authSlice = createSlice({
       .addCase(fetchResetPassword.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload || action.error.message;
+      })
+      .addCase(fetchCurrentUser.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
+      .addCase(fetchCurrentUser.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.user = action.payload;
+        state.isAuthenticated = true;
+      })
+      .addCase(fetchCurrentUser.rejected, (state) => {
+        state.isLoading = false;
+        state.user = null;
+        state.isAuthenticated = false;
       });
   },
 });
 
-export const { updateUser, logout } = authSlice.actions;  // updateUser — синхронный reducer
+export const { updateUser, logout } = authSlice.actions; // updateUser — синхронный reducer
 
 export default authSlice.reducer;
 

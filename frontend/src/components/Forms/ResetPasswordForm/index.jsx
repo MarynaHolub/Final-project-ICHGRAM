@@ -14,7 +14,7 @@ function ResetPasswordForm() {
 
   const onSubmit = async (data) => {
     try {
-      await dispatch(fetchResetPassword(data));
+      await dispatch(fetchResetPassword(data)).unwrap();
     } catch (error) {
       console.log('Ошибка:', error);
     }

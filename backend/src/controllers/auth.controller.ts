@@ -14,7 +14,9 @@ import { CustomError } from '../errors/CustomError.js';
 const JWT_SECRET = process.env.JWT_SECRET;
 
 const JWT_EXPIRES_IN = (process.env.JWT_EXPIRES_IN ||
-  '1h') as SignOptions['expiresIn'];
+  '1d') as SignOptions['expiresIn'];
+
+const COOKIE_MAX_AGE = 24 * 60 * 60 * 1000;
 
 // Generate JWT
 const generateToken = (userId: string): string => {
@@ -84,9 +86,6 @@ export async function register(
       name: user.name,
       username: user.username,
       email: user.email,
-      avatar: user.avatar,
-      bio: user.bio,
-      website: user.website,
     };
 
     res.status(201).json({
@@ -136,10 +135,7 @@ export async function login(
 
     // Find user by email or username
     const existingUser = await User.findOne({
-      $or: [
-        { email: normalizedLogin },
-        { username: normalizedLogin },
-      ],
+      $or: [{ email: normalizedLogin }, { username: normalizedLogin }],
     }).select('+password');
 
     if (!existingUser) {
@@ -158,6 +154,13 @@ export async function login(
     // Generate token
     const token = generateToken(existingUser._id.toString());
 
+    res.cookie('token', token, {
+      httpOnly: true, // httpOnly: true — JavaScript не может прочитать JWT
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',   // ограничивает отправку cookie при межсайтовых запросах
+      maxAge: COOKIE_MAX_AGE,
+    });
+
     const publicUser: PublicUser = {
       _id: existingUser._id.toString(),
       name: existingUser.name,
@@ -170,7 +173,7 @@ export async function login(
 
     res.status(200).json({
       message: 'Login successful',
-      token,
+      // token,
       user: publicUser,
     });
   } catch (error: unknown) {
@@ -178,6 +181,56 @@ export async function login(
     next(error instanceof Error ? error : new Error('Login error'));
   }
 }
+
+// GET /api/auth/me — восстановление пользователя после перезагрузки страницы
+
+export async function getCurrentUser(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+): Promise<void> {
+  try {
+    const user = await User.findById(req.user.id);
+
+    if (!user) {
+      next(new CustomError('User not found', 404));
+      return;
+    }
+
+    const publicUser: PublicUser = {
+      _id: user._id.toString(),
+      name: user.name,
+      username: user.username,
+      email: user.email,
+      avatar: user.avatar,
+      bio: user.bio,
+      website: user.website,
+    };
+
+    res.status(200).json({
+      user: publicUser,
+    });
+  } catch (error: unknown) {
+    next(error instanceof Error ? error : new Error('Failed to get current user'));
+  }
+}
+
+// POST /api/auth/logout
+export function logout(
+  req: Request,
+  res: Response,
+): void {
+  res.clearCookie('token', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+  });
+
+  res.status(200).json({
+    message: 'Logout successful',
+  });
+}
+
 
 
 // E11000 — это специальный код ошибки MongoDB, который означает Duplicate Key Error (ошибка дублирования уникального значения).
@@ -189,3 +242,10 @@ export async function login(
 // Известная бизнес-ошибка (409, 404, 401)	- next(new CustomError(...))
 // Неожиданная ошибка -	next(error) и проверка типа, как у нас:  next(error instanceof Error ? error : new Error('Registration error'));
 // Без централизованного обработчика	res.status().json()
+
+// sameSite: 'lax'
+// - Открыл /profile внутри ICHgram — cookie отправляется.
+// - Обновил страницу — cookie отправляется.
+// - Перешёл на ICHgram по обычной ссылке с другого сайта методом GET — при определённых условиях cookie тоже отправляется.
+// - Сторонний сайт пытается отправить POST-запрос от имени пользователя — при lax cookie обычно не отправляется.
+// Последний пункт важен для защиты от CSRF-атак

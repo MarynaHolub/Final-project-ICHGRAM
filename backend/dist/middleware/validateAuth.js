@@ -69,7 +69,8 @@ export const validateRequest = (req, res, next) => {
 // username	3–20 символов, буквы, цифры, _
 // email	Корректный формат
 // password	Минимум 8 символов, максимум 72 байта
-// email при login	Корректный формат
+// login — email или username
+// password — обязательная строка
 // password при login	Обязательное поле
 // Важно: проверки в middleware не заменяют проверки уникальности в MongoDB. Они решают разные задачи.
 // E11000 — это специальный код ошибки MongoDB, который означает Duplicate Key Error (ошибка дублирования уникального значения).
