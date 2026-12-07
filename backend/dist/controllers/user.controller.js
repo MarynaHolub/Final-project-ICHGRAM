@@ -60,7 +60,8 @@ export async function updateUser(req, res, next) {
             bio,
             avatar,
         }, {
-            new: true,
+            // new: true,
+            returnDocument: 'after',
             runValidators: true, // Запускаем Mongoose-валидаторы
         });
         if (!updatedUser) {

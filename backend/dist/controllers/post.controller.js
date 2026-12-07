@@ -37,6 +37,45 @@ export const createPost = async (req, res) => {
     await post.populate('userId', 'name username avatar'); // сначала получаем его из MongoDB, а затем преобразуем публикацию
     res.status(201).json(toPublicPost(post));
 };
+export const updatePost = async (req, res) => {
+    const { id } = req.params;
+    const { image, description } = req.body;
+    // Проверяем, что передано хотя бы одно поле
+    if (image === undefined && description === undefined) {
+        throw new CustomError('At least one field is required', 400);
+    }
+    // Проверяем image, если он передан
+    if (image !== undefined) {
+        if (typeof image !== 'string' || !image.trim()) {
+            throw new CustomError('Image must be a non-empty string', 400);
+        }
+    }
+    // Проверяем description, если он передан
+    if (description !== undefined && typeof description !== 'string') {
+        throw new CustomError('Description must be a string', 400);
+    }
+    // Ищем публикацию
+    const post = await Post.findById(id);
+    if (!post) {
+        throw new CustomError('Post not found', 404);
+    }
+    // Проверяем владельца публикации
+    if (post.userId.toString() !== req.user.id) {
+        throw new CustomError('You are not allowed to edit this post', 403);
+    }
+    // Обновляем только переданные поля
+    if (image !== undefined) {
+        post.image = image.trim();
+    }
+    if (description !== undefined) {
+        post.description = description.trim();
+    }
+    // Сохраняем изменения
+    await post.save();
+    // Получаем данные автора
+    await post.populate('userId', 'name username avatar');
+    res.status(200).json(toPublicPost(post));
+};
 export const getPostById = async (req, res) => {
     const { id } = req.params;
     const post = await Post.findById(id).populate('userId', 'name username avatar');

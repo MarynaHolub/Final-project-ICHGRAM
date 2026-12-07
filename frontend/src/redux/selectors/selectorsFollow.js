@@ -1,46 +1,27 @@
+const EMPTY_ARRAY = [];
 
-import { followsSelectors } from '../slices/followSlice';
+export const selectFollowersByUserId = (state, userId) =>
+  state.follows.followersByUser[userId] ?? EMPTY_ARRAY;
 
-// Получить все подписки
-export const selectAllFollows = followsSelectors.selectAll;
+export const selectFollowingByUserId = (state, userId) =>
+  state.follows.followingByUser[userId] ?? EMPTY_ARRAY;
 
-// Получить количество подписчиков пользователя
-export const selectFollowersCount = (state, userId) => {
-  return followsSelectors
-    .selectAll(state)
-    .filter((follow) => follow.followingId === userId).length;
-};
+export const selectFollowStatus = (state, userId) =>
+  state.follows.followStatusByUser[userId] ?? false;
 
-// Получить количество подписок пользователя
-export const selectFollowingCount = (state, userId) => {
-  return followsSelectors
-    .selectAll(state)
-    .filter((follow) => follow.followerId === userId).length;
-};
+export const selectFollowsLoading = (state) =>
+  state.follows.isLoading;
 
-// Проверить, подписан ли текущий пользователь на выбранного
-export const selectIsFollowing = (state, currentUserId, targetUserId) => {
-  return followsSelectors.selectAll(state).some(
-    (follow) =>
-      follow.followerId === currentUserId &&
-      follow.followingId === targetUserId,
-  );
-};
+export const selectFollowActionLoading = (state) =>
+  state.follows.actionLoading;
 
-// Получить подписки конкретного пользователя
-export const selectUserFollowing = (state, userId) => {
-  return followsSelectors.selectAll(state).filter(
-    (follow) => follow.followerId === userId,
-  );
-};
-
-// Получить подписчиков конкретного пользователя
-export const selectUserFollowers = (state, userId) => {
-  return followsSelectors.selectAll(state).filter(
-    (follow) => follow.followingId === userId,
-  );
-};
+export const selectFollowsError = (state) =>
+  state.follows.error;
 
 
-// followerId === userId — считаем, на кого подписан пользователь.
-// followingId === userId — считаем, кто подписан на пользователя.
+export const selectFollowStatusLoaded = (state, userId) =>
+  Boolean(state.follows.loadedStatusByUser[userId]);
+
+export const selectFollowStatusLoading = (state, userId) =>
+  Boolean(state.follows.loadingStatusByUser[userId]);
+

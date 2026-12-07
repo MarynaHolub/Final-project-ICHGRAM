@@ -14,6 +14,11 @@ export interface CreatePostBody {
   description: string;
 }
 
+export interface UpdatePostBody {
+  image?: string;
+  description?: string;
+}
+
 export interface PublicPost {
   _id: string;
   userId: string;

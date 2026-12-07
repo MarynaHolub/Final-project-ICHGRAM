@@ -20,6 +20,7 @@ const initialState = postsAdapter.getInitialState({
 
   // Загрузка
   feedLoading: false,
+  feedLoaded: false,
   exploreLoading: false,
   selectedPostLoading: false,
 
@@ -77,7 +78,8 @@ const postSlice = createSlice({
       })
       .addCase(fetchFeedPosts.fulfilled, (state, action) => {
         state.feedLoading = false;
-
+        state.feedLoaded = true;
+        
         postsAdapter.upsertMany(state, action.payload);
 
         state.feedPostIds = action.payload.map((post) => post._id);

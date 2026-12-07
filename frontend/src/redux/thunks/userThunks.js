@@ -33,3 +33,18 @@ export const fetchUsers = createAsyncThunk(
     }
   },
 );
+
+// Обновить профиль пользователя
+export const fetchUpdateUser = createAsyncThunk(
+  'users/fetchUpdateUser',
+  async ({ userId, userData }, thunkAPI) => {
+    try {
+      const response = await api.patch(`/users/${userId}`, userData);
+      return response.data;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.message || error.message,
+      );
+    }
+  },
+);

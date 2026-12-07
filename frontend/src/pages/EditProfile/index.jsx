@@ -2,15 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 // import { useSelector } from 'react-redux';
 import ImageUpload from '../../components/ImageUpload';
 import styles from './EditProfile.module.css';
-import { users } from '../../mock.js';
 import { useDispatch, useSelector } from 'react-redux';
 import { fileToDataUrl } from '../../utils/fileToDataUrl.js';
-import { updateUser } from '../../redux/slices/authSlice.js';
 import { useNavigate } from 'react-router-dom';
 import defaultAvatar from '../../assets/icons/default-icon.svg';
-
-// Пока Backend не подключён
-// const USE_MOCK_DATA = true;
+import { fetchUpdateUser } from '../../redux/thunks/userThunks.js';
 
 function EditProfile() {
   const navigate = useNavigate();
@@ -18,13 +14,9 @@ function EditProfile() {
   const reduxUser = useSelector((state) => state.auth.user);
 
   // Определяем текущего пользователя
-  // const user = USE_MOCK_DATA ? users[0] : reduxUser;
-  const user = reduxUser || users[0];
+  const user = reduxUser;
 
   const [avatar, setAvatar] = useState(null);
-  // const [username, setUsername] = useState('');
-  // const [website, setWebsite] = useState('');
-  // const [bio, setBio] = useState('');
 
   const [username, setUsername] = useState(user?.username || '');
   const [website, setWebsite] = useState(user?.website || '');
@@ -33,15 +25,6 @@ function EditProfile() {
   const handleAvatarSelect = (file) => {
     setAvatar(file);
   };
-
-  // Заполняем форму данными пользователя
-  // useEffect(() => {
-  //   if (user) {
-  //     setUsername(user.username || '');
-  //     setWebsite(user.website || '');
-  //     setBio(user.bio || '');
-  //   }
-  // }, [user]);
 
   const avatarPreview = useMemo(() => {
     if (!avatar) return user?.avatar || defaultAvatar;
@@ -61,15 +44,20 @@ function EditProfile() {
     e.preventDefault();
 
     try {
-      const updatedUser = {
-        ...user,
+      const userData = {
         username,
         website,
         bio,
         avatar: avatar ? await fileToDataUrl(avatar) : user.avatar,
       };
 
-      dispatch(updateUser(updatedUser));
+      await dispatch(
+        fetchUpdateUser({
+          userId: user._id,
+          userData,
+        }),
+      ).unwrap();   // позволяет получить ошибку, если сервер отклонил запрос
+
       navigate(-1);
     } catch (error) {
       console.error('Error updating profile:', error);

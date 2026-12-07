@@ -1,7 +1,13 @@
+
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { likes as mockLikes } from '../../../mock.js';
-import { likePost, unlikePost } from '../../../redux/thunks/likeThunks.js';
+import {
+  fetchLikesByPostId,
+  likePost,
+  unlikePost,
+} from '../../../redux/thunks/likeThunks.js';
+
 import { likesSelectors } from '../../../redux/slices/likeSlice.js';
 
 import LikeIcon from '../../../assets/icons/like.svg?react';
@@ -13,28 +19,54 @@ import styles from './PostActions.module.css';
 function PostActions({ postId, onCommentClick, variant = 'modal' }) {
   const dispatch = useDispatch();
 
-  // Пока текущий пользователь — user1 из mock
-  const currentUserId = 'user1';
+  // Текущий пользователь
+  const currentUserId = useSelector(
+    (state) => state.auth.user?._id,
+  );
 
-  // Получаем лайки из Redux
-  const likesFromRedux = useSelector(likesSelectors.selectAll);
+  // Все лайки из Redux
+  const allLikes = useSelector(likesSelectors.selectAll);
 
-  // Если Redux пустой, используем mock
-  const likes = likesFromRedux.length ? likesFromRedux : mockLikes;
+  // Лайки конкретного поста
+  const likes = allLikes.filter((like) => like.postId === postId);
 
   // Проверяем, поставил ли текущий пользователь лайк
   const isLiked = likes.some(
-    (like) => like.postId === postId && like.userId === currentUserId,
+    (like) => like.userId === currentUserId,
   );
 
-  // Считаем количество лайков публикации
-  const likesCount = likes.filter((like) => like.postId === postId).length;
+  // Количество лайков
+  const likesCount = likes.length;
 
-  // Состояние выполнения действия
-  const actionLoading = useSelector((state) => state.likes.actionLoading);
+  // Состояние загрузки
+  const isLoading = useSelector(
+    (state) => state.likes.loadingByPostId[postId],
+  );
 
-  // Добавляем или убираем лайк
+  const isLoaded = useSelector(
+    (state) => state.likes.loadedByPostId[postId],
+  );
+
+  const error = useSelector(
+    (state) => state.likes.errorByPostId[postId],
+  );
+
+  // Состояние добавления или удаления лайка
+  const actionLoading = useSelector(
+    (state) => state.likes.actionLoadingByPostId[postId],
+  );
+
+  // Загружаем лайки публикации
+  useEffect(() => {
+    if (postId && !isLoaded && !isLoading) {
+      dispatch(fetchLikesByPostId(postId));
+    }
+  }, [dispatch, postId, isLoaded, isLoading]);
+
+  // Добавить или удалить лайк
   const handleLike = () => {
+    if (!currentUserId || !isLoaded || actionLoading) return;
+
     if (isLiked) {
       dispatch(unlikePost(postId));
     } else {
@@ -43,8 +75,6 @@ function PostActions({ postId, onCommentClick, variant = 'modal' }) {
   };
 
   return (
-    // <div className={styles.postActions}>
-    // <div className={variant === 'feed' ? styles.postFeedActions : styles.postActions}>
     <div
       className={`${styles.postActions} ${
         variant === 'modal' ? styles.postFeedActions : ''
@@ -55,7 +85,7 @@ function PostActions({ postId, onCommentClick, variant = 'modal' }) {
           type="button"
           className={styles.likeButton}
           onClick={handleLike}
-          disabled={actionLoading}
+          disabled={!isLoaded || isLoading || actionLoading || !currentUserId}
           aria-label={isLiked ? 'Unlike post' : 'Like post'}
         >
           {isLiked ? <LikeFilledIcon /> : <LikeIcon />}
@@ -74,6 +104,15 @@ function PostActions({ postId, onCommentClick, variant = 'modal' }) {
       <span className={styles.likesCount}>
         {likesCount} {likesCount === 1 ? 'like' : 'likes'}
       </span>
+
+      {error && (
+        <button
+          type="button"
+          onClick={() => dispatch(fetchLikesByPostId(postId))}
+        >
+          Retry loading likes
+        </button>
+      )}
     </div>
   );
 }

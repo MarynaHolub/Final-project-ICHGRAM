@@ -1,24 +1,21 @@
-
 import { createSelector } from '@reduxjs/toolkit';
 
 // Получаем все уведомления
-const selectAllNotifications = (state) =>
-  state.notifications.notifications;
+const selectAllNotifications = (state) => state.notifications.notifications;
 
 // ID текущего пользователя (пока mock)
-const selectCurrentUserId = (state) =>
-  state.auth.user?._id || 'user1';
+const selectCurrentUserId = (state) => state.auth.user?._id;
 
 // Уведомления текущего пользователя
 export const selectUserNotifications = createSelector(
   [selectAllNotifications, selectCurrentUserId],
-  (notifications, userId) =>
-    notifications
+  (notifications, userId) => {
+    if (!userId) return [];
+
+    return notifications
       .filter((notification) => notification.recipientId === userId)
-      .sort(
-        (a, b) =>
-          new Date(b.createdAt) - new Date(a.createdAt),
-      ),
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  },
 );
 
 // Только непрочитанные уведомления
@@ -33,7 +30,6 @@ export const selectUnreadNotificationsCount = createSelector(
   [selectUnreadNotifications],
   (notifications) => notifications.length,
 );
-
 
 // selectUserNotifications — отбирает уведомления, адресованные текущему пользователю, и сортирует их от новых к старым.
 // selectUnreadNotifications — оставляет только непрочитанные.

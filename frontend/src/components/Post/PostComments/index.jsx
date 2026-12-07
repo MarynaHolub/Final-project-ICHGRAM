@@ -1,21 +1,45 @@
-import { useSelector } from 'react-redux';
 
-import { comments as mockComments } from '../../../mock.js';
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { fetchCommentsByPostId } from '../../../redux/thunks/commentThunks.js';
 import { selectCommentsByPostId } from '../../../redux/selectors/selectorsComment.js';
 
 import PostComment from '../PostComment';
 import styles from './PostComments.module.css';
 
 function PostComments({ postId }) {
-  // Получаем комментарии из Redux
-  const commentsFromRedux = useSelector((state) =>
+  const dispatch = useDispatch();
+
+  const comments = useSelector((state) =>
     selectCommentsByPostId(state, postId),
   );
 
-  // Если в Redux нет комментариев, используем mock
-  const comments = commentsFromRedux.length
-    ? commentsFromRedux
-    : mockComments.filter((comment) => comment.postId === postId);
+  const isLoading = useSelector(
+    (state) => state.comments.loadingByPostId[postId],
+  );
+
+  const isLoaded = useSelector(
+    (state) => state.comments.loadedByPostId[postId],
+  );
+
+  const error = useSelector(
+    (state) => state.comments.errorByPostId[postId],
+  );
+
+  useEffect(() => {
+    if (postId && !isLoaded && !isLoading) {
+      dispatch(fetchCommentsByPostId(postId));
+    }
+  }, [dispatch, postId, isLoaded, isLoading]);
+
+  if (isLoading) {
+    return <div>Loading comments...</div>;
+  }
+
+  if (error) {
+    return <div>Error loading comments: {error}</div>;
+  }
 
   if (!comments.length) {
     return <div className={styles.emptyComments}>No comments yet</div>;
@@ -31,3 +55,10 @@ function PostComments({ postId }) {
 }
 
 export default PostComments;
+
+// Теперь PostComments:
+// - сам загружает комментарии при открытии;
+// - не делает повторный запрос после успешной загрузки;
+// - показывает ошибку, если сервер не ответил;
+// - показывает пустое состояние, если комментариев нет;
+// - больше не использует mockComments.

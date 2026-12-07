@@ -69,17 +69,17 @@ export const fetchCurrentUser = createAsyncThunk(
   },
 );
 
-// Обновление профиля пользователя
-export const fetchUpdateUser = createAsyncThunk(
-  'auth/fetchUpdateUser',
-  async ({ userId, userData }, { rejectWithValue }) => {
-    try {
-      const response = await api.patch(`/users/${userId}`, userData);
-      return response.data;
-    } catch (error) {
-      return rejectWithValue(
-        error.response?.data?.message || 'Failed to update profile',
-      );
-    }
-  },
-);
+// // Обновление профиля пользователя
+// export const fetchUpdateUser = createAsyncThunk(
+//   'auth/fetchUpdateUser',
+//   async ({ userId, userData }, { rejectWithValue }) => {
+//     try {
+//       const response = await api.patch(`/users/${userId}`, userData);
+//       return response.data;
+//     } catch (error) {
+//       return rejectWithValue(
+//         error.response?.data?.message || 'Failed to update profile',
+//       );
+//     }
+//   },
+// );

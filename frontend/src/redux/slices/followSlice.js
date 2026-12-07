@@ -1,23 +1,30 @@
-
-import { createSlice, createEntityAdapter } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 
 import {
-  fetchFollows,
+  fetchFollowers,
+  fetchFollowing,
+  fetchFollowStatus,
   followUser,
   unfollowUser,
 } from '../thunks/followThunks';
 
-// Создаём adapter для подписок
-const followsAdapter = createEntityAdapter({
-  selectId: (follow) => follow._id,
-});
+const initialState = {
+  followersByUser: {},
+  followingByUser: {},
+  followStatusByUser: {},
 
-// Начальное состояние
-const initialState = followsAdapter.getInitialState({
+  // Загрузка статуса подписки
+  loadingStatusByUser: {},
+  loadedStatusByUser: {},
+  statusErrorByUser: {},
+
+  // Загрузка действий Follow/Unfollow
+  actionLoadingByUser: {},
+  actionErrorByUser: {},
+
   isLoading: false,
   error: null,
-  actionLoading: false,
-});
+};
 
 const followSlice = createSlice({
   name: 'follows',
@@ -27,74 +34,125 @@ const followSlice = createSlice({
 
   extraReducers: (builder) => {
     builder
-
-      // Получение всех подписок
-      .addCase(fetchFollows.pending, (state) => {
+      // Получить подписчиков пользователя
+      .addCase(fetchFollowers.pending, (state) => {
         state.isLoading = true;
         state.error = null;
       })
-      .addCase(fetchFollows.fulfilled, (state, action) => {
+      .addCase(fetchFollowers.fulfilled, (state, action) => {
         state.isLoading = false;
 
-        followsAdapter.setAll(state, action.payload);
+        const { userId, users } = action.payload;
+
+        state.followersByUser[userId] = users;
       })
-      .addCase(fetchFollows.rejected, (state, action) => {
+      .addCase(fetchFollowers.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload;
       })
 
-      // Подписка на пользователя
-      .addCase(followUser.pending, (state) => {
-        state.actionLoading = true;
+      // Получить подписки пользователя
+      .addCase(fetchFollowing.pending, (state) => {
+        state.isLoading = true;
         state.error = null;
+      })
+      .addCase(fetchFollowing.fulfilled, (state, action) => {
+        state.isLoading = false;
+
+        const { userId, users } = action.payload;
+
+        state.followingByUser[userId] = users;
+      })
+      .addCase(fetchFollowing.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.payload;
+      })
+
+      // Проверить статус подписки
+      .addCase(fetchFollowStatus.pending, (state, action) => {
+        const followingId = action.meta.arg;
+
+        state.loadingStatusByUser[followingId] = true;
+        state.statusErrorByUser[followingId] = null;
+      })
+      .addCase(fetchFollowStatus.fulfilled, (state, action) => {
+        const { followingId, isFollowing } = action.payload;
+
+        state.loadingStatusByUser[followingId] = false;
+        state.loadedStatusByUser[followingId] = true;
+        state.followStatusByUser[followingId] = isFollowing;
+      })
+      .addCase(fetchFollowStatus.rejected, (state, action) => {
+        const followingId = action.meta.arg;
+
+        state.loadingStatusByUser[followingId] = false;
+        state.statusErrorByUser[followingId] = action.payload;
+      })
+
+      // Подписаться
+      .addCase(followUser.pending, (state, action) => {
+        const followingId = action.meta.arg;
+
+        state.actionLoadingByUser[followingId] = true;
+        state.actionErrorByUser[followingId] = null;
       })
       .addCase(followUser.fulfilled, (state, action) => {
-        state.actionLoading = false;
+        const { followerId, followingId } = action.payload;
 
-        followsAdapter.addOne(state, action.payload);
+        state.actionLoadingByUser[followingId] = false;
+        state.followStatusByUser[followingId] = true;
+        state.loadedStatusByUser[followingId] = true;
+
+        if (!state.followingByUser[followerId]) {
+          state.followingByUser[followerId] = [];
+        }
+
+        const alreadyFollowing = state.followingByUser[
+          followerId
+        ].some((user) => user._id === followingId);
+
+        if (!alreadyFollowing) {
+          state.followingByUser[followerId].push({
+            _id: followingId,
+          });
+        }
       })
       .addCase(followUser.rejected, (state, action) => {
-        state.actionLoading = false;
-        state.error = action.payload;
+        const followingId = action.meta.arg;
+
+        state.actionLoadingByUser[followingId] = false;
+        state.actionErrorByUser[followingId] = action.payload;
       })
 
-      // Отписка от пользователя
-      .addCase(unfollowUser.pending, (state) => {
-        state.actionLoading = true;
-        state.error = null;
+      // Отписаться
+      .addCase(unfollowUser.pending, (state, action) => {
+        const followingId = action.meta.arg;
+
+        state.actionLoadingByUser[followingId] = true;
+        state.actionErrorByUser[followingId] = null;
       })
       .addCase(unfollowUser.fulfilled, (state, action) => {
-        state.actionLoading = false;
+        const { followerId, followingId } = action.payload;
 
-        const followingId = action.payload;
+        state.actionLoadingByUser[followingId] = false;
+        state.followStatusByUser[followingId] = false;
+        state.loadedStatusByUser[followingId] = true;
 
-        const follow = Object.values(state.entities).find(
-          (item) => item?.followingId === followingId,
-        );
+        const followingUsers = state.followingByUser[followerId];
 
-        if (follow) {
-          followsAdapter.removeOne(state, follow._id);
+        if (followingUsers) {
+          state.followingByUser[followerId] = followingUsers.filter(
+            (user) => user._id !== followingId,
+          );
         }
       })
       .addCase(unfollowUser.rejected, (state, action) => {
-        state.actionLoading = false;
-        state.error = action.payload;
+        const followingId = action.meta.arg;
+
+        state.actionLoadingByUser[followingId] = false;
+        state.actionErrorByUser[followingId] = action.payload;
       });
   },
 });
 
-// Базовые selectors adapter
-export const followsSelectors = followsAdapter.getSelectors(
-  (state) => state.follows,
-);
-
 export default followSlice.reducer;
-
-
-// setAll	Загружает все подписки
-// addOne	Добавляет новую подписку
-// removeOne	Удаляет подписку
-// selectAll	Получает все подписки
-// selectById	Получает подписку по ID
-
-// unfollowUser.fulfilled ищет подписку по followingId. Это подходит для текущей имитации, где мы отписываемся от пользователя от имени одного currentUserId.

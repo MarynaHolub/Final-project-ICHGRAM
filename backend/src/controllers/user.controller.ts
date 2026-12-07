@@ -99,8 +99,9 @@ export async function updateUser(
         avatar,
       },
       {
-        new: true,
-        runValidators: true,  // Запускаем Mongoose-валидаторы
+        // new: true,
+        returnDocument: 'after',
+        runValidators: true, // Запускаем Mongoose-валидаторы
       },
     );
 

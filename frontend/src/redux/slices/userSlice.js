@@ -1,6 +1,7 @@
 import { createSlice, createEntityAdapter } from '@reduxjs/toolkit';
-import { fetchUserById, fetchUsers } from '../thunks/userThunks';
-import { fetchUpdateUser } from '../thunks/authThunks';
+import { fetchUserById, fetchUsers, fetchUpdateUser } from '../thunks/userThunks';
+// import { fetchUserById, fetchUpdateUser } from '../thunks/userThunks';
+
 
 const usersAdapter = createEntityAdapter({
   selectId: (user) => user._id,

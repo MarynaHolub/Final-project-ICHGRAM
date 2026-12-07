@@ -1,24 +1,77 @@
+
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { follows } from '../../mock';
+import api from '../../api/axios';
 
-import { addNotification } from '../slices/notificationSlice';
-
-// Временно имитируем авторизованного пользователя
-const currentUserId = 'user1';
-
-// Получить все подписки
-export const fetchFollows = createAsyncThunk(
-  'follows/fetchFollows',
-  async (_, thunkAPI) => {
+// Получить подписчиков пользователя
+export const fetchFollowers = createAsyncThunk(
+  'follows/fetchFollowers',
+  async (userId, thunkAPI) => {
     try {
-      // Позже:
-      // const response = await axios.get('/api/follows');
-      // return response.data;
-
-      return follows;
+      const response = await api.get(
+        `/follows/users/${userId}/followers`,
+      );
+      console.log('FETCH FOLLOWERS:', response.data);
+      return {
+        userId,
+        users: response.data.map((follow) => follow.followerId),
+      };
     } catch (error) {
-      return thunkAPI.rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.message || error.message,
+      );
     }
+  },
+);
+
+// Получить список подписок пользователя
+export const fetchFollowing = createAsyncThunk(
+  'follows/fetchFollowing',
+  async (userId, thunkAPI) => {
+    try {
+      const response = await api.get(
+        `/follows/users/${userId}/following`,
+      );
+      console.log('FETCH FOLLOWING:', response.data);
+      return {
+        userId,
+        users: response.data.map((follow) => follow.followingId),
+      };
+    } catch (error) {
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.message || error.message,
+      );
+    }
+  },
+);
+
+// Проверить, подписан ли текущий пользователь
+export const fetchFollowStatus = createAsyncThunk(
+  'follows/fetchFollowStatus',
+  async (followingId, thunkAPI) => {
+    try {
+      const response = await api.get(
+        `/follows/${followingId}/status`,
+      );
+
+      return {
+        followingId,
+        isFollowing: response.data.isFollowing,
+      };
+    } catch (error) {
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.message || error.message,
+      );
+    }
+  },
+  {
+    condition: (followingId, { getState }) => {
+      const state = getState().follows;
+
+      return (
+        !state.loadedStatusByUser[followingId] &&
+        !state.loadingStatusByUser[followingId]
+      );
+    },
   },
 );
 
@@ -27,54 +80,16 @@ export const followUser = createAsyncThunk(
   'follows/followUser',
   async (followingId, thunkAPI) => {
     try {
-      // Позже:
-      // const response = await axios.post('/api/follows', { followingId });
-      // return response.data;
+      const response = await api.post('/follows', { followingId });
 
-      // Не разрешаем подписываться на самого себя
-      if (followingId === currentUserId) {
-        return thunkAPI.rejectWithValue('Нельзя подписаться на самого себя');
-      }
-
-      // Проверяем существующую подписку
-      const state = thunkAPI.getState();
-
-      const existingFollow = Object.values(state.follows.entities).find(
-        (follow) =>
-          follow?.followerId === currentUserId &&
-          follow.followingId === followingId,
-      );
-
-      if (existingFollow) {
-        return thunkAPI.rejectWithValue('Вы уже подписаны');
-      }
-
-      // Создаём подписку
-      const newFollow = {
-        _id: `follow-${Date.now()}`,
-        followerId: currentUserId,
-        followingId,
-        createdAt: new Date().toISOString(),
+      return {
+        followerId: response.data.followerId,
+        followingId: response.data.followingId,
       };
-
-      // Создаём уведомление для пользователя,
-      // на которого подписались
-      thunkAPI.dispatch(
-        addNotification({
-          _id: `notification-${Date.now()}`,
-          recipientId: followingId,
-          senderId: currentUserId,
-          type: 'follow',
-          postId: null,
-          commentId: null,
-          isRead: false,
-          createdAt: new Date().toISOString(),
-        }),
-      );
-
-      return newFollow;
     } catch (error) {
-      return thunkAPI.rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.message || error.message,
+      );
     }
   },
 );
@@ -84,13 +99,24 @@ export const unfollowUser = createAsyncThunk(
   'follows/unfollowUser',
   async (followingId, thunkAPI) => {
     try {
-      // Позже:
-      // await axios.delete(`/api/follows/${followingId}`);
-      // return followingId;
+      await api.delete(`/follows/${followingId}`);
 
-      return followingId;
+      const state = thunkAPI.getState();
+
+      return {
+        followerId: state.auth.user._id,
+        followingId,
+      };
     } catch (error) {
-      return thunkAPI.rejectWithValue(error.message);
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.message || error.message,
+      );
     }
   },
 );
+
+
+// - loadedStatusByUser показывает, получали ли мы уже ответ от сервера;
+// - loadingStatusByUser показывает, выполняется ли запрос прямо сейчас;
+// - повторный запрос не отправляется, если статус уже загружен или ещё загружается.
+// Важно: false в followStatusByUser — это тоже полноценный загруженный результат. Поэтому отдельно храним признак loaded.

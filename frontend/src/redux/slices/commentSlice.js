@@ -1,10 +1,7 @@
 
 import { createSlice, createEntityAdapter } from '@reduxjs/toolkit';
 
-import {
-  fetchCommentsByPostId,
-  createComment,
-} from '../thunks/commentThunks';
+import { fetchCommentsByPostId, createComment } from '../thunks/commentThunks';
 
 // Создаём adapter для комментариев
 const commentsAdapter = createEntityAdapter({
@@ -13,7 +10,9 @@ const commentsAdapter = createEntityAdapter({
 
 const initialState = commentsAdapter.getInitialState({
   loadingByPostId: {},
+  loadedByPostId: {},
   errorByPostId: {},
+
   createLoading: false,
   createError: null,
 });
@@ -40,6 +39,7 @@ const commentSlice = createSlice({
         commentsAdapter.upsertMany(state, action.payload);
 
         state.loadingByPostId[postId] = false;
+        state.loadedByPostId[postId] = true;
       })
       .addCase(fetchCommentsByPostId.rejected, (state, action) => {
         const postId = action.meta.arg;
@@ -55,8 +55,13 @@ const commentSlice = createSlice({
       })
       .addCase(createComment.fulfilled, (state, action) => {
         state.createLoading = false;
+        state.createError = null;
 
-        commentsAdapter.addOne(state, action.payload);
+        const comment = action.payload;
+
+        if (comment?._id && comment?.postId && comment?.userId) {
+          commentsAdapter.addOne(state, comment);
+        }
       })
       .addCase(createComment.rejected, (state, action) => {
         state.createLoading = false;

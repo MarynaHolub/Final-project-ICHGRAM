@@ -1,14 +1,27 @@
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { follows as mockFollows } from '../../../mock.js';
-import { followsSelectors } from '../../../redux/slices/followSlice';
-import { followUser, unfollowUser } from '../../../redux/thunks/followThunks';
+
+import { selectUserById } from '../../../redux/slices/userSlice.js';
+import {
+  selectFollowStatus,
+  selectFollowStatusLoaded,
+  selectFollowStatusLoading,
+  selectFollowActionLoading,
+} from '../../../redux/selectors/selectorsFollow.js';
+
+import {
+  fetchFollowStatus,
+  followUser,
+  unfollowUser,
+} from '../../../redux/thunks/followThunks';
+
 import PunctIcon from '../../../assets/icons/punct.svg?react';
+import actions from '../../../assets/icons/actions.svg';
+import defaultAvatar from '../../../assets/icons/default-icon.svg';
+
 import styles from './PostHeader.module.css';
 import PostDate from '../PostDate/index.jsx';
-import actions from '../../../assets/icons/actions.svg';
-import { useState } from 'react';
 import PostActionsModal from '../PostActionsModal/index.jsx';
-import { selectUserById } from '../../../redux/slices/userSlice';
 
 function PostHeader({
   userId,
@@ -18,34 +31,50 @@ function PostHeader({
   variant = 'modal',
 }) {
   const [showActions, setShowActions] = useState(false);
-  const dispatch = useDispatch();
 
+  const dispatch = useDispatch();
 
   const currentUserId = useSelector((state) => state.auth.user?._id);
 
-  // const user = useSelector((state) => selectUserById(state, userId));
-  const userFromRedux = useSelector((state) => selectUserById(state, userId));
-  const user = author || userFromRedux;
-
-  // Получаем подписки из Redux
-  const followsFromRedux = useSelector(followsSelectors.selectAll);
-  // Если Redux пустой, используем mock
-  const follows = followsFromRedux.length ? followsFromRedux : mockFollows;
-
-  // Проверяем, подписан ли текущий пользователь на автора
-  const isFollowing = follows.some(
-    (follow) =>
-      follow.followerId === currentUserId && follow.followingId === userId,
+  const userFromRedux = useSelector((state) =>
+    selectUserById(state, userId),
   );
 
-  // Проверяем, открыли ли мы собственную публикацию
+  const user = author || userFromRedux;
+
+  const isFollowing = useSelector((state) =>
+    selectFollowStatus(state, userId),
+  );
+
+  const statusLoaded = useSelector((state) =>
+    selectFollowStatusLoaded(state, userId),
+  );
+
+  const statusLoading = useSelector((state) =>
+    selectFollowStatusLoading(state, userId),
+  );
+
+  const statusError = useSelector(
+    (state) => state.follows.statusErrorByUser[userId],
+  );
+
+  const actionLoading = useSelector((state) =>
+    selectFollowActionLoading(state, userId),
+  );
+
   const isOwner = currentUserId === userId;
 
-  // Состояние выполнения действия
-  const actionLoading = useSelector((state) => state.follows.actionLoading);
+  // Загружаем статус только один раз для каждого пользователя
+  useEffect(() => {
+    if (currentUserId && userId && !isOwner && !statusLoaded) {
+      dispatch(fetchFollowStatus(userId));
+    }
+  }, [dispatch, currentUserId, userId, isOwner, statusLoaded]);
 
-  // Подписываемся на автора или отписываемся
+  // Подписаться или отписаться
   const handleFollowToggle = () => {
+    if (!statusLoaded || actionLoading) return;
+
     if (isFollowing) {
       dispatch(unfollowUser(userId));
     } else {
@@ -53,7 +82,7 @@ function PostHeader({
     }
   };
 
-  if (!user) return null; // Если нет пользователя, компонент ничего не отображает — не будет пустого блока
+  if (!user) return null;
 
   return (
     <div className={styles.postHeader}>
@@ -63,24 +92,43 @@ function PostHeader({
         }`}
       >
         <img
-          src={user.avatar}
+          src={user.avatar || defaultAvatar}
           alt={`${user.username}'s avatar`}
           className={styles.avatar}
         />
 
         <p className={styles.username}>{user.username}</p>
-        {variant === 'feed' && <PunctIcon className={styles.punctIcon} />}
-        {variant === 'feed' && createdAt && <PostDate createdAt={createdAt} />}
+
+        {variant === 'feed' && (
+          <PunctIcon className={styles.punctIcon} />
+        )}
+
+        {variant === 'feed' && createdAt && (
+          <PostDate createdAt={createdAt} />
+        )}
+
         <PunctIcon className={styles.punctIcon} />
 
         {!isOwner && (
           <button
             type="button"
             className={styles.followBtn}
-            onClick={handleFollowToggle}
-            disabled={actionLoading}
+            onClick={
+              statusError
+                ? () => dispatch(fetchFollowStatus(userId))
+                : handleFollowToggle
+            }
+            disabled={
+              statusLoading ||
+              actionLoading ||
+              (!statusLoaded && !statusError)
+            }
           >
-            {isFollowing ? 'Unfollow' : 'Follow'}
+            {statusError
+              ? 'Retry'
+              : isFollowing
+                ? 'Unfollow'
+                : 'Follow'}
           </button>
         )}
 
@@ -89,14 +137,18 @@ function PostHeader({
           className={styles.actionsButton}
           onClick={() => setShowActions(true)}
         >
-          <img src={actions} alt="actions" className={styles.actions} />
+          <img
+            src={actions}
+            alt="actions"
+            className={styles.actions}
+          />
         </button>
       </div>
 
       {variant === 'modal' && (
         <div className={styles.userInfo}>
           <img
-            src={user.avatar}
+            src={user.avatar || defaultAvatar}
             alt={`${user.username}'s avatar`}
             className={styles.avatar}
           />
@@ -104,7 +156,9 @@ function PostHeader({
           <div className={styles.userDescDate}>
             {description && (
               <p className={styles.postDescription}>
-                <span className={styles.username}>{user.username}</span>
+                <span className={styles.username}>
+                  {user.username}
+                </span>
                 {description}
               </p>
             )}

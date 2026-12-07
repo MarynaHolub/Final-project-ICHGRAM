@@ -5,8 +5,8 @@ import {
   fetchRegisterUser,
   fetchResetPassword,
   fetchCurrentUser,
-  fetchUpdateUser,
 } from '../thunks/authThunks';
+import { fetchUpdateUser } from '../thunks/userThunks';
 
 const initialState = {
   user: null,
@@ -104,17 +104,8 @@ const authSlice = createSlice({
         state.user = null;
         state.isAuthenticated = false;
       })
-      .addCase(fetchUpdateUser.pending, (state) => {
-        state.isLoading = true;
-        state.error = null;
-      })
       .addCase(fetchUpdateUser.fulfilled, (state, action) => {
-        state.isLoading = false;
         state.user = action.payload;
-      })
-      .addCase(fetchUpdateUser.rejected, (state, action) => {
-        state.isLoading = false;
-        state.error = action.payload || action.error.message;
       });
   },
 });
@@ -125,3 +116,11 @@ export default authSlice.reducer;
 
 // action.payload	Значение, переданное через rejectWithValue
 // action.error.message	Стандартное сообщение об ошибке Redux Toolkit
+
+// Как теперь работает обновление
+// 1. EditProfile отправляет fetchUpdateUser.
+// 2. userThunks.js делает PATCH-запрос к серверу.
+// 3. userSlice обновляет пользователя в Entity Adapter.
+// 4. authSlice обновляет state.auth.user.
+// 5. Компоненты получают новые данные из Redux.
+// Важно: это один thunk и один запрос к серверу. Оба slice просто обрабатывают результат одного и того же action.

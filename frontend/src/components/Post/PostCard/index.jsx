@@ -1,3 +1,4 @@
+
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 
@@ -6,11 +7,10 @@ import { postsSelectors } from '../../../redux/slices/postSlice';
 
 import PostImage from '../PostImage';
 import PostInfo from '../PostInfo';
-
-import styles from './PostCard.module.css';
 import PostHeader from '../PostHeader';
 import PostFeedInfo from '../PostFeedInfo';
-// import PostDescription from '../PostDescription';
+
+import styles from './PostCard.module.css';
 
 function PostCard({
   postId,
@@ -19,17 +19,12 @@ function PostCard({
 }) {
   const dispatch = useDispatch();
 
-  // Ищем публикацию в Redux по ID
-  const postRedux = useSelector((state) =>
+  // Получаем публикацию из Redux по ID
+  const post = useSelector((state) =>
     postsSelectors.selectById(state, postId),
   );
 
-  // Если публикации нет в Redux, используем mock
-  // const post = postRedux || initialPost;
-   const post = postRedux;
-
-  // Если публикации нет ни в Redux, ни в mock,
-  // запрашиваем её (понадобится для Backend)
+  // Если публикации нет в Redux, загружаем её с backend
   useEffect(() => {
     if (postId && !post) {
       dispatch(fetchPostById(postId));
@@ -40,6 +35,7 @@ function PostCard({
     return <p>Loading...</p>;
   }
 
+  // Лента публикаций
   if (variant === 'feed') {
     return (
       <article className={styles.feedCard}>
@@ -49,12 +45,15 @@ function PostCard({
           createdAt={post.createdAt}
           variant="feed"
         />
+
         <PostImage post={post} variant="feed" />
+
         <PostFeedInfo post={post} />
       </article>
     );
   }
 
+  // Модальное окно публикации
   return (
     <div className={styles.postCard}>
       <PostImage image={post.image} />

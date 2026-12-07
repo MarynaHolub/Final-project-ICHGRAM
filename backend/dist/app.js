@@ -1,13 +1,18 @@
 import 'dotenv/config';
 import mongoose from 'mongoose';
 import express from 'express';
-import authRoutes from './routes/auth.routes.js';
-import userRoutes from './routes/user.routes.js';
 import errorHandler from './middleware/errorHandler.js';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import logger from './middleware/logger.js';
+import authRoutes from './routes/auth.routes.js';
+import userRoutes from './routes/user.routes.js';
 import postRoutes from './routes/post.routes.js';
+import followRoutes from './routes/follow.routes.js';
+import commentRoutes from './routes/comment.routes.js';
+import notificationRoutes from './routes/notification.routes.js';
+import likeRoutes from './routes/like.routes.js';
+import commentLikeRoutes from './routes/commentLike.routes.js';
 const PORT = Number(process.env.PORT) || 3000;
 const MONGO_URL = String(process.env.MONGO_URL);
 const app = express();
@@ -19,11 +24,16 @@ app.use(logger); // logger
 app.get('/', (_req, res) => {
     res.send('Welcome to the ICHgram!');
 });
-app.use(express.json()); // middleware для обработки JSON в теле запросов
+app.use(express.json({ limit: '5mb' })); // middleware для обработки JSON в теле запросов
 app.use(cookieParser());
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/posts', postRoutes);
+app.use('/api/follows', followRoutes);
+app.use('/api/posts', commentRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/posts', likeRoutes);
+app.use('/api/comments', commentLikeRoutes);
 app.use(errorHandler);
 async function start() {
     try {

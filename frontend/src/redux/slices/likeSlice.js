@@ -13,9 +13,11 @@ const likesAdapter = createEntityAdapter({
 
 const initialState = likesAdapter.getInitialState({
   loadingByPostId: {},
+  loadedByPostId: {},
   errorByPostId: {},
-  actionLoading: false,
-  actionError: null,
+
+  actionLoadingByPostId: {},
+  actionErrorByPostId: {},
 });
 
 const likeSlice = createSlice({
@@ -26,7 +28,7 @@ const likeSlice = createSlice({
   extraReducers: (builder) => {
     builder
 
-      // Получение лайков публикации
+      // Получить лайки публикации
       .addCase(fetchLikesByPostId.pending, (state, action) => {
         const postId = action.meta.arg;
 
@@ -36,53 +38,69 @@ const likeSlice = createSlice({
       .addCase(fetchLikesByPostId.fulfilled, (state, action) => {
         const postId = action.meta.arg;
 
+        // Удаляем старые лайки этого поста
+        const oldLikeIds = state.ids.filter(
+          (id) => state.entities[id]?.postId === postId,
+        );
+
+        likesAdapter.removeMany(state, oldLikeIds);
+
+        // Добавляем актуальные лайки
         likesAdapter.upsertMany(state, action.payload);
 
         state.loadingByPostId[postId] = false;
+        state.loadedByPostId[postId] = true;
       })
       .addCase(fetchLikesByPostId.rejected, (state, action) => {
         const postId = action.meta.arg;
 
         state.loadingByPostId[postId] = false;
-        state.errorByPostId[postId] = action.payload;
+        state.errorByPostId[postId] =
+          action.payload || action.error.message;
       })
 
       // Поставить лайк
-      .addCase(likePost.pending, (state) => {
-        state.actionLoading = true;
-        state.actionError = null;
+      .addCase(likePost.pending, (state, action) => {
+        const postId = action.meta.arg;
+
+        state.actionLoadingByPostId[postId] = true;
+        state.actionErrorByPostId[postId] = null;
       })
       .addCase(likePost.fulfilled, (state, action) => {
-        state.actionLoading = false;
+        const postId = action.meta.arg;
+
+        state.actionLoadingByPostId[postId] = false;
 
         likesAdapter.addOne(state, action.payload);
       })
       .addCase(likePost.rejected, (state, action) => {
-        state.actionLoading = false;
-        state.actionError = action.payload;
+        const postId = action.meta.arg;
+
+        state.actionLoadingByPostId[postId] = false;
+        state.actionErrorByPostId[postId] =
+          action.payload || action.error.message;
       })
 
       // Убрать лайк
-      .addCase(unlikePost.pending, (state) => {
-        state.actionLoading = true;
-        state.actionError = null;
+      .addCase(unlikePost.pending, (state, action) => {
+        const postId = action.meta.arg;
+
+        state.actionLoadingByPostId[postId] = true;
+        state.actionErrorByPostId[postId] = null;
       })
       .addCase(unlikePost.fulfilled, (state, action) => {
-        state.actionLoading = false;
+        const postId = action.meta.arg;
 
-        const postId = action.payload;
+        state.actionLoadingByPostId[postId] = false;
 
-        const like = Object.values(state.entities).find(
-          (item) => item?.postId === postId && item?.userId === 'user1',
-        );
-
-        if (like) {
-          likesAdapter.removeOne(state, like._id);
-        }
+        likesAdapter.removeOne(state, action.payload._id);
       })
       .addCase(unlikePost.rejected, (state, action) => {
-        state.actionLoading = false;
-        state.actionError = action.payload;
+        const postId = action.meta.arg;
+
+        state.actionLoadingByPostId[postId] = false;
+        state.actionErrorByPostId[postId] =
+          action.payload || action.error.message;
       });
   },
 });
@@ -92,6 +110,3 @@ export const likesSelectors = likesAdapter.getSelectors(
 );
 
 export default likeSlice.reducer;
-
-
-// Важный момент: сейчас likePost и unlikePost используют временный currentUserId = 'user1'.

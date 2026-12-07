@@ -1,14 +1,8 @@
-// import axios from 'axios';
-import { createAsyncThunk } from '@reduxjs/toolkit';
 
+import { createAsyncThunk } from '@reduxjs/toolkit';
 import { shuffleArray } from '../../utils/shuffleArray';
 import api from '../../api/axios';
 
-// Временно имитируем авторизованного пользователя
-// const currentUserId = 'user1';
-
-// Временно имитируем подписки текущего пользователя
-// const followingIds = ['user2', 'user3'];
 
 // Получить публикации пользователей, на которых подписан текущий пользователь
 export const fetchFeedPosts = createAsyncThunk(
@@ -47,6 +41,8 @@ export const fetchPostsByUserId = createAsyncThunk(
   async (userId, thunkAPI) => {
     try {
       const response = await api.get(`/posts/user/${userId}`);
+      console.log('POSTS BY USER:', response.data);
+
       return response.data;
     } catch (error) {
       return thunkAPI.rejectWithValue(

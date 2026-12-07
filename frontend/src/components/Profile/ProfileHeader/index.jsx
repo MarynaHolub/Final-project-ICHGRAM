@@ -1,80 +1,99 @@
+
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { NavLink } from 'react-router-dom';
+
 import defaultAvatar from '../../../assets/icons/default-icon.svg';
+
 import {
+  fetchFollowers,
+  fetchFollowing,
+  fetchFollowStatus,
   followUser,
   unfollowUser,
 } from '../../../redux/thunks/followThunks.js';
-// import {
-//   selectFollowersCount,
-//   selectFollowingCount,
-//   selectIsFollowing,
-// } from '../../../redux/selectors/selectorsFollow.js';
+
+import {
+  selectFollowersByUserId,
+  selectFollowingByUserId,
+  selectFollowStatus,
+  selectFollowActionLoading,
+} from '../../../redux/selectors/selectorsFollow.js';
 
 import styles from './ProfileHeader.module.css';
-import { follows as mockFollows } from '../../../mock.js';
-import { followsSelectors } from '../../../redux/slices/followSlice';
 
 function ProfileHeader({ user, countPosts, isOwner = true }) {
   const dispatch = useDispatch();
 
-  // Пока текущий пользователь — user1 из mock.js
-  const currentUserId = 'user1';
+  // ID текущего авторизованного пользователя
+  const currentUserId = useSelector((state) => state.auth.user?._id);
 
-  // // Получаем количество подписчиков и подписок
-  // const followersCount = useSelector((state) =>
-  //   selectFollowersCount(state, user._id),
-  // );
-
-  // const followingCount = useSelector((state) =>
-  //   selectFollowingCount(state, user._id),
-  // );
-
-  // // Проверяем, подписан ли текущий пользователь на этот профиль
-  // const isFollowing = useSelector((state) =>
-  //   selectIsFollowing(state, currentUserId, user._id),
-  // );
-
-  // const followsFromRedux = useSelector((state) =>
-  //   state.follows.ids.map((id) => state.follows.entities[id]),
-  // );
-  const followsFromRedux = useSelector(followsSelectors.selectAll);
-
-  const follows = followsFromRedux.length ? followsFromRedux : mockFollows;
-
-  const followersCount = follows.filter(
-    (follow) => follow.followingId === user._id,
-  ).length;
-
-  const followingCount = follows.filter(
-    (follow) => follow.followerId === user._id,
-  ).length;
-
-  const isFollowing = follows.some(
-    (follow) =>
-      follow.followerId === currentUserId && follow.followingId === user._id,
+  // Получаем подписчиков профиля
+  const followers = useSelector((state) =>
+    selectFollowersByUserId(state, user._id),
   );
 
-  const actionLoading = useSelector((state) => state.follows.actionLoading);
+  // Получаем подписки профиля
+  const following = useSelector((state) =>
+    selectFollowingByUserId(state, user._id),
+  );
 
-  const handleFollow = () => {
-    if (isFollowing) {
-      dispatch(unfollowUser(user._id));
-    } else {
-      dispatch(followUser(user._id));
+  // Проверяем, подписан ли текущий пользователь на этот профиль
+  const isFollowing = useSelector((state) =>
+    selectFollowStatus(state, user._id),
+  );
+
+  // Состояние выполнения Follow/Unfollow
+  const actionLoading = useSelector(selectFollowActionLoading);
+
+  // Загружаем подписчиков, подписки и статус с backend
+  useEffect(() => {
+    if (!user?._id) return;
+
+    dispatch(fetchFollowers(user._id));
+    dispatch(fetchFollowing(user._id));
+
+    if (currentUserId && !isOwner) {
+      dispatch(fetchFollowStatus(user._id));
+    }
+  }, [dispatch, user?._id, currentUserId, isOwner]);
+
+  // Подписаться или отписаться
+  const handleFollow = async () => {
+    try {
+      if (isFollowing) {
+        await dispatch(unfollowUser(user._id)).unwrap();
+      } else {
+        await dispatch(followUser(user._id)).unwrap();
+      }
+
+      // Обновляем количество подписчиков профиля
+      dispatch(fetchFollowers(user._id));
+    } catch (error) {
+      console.error('Follow action failed:', error);
     }
   };
+
+  if (!user) return null;
+
   return (
     <div className="container">
       <div className={styles.profile}>
-        <img src={user.avatar || defaultAvatar} alt="avatar" className={styles.avatar} />
+        <img
+          src={user.avatar || defaultAvatar}
+          alt="avatar"
+          className={styles.avatar}
+        />
 
         <div className={styles.content}>
           <div className={styles.headers}>
             <p className={styles.username}>{user.username}</p>
 
             {isOwner ? (
-              <NavLink to="/profile/edit" className={styles.editOrMessageBtn}>
+              <NavLink
+                to="/profile/edit"
+                className={styles.editOrMessageBtn}
+              >
                 Edit profile
               </NavLink>
             ) : (
@@ -88,7 +107,10 @@ function ProfileHeader({ user, countPosts, isOwner = true }) {
                   {isFollowing ? 'Unfollow' : 'Follow'}
                 </button>
 
-                <NavLink to="/messages" className={styles.editOrMessageBtn}>
+                <NavLink
+                  to="/messages"
+                  className={styles.editOrMessageBtn}
+                >
                   Message
                 </NavLink>
               </div>
@@ -101,11 +123,11 @@ function ProfileHeader({ user, countPosts, isOwner = true }) {
             </p>
 
             <p>
-              <span className={styles.count}>{followersCount}</span> followers
+              <span className={styles.count}>{followers.length}</span> followers
             </p>
 
             <p>
-              <span className={styles.count}>{followingCount}</span> following
+              <span className={styles.count}>{following.length}</span> following
             </p>
           </div>
 
