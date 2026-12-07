@@ -1,4 +1,3 @@
-
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -19,10 +18,10 @@ function Main() {
   const error = useSelector((state) => state.posts.feedError);
 
   useEffect(() => {
-    if (!isLoaded && !isLoading) {
+    if (!isLoaded && !isLoading && !error) {
       dispatch(fetchFeedPosts());
     }
-  }, [dispatch, isLoaded, isLoading]);
+  }, [dispatch, isLoaded, isLoading, error]);
 
   return (
     <div className={styles.main}>
@@ -31,16 +30,12 @@ function Main() {
           {isLoading ? (
             <p>Loading posts...</p>
           ) : error ? (
-            <p>{error}</p>
+            <p>Failed to load posts. Please refresh the page.</p>
           ) : feedPosts.length === 0 ? (
             <p>No posts yet.</p>
           ) : (
             feedPosts.map((post) => (
-              <PostCard
-                key={post._id}
-                postId={post._id}
-                variant="feed"
-              />
+              <PostCard key={post._id} postId={post._id} variant="feed" />
             ))
           )}
         </div>
@@ -52,3 +47,12 @@ function Main() {
 }
 
 export default Main;
+
+
+
+// повторный запрос при ошибке не выполняется автоматически;
+// 1. При ошибке показываем сообщение, например Failed to load posts.
+// 2. Не повторяем запрос автоматически — чтобы не создавать бесконечный цикл.
+// 3. Пользователь обновляет страницу клавишей F5 или кнопкой браузера.
+// 4. Redux создаётся заново, feedLoaded снова становится false, и Main запускает fetchFeedPosts().
+// защиту от повторных запросов в fetchFeedPosts

@@ -22,6 +22,7 @@ const initialState = postsAdapter.getInitialState({
   feedLoading: false,
   feedLoaded: false,
   exploreLoading: false,
+  exploreLoaded: false,
   selectedPostLoading: false,
 
   // Ошибки
@@ -96,6 +97,7 @@ const postSlice = createSlice({
       })
       .addCase(fetchExplorePosts.fulfilled, (state, action) => {
         state.exploreLoading = false;
+        state.exploreLoaded = true;
 
         postsAdapter.upsertMany(state, action.payload);
 

@@ -25,13 +25,19 @@ export const fetchExplorePosts = createAsyncThunk(
   async (_, thunkAPI) => {
     try {
       const response = await api.get('/posts/explore');
-
       return shuffleArray(response.data);
     } catch (error) {
       return thunkAPI.rejectWithValue(
         error.response?.data?.message || error.message,
       );
     }
+  },
+  {
+    condition: (_, { getState }) => {
+      const { exploreLoading, exploreLoaded } = getState().posts;
+
+      return !exploreLoading && !exploreLoaded;
+    },
   },
 );
 

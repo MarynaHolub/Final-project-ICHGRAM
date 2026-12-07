@@ -1,12 +1,13 @@
+
 import { useSelector } from 'react-redux';
 import { Navigate, Outlet } from 'react-router-dom';
 
 function PrivateRoute() {
-  const { isAuthenticated, isLoading } = useSelector(
+  const { isAuthenticated, authChecked } = useSelector(
     (state) => state.auth,
   );
 
-  if (isLoading) {
+  if (!authChecked) {
     return <p>Loading...</p>;
   }
 

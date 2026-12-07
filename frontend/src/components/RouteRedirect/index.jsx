@@ -1,13 +1,21 @@
+
 import { Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 
 function RouteRedirect() {
-  const isAuthenticated = useSelector(
-    (state) => state.auth.isAuthenticated,
+  const { isAuthenticated, authChecked } = useSelector(
+    (state) => state.auth,
   );
 
+  if (!authChecked) {
+    return <p>Loading...</p>;
+  }
+
   return (
-    <Navigate to={isAuthenticated ? '/home' : '/login'} replace />
+    <Navigate
+      to={isAuthenticated ? '/home' : '/login'}
+      replace
+    />
   );
 }
 

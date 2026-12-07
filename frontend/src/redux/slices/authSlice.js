@@ -13,6 +13,7 @@ const initialState = {
   // token: null,
   isAuthenticated: false,
   isLoading: false,
+  authChecked: false,
   error: null,
   successMessage: null,
 };
@@ -27,7 +28,10 @@ const authSlice = createSlice({
         ...action.payload,
       };
     },
-    logout: () => initialState,
+    logout: () => ({
+      ...initialState,
+      authChecked: true,
+    }),
   },
 
   extraReducers: (builder) => {
@@ -92,15 +96,18 @@ const authSlice = createSlice({
       })
       .addCase(fetchCurrentUser.pending, (state) => {
         state.isLoading = true;
+        state.authChecked = false;
         state.error = null;
       })
       .addCase(fetchCurrentUser.fulfilled, (state, action) => {
         state.isLoading = false;
+        state.authChecked = true;
         state.user = action.payload;
         state.isAuthenticated = true;
       })
       .addCase(fetchCurrentUser.rejected, (state) => {
         state.isLoading = false;
+        state.authChecked = true;
         state.user = null;
         state.isAuthenticated = false;
       })
