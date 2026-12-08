@@ -1,4 +1,3 @@
-
 import styles from './Profile.module.css';
 
 import { useDispatch, useSelector } from 'react-redux';
@@ -25,11 +24,13 @@ function Profile() {
   const profileId = id || currentUser?._id;
 
   // Получаем пользователя из Redux
-  const user = useSelector((state) =>
-    selectUserById(state, profileId),
+  const user = useSelector((state) => selectUserById(state, profileId));
+
+  const isLoading = useSelector(
+    (state) => state.users.loadingByUserId[profileId],
   );
 
-  const isLoading = useSelector((state) => state.users.isLoading);
+  const error = useSelector((state) => state.users.errorByUserId[profileId]);
 
   // Загружаем данные пользователя
   useEffect(() => {
@@ -57,15 +58,24 @@ function Profile() {
     (state) => state.posts.userPostsLoading[profileId],
   );
 
+  const postsError = useSelector(
+    (state) => state.posts.userPostsError[profileId],
+  );
+
   // Проверяем, свой ли это профиль
   const isOwner = currentUser?._id === profileId;
 
-  if (isLoading && !user) return <p>Loading...</p>;
+  if (isLoading) return <p>Loading...</p>;
+
+  if (error) return <p>Failed to load user: {error}</p>;
+
   if (!user) return <p>User not found</p>;
 
   return (
     <div className={styles.profile}>
       {postsLoading && <p>Loading posts...</p>}
+
+      {postsError && <p>Failed to load posts: {postsError}</p>}
 
       <ProfileHeader
         user={user}
@@ -85,7 +95,6 @@ export default Profile;
 // Загружаем публикации через fetchPostsByUserId(profileId).
 // makeSelectUserPosts(profileId) получает публикации из Redux.
 // Передаём их в ProfilePosts
-
 
 // import styles from './Profile.module.css';
 // // import { users as mockUsers, posts as mockPosts } from '../../mock.js';

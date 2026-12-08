@@ -1,14 +1,20 @@
 import { createSlice, createEntityAdapter } from '@reduxjs/toolkit';
-import { fetchUserById, fetchUsers, fetchUpdateUser } from '../thunks/userThunks';
-// import { fetchUserById, fetchUpdateUser } from '../thunks/userThunks';
-
+import {
+  fetchUserById,
+  fetchUsers,
+  fetchUpdateUser,
+} from '../thunks/userThunks';
 
 const usersAdapter = createEntityAdapter({
   selectId: (user) => user._id,
 });
 
 const initialState = usersAdapter.getInitialState({
-  selectedUser: null,
+  loadingByUserId: {},
+  loadedByUserId: {},
+  errorByUserId: {},
+
+  // Для fetchUsers оставляем отдельное состояние
   isLoading: false,
   error: null,
 });
@@ -16,27 +22,30 @@ const initialState = usersAdapter.getInitialState({
 const userSlice = createSlice({
   name: 'users',
   initialState,
-  reducers: {
-    clearSelectedUser: (state) => {
-      state.selectedUser = null;
-      state.error = null;
-    },
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder
       // Получение пользователя по ID
-      .addCase(fetchUserById.pending, (state) => {
-        state.isLoading = true;
-        state.error = null;
+      .addCase(fetchUserById.pending, (state, action) => {
+        const userId = action.meta.arg;
+
+        state.loadingByUserId[userId] = true;
+        state.errorByUserId[userId] = null;
       })
       .addCase(fetchUserById.fulfilled, (state, action) => {
-        state.isLoading = false;
-        state.selectedUser = action.payload;
+        const userId = action.meta.arg;
+
+        state.loadingByUserId[userId] = false;
+        state.loadedByUserId[userId] = true;
+        state.errorByUserId[userId] = null;
+
         usersAdapter.upsertOne(state, action.payload);
       })
       .addCase(fetchUserById.rejected, (state, action) => {
-        state.isLoading = false;
-        state.error = action.payload;
+        const userId = action.meta.arg;
+
+        state.loadingByUserId[userId] = false;
+        state.errorByUserId[userId] = action.payload || action.error.message;
       })
 
       // Получение всех пользователей
@@ -55,18 +64,10 @@ const userSlice = createSlice({
 
       // Обновление пользователя
       .addCase(fetchUpdateUser.fulfilled, (state, action) => {
-        const updatedUser = action.payload;
-
-        usersAdapter.upsertOne(state, updatedUser);
-
-        if (state.selectedUser?._id === updatedUser._id) {
-          state.selectedUser = updatedUser;
-        }
+        usersAdapter.upsertOne(state, action.payload);
       });
   },
 });
-
-export const { clearSelectedUser } = userSlice.actions;
 
 export const {
   selectAll: selectAllUsers,

@@ -17,7 +17,10 @@ function PostImage({ image, post, variant = 'modal' }) {
   };
 
   return (
-    <div className={styles.imageContainer}>
+    // <div className={styles.imageContainer}>
+    <div className={`${styles.imageContainer} ${
+      variant === 'modal' ? styles.modalImageContainer : ''
+    }`}>
       <img
         src={image || post?.image}
         alt="Post"

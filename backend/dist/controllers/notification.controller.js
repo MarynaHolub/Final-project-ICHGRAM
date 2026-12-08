@@ -7,7 +7,12 @@ export const getNotifications = async (req, res) => {
         recipientId: userId,
     })
         .populate('senderId', 'name username avatar')
+        .populate('postId', 'image')
         .sort({ createdAt: -1 });
+    console.log('POST POPULATE:', notifications.map((notification) => ({
+        postId: notification.postId,
+        isPopulated: notification.populated('postId'),
+    })));
     res.status(200).json(notifications);
 };
 export const markNotificationAsRead = async (req, res) => {

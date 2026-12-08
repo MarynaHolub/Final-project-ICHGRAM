@@ -14,11 +14,19 @@ export const getNotifications = async (
     recipientId: userId,
   })
     .populate('senderId', 'name username avatar')
+    .populate('postId', 'image')
     .sort({ createdAt: -1 });
+
+  console.log(
+    'POST POPULATE:',
+    notifications.map((notification) => ({
+      postId: notification.postId,
+      isPopulated: notification.populated('postId'),
+    })),
+  );
 
   res.status(200).json(notifications);
 };
-
 
 export const markNotificationAsRead = async (
   req: Request<{ id: string }>,
@@ -42,7 +50,6 @@ export const markNotificationAsRead = async (
 
   res.status(200).json(notification);
 };
-
 
 export const markAllNotificationsAsRead = async (
   req: Request,

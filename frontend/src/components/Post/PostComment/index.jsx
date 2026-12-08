@@ -1,20 +1,15 @@
 
+import styles from './PostComment.module.css';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-
 import {
   fetchCommentLikes,
   likeComment,
   unlikeComment,
 } from '../../../redux/thunks/commentLikeThunks.js';
-
 import { commentLikesSelectors } from '../../../redux/slices/commentLikeSlice.js';
-
-import styles from './PostComment.module.css';
-
 import HeartIcon from '../../../assets/icons/like-small.svg?react';
 import HeartFilledIcon from '../../../assets/icons/like-small-full.svg?react';
-
 import { getTimeAgo } from '../../../utils/getTimeAgo.js';
 
 function PostComment({ comment, variant = 'modal' }) {

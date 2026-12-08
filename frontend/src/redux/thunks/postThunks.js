@@ -1,8 +1,6 @@
-
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { shuffleArray } from '../../utils/shuffleArray';
 import api from '../../api/axios';
-
 
 // Получить публикации пользователей, на которых подписан текущий пользователь
 export const fetchFeedPosts = createAsyncThunk(
@@ -56,6 +54,13 @@ export const fetchPostsByUserId = createAsyncThunk(
       );
     }
   },
+  {
+    condition: (userId, { getState }) => {
+      const { userPostsLoading, userPostIds } = getState().posts;
+
+      return !userPostsLoading[userId] && !userPostIds[userId];
+    },
+  },
 );
 
 // Получить одну публикацию по ID
@@ -90,6 +95,8 @@ export const createPost = createAsyncThunk(
     }
   },
 );
+
+// if (state.loadingPostId !== action.meta.arg) return;  -  защищает Redux от ситуации, когда запрос старой публикации завершился позже запроса новой
 
 // - Мы не передаём userId.
 // - Мы не передаём following.

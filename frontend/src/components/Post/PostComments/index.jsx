@@ -28,37 +28,26 @@ function PostComments({ postId }) {
   );
 
   useEffect(() => {
-    if (postId && !isLoaded && !isLoading) {
+    if (postId && !isLoaded && !isLoading && !error) {
       dispatch(fetchCommentsByPostId(postId));
     }
-  }, [dispatch, postId, isLoaded, isLoading]);
-
-  if (isLoading) {
-    return <div>Loading comments...</div>;
-  }
-
-  if (error) {
-    return <div>Error loading comments: {error}</div>;
-  }
-
-  if (!comments.length) {
-    return <div className={styles.emptyComments}>No comments yet</div>;
-  }
+  }, [dispatch, postId, isLoaded, isLoading, error]);
 
   return (
     <div className={styles.postComments}>
-      {comments.map((comment) => (
-        <PostComment key={comment._id} comment={comment} />
-      ))}
+      {isLoading ? (
+        <p>Loading comments...</p>
+      ) : error ? (
+        <p>Failed to load comments. Please refresh the page.</p>
+      ) : comments.length === 0 ? (
+        <div className={styles.emptyComments}>No comments yet</div>
+      ) : (
+        comments.map((comment) => (
+          <PostComment key={comment._id} comment={comment} />
+        ))
+      )}
     </div>
   );
 }
 
 export default PostComments;
-
-// Теперь PostComments:
-// - сам загружает комментарии при открытии;
-// - не делает повторный запрос после успешной загрузки;
-// - показывает ошибку, если сервер не ответил;
-// - показывает пустое состояние, если комментариев нет;
-// - больше не использует mockComments.

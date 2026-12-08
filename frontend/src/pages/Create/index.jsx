@@ -7,7 +7,7 @@ import { createPost } from '../../redux/thunks/postThunks';
 import EmojiPicker from '../../components/EmojiPicker';
 import smileIcon from '../../assets/icons/smile.svg';
 import UploadIcon from '../../assets/icons/uploadIcon.svg?react';
-import { users as mockUsers } from '../../mock.js';
+
 import { useNavigate } from 'react-router-dom';
 
 function Create() {
@@ -15,9 +15,7 @@ function Create() {
 
   const { createLoading, createError } = useSelector((state) => state.posts);
 
-  const reduxUser = useSelector((state) => state.auth.user);
-  const currentUser =
-    reduxUser || mockUsers.find((user) => user._id === 'user1');
+  const currentUser = useSelector((state) => state.auth.user);
 
   const [image, setImage] = useState(null);
   const [description, setDescription] = useState('');

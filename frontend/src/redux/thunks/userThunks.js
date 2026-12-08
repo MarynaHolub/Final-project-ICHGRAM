@@ -7,7 +7,6 @@ export const fetchUserById = createAsyncThunk(
   'users/fetchUserById',
   async (userId, thunkAPI) => {
     try {
-      // const response = await axios.get(`/api/users/${userId}`);
       const response = await api.get(`/users/${userId}`);
       return response.data;
     } catch (error) {
@@ -16,7 +15,18 @@ export const fetchUserById = createAsyncThunk(
       );
     }
   },
+  {
+    condition: (userId, { getState }) => {
+      const state = getState().users;
+
+      return (
+        !state.loadedByUserId[userId] &&
+        !state.loadingByUserId[userId]
+      );
+    },
+  },
 );
+
 
 // Получить всех пользователей
 export const fetchUsers = createAsyncThunk(

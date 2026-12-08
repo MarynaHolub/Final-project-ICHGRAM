@@ -24,6 +24,8 @@ function PostCard({
     postsSelectors.selectById(state, postId),
   );
 
+  console.log('POST:', post);
+
   // Если публикации нет в Redux, загружаем её с backend
   useEffect(() => {
     if (postId && !post) {

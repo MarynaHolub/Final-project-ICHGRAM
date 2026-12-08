@@ -3,7 +3,7 @@ import { createSelector } from '@reduxjs/toolkit';
 // Получаем все уведомления
 const selectAllNotifications = (state) => state.notifications.notifications;
 
-// ID текущего пользователя (пока mock)
+
 const selectCurrentUserId = (state) => state.auth.user?._id;
 
 // Уведомления текущего пользователя

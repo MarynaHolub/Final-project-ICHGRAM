@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { selectUserById } from '../../../redux/slices/userSlice.js';
+// import { selectUserById } from '../../../redux/slices/userSlice.js';
 import {
   selectFollowStatus,
   selectFollowStatusLoaded,
@@ -36,49 +36,50 @@ function PostHeader({
 
   const currentUserId = useSelector((state) => state.auth.user?._id);
 
-  const userFromRedux = useSelector((state) =>
-    selectUserById(state, userId),
-  );
-
-  const user = author || userFromRedux;
+  // const userFromRedux = useSelector((state) =>
+  //   selectUserById(state, userId),
+  // );
+  // const user = author || userFromRedux;
+  const user = author;
+  const authorId = author?._id || userId;
 
   const isFollowing = useSelector((state) =>
-    selectFollowStatus(state, userId),
+    selectFollowStatus(state, authorId),
   );
 
   const statusLoaded = useSelector((state) =>
-    selectFollowStatusLoaded(state, userId),
+    selectFollowStatusLoaded(state, authorId),
   );
 
   const statusLoading = useSelector((state) =>
-    selectFollowStatusLoading(state, userId),
-  );
-
-  const statusError = useSelector(
-    (state) => state.follows.statusErrorByUser[userId],
+    selectFollowStatusLoading(state, authorId),
   );
 
   const actionLoading = useSelector((state) =>
-    selectFollowActionLoading(state, userId),
+    selectFollowActionLoading(state, authorId),
   );
 
-  const isOwner = currentUserId === userId;
+  const statusError = useSelector(
+    (state) => state.follows.statusErrorByUser[authorId],
+  );
+
+  const isOwner = currentUserId === authorId;
 
   // Загружаем статус только один раз для каждого пользователя
   useEffect(() => {
-    if (currentUserId && userId && !isOwner && !statusLoaded) {
-      dispatch(fetchFollowStatus(userId));
+    if (currentUserId && authorId && !isOwner && !statusLoaded) {
+      dispatch(fetchFollowStatus(authorId));
     }
-  }, [dispatch, currentUserId, userId, isOwner, statusLoaded]);
+  }, [dispatch, currentUserId, authorId, isOwner, statusLoaded]);
 
   // Подписаться или отписаться
   const handleFollowToggle = () => {
     if (!statusLoaded || actionLoading) return;
 
     if (isFollowing) {
-      dispatch(unfollowUser(userId));
+      dispatch(unfollowUser(authorId));
     } else {
-      dispatch(followUser(userId));
+      dispatch(followUser(authorId));
     }
   };
 
@@ -99,13 +100,9 @@ function PostHeader({
 
         <p className={styles.username}>{user.username}</p>
 
-        {variant === 'feed' && (
-          <PunctIcon className={styles.punctIcon} />
-        )}
+        {variant === 'feed' && <PunctIcon className={styles.punctIcon} />}
 
-        {variant === 'feed' && createdAt && (
-          <PostDate createdAt={createdAt} />
-        )}
+        {variant === 'feed' && createdAt && <PostDate createdAt={createdAt} />}
 
         <PunctIcon className={styles.punctIcon} />
 
@@ -115,20 +112,14 @@ function PostHeader({
             className={styles.followBtn}
             onClick={
               statusError
-                ? () => dispatch(fetchFollowStatus(userId))
+                ? () => dispatch(fetchFollowStatus(authorId))
                 : handleFollowToggle
             }
             disabled={
-              statusLoading ||
-              actionLoading ||
-              (!statusLoaded && !statusError)
+              statusLoading || actionLoading || (!statusLoaded && !statusError)
             }
           >
-            {statusError
-              ? 'Retry'
-              : isFollowing
-                ? 'Unfollow'
-                : 'Follow'}
+            {statusError ? 'Retry' : isFollowing ? 'Unfollow' : 'Follow'}
           </button>
         )}
 
@@ -137,11 +128,7 @@ function PostHeader({
           className={styles.actionsButton}
           onClick={() => setShowActions(true)}
         >
-          <img
-            src={actions}
-            alt="actions"
-            className={styles.actions}
-          />
+          <img src={actions} alt="actions" className={styles.actions} />
         </button>
       </div>
 
@@ -156,9 +143,7 @@ function PostHeader({
           <div className={styles.userDescDate}>
             {description && (
               <p className={styles.postDescription}>
-                <span className={styles.username}>
-                  {user.username}
-                </span>
+                <span className={styles.username}>{user.username}</span>
                 {description}
               </p>
             )}
@@ -170,7 +155,7 @@ function PostHeader({
 
       {showActions && (
         <PostActionsModal
-          userId={userId}
+          userId={authorId}
           isOwner={isOwner}
           onClose={() => setShowActions(false)}
         />

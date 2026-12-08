@@ -1,14 +1,23 @@
-import { useSelector } from 'react-redux';
-import { selectUserNotifications } from '../../../redux/selectors/selectorsNotification';
+
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import { fetchNotifications } from '../../../redux/thunks/notificationThunks.js';
+import { selectUserNotifications } from '../../../redux/selectors/selectorsNotification.js';
+
 import styles from './NotificationsPanel.module.css';
 import panelStyles from '../Panel.module.css';
 import NotificationItem from '../../NotificationItem';
 
 function NotificationsPanel({ isOpen, onClose }) {
-  // Получаем уведомления текущего пользователя из Redux
-  const notifications = useSelector(selectUserNotifications);
+  const dispatch = useDispatch();
 
-  // Разделяем уведомления на новые и прочитанные
+  const notifications = useSelector(selectUserNotifications);
+  const isLoading = useSelector(
+    (state) => state.notifications.loading,
+  );
+  const error = useSelector((state) => state.notifications.error);
+
   const newNotifications = notifications.filter(
     (notification) => !notification.isRead,
   );
@@ -17,46 +26,62 @@ function NotificationsPanel({ isOpen, onClose }) {
     (notification) => notification.isRead,
   );
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    if (isOpen && !isLoading && !error && notifications.length === 0) {
+      dispatch(fetchNotifications());
+    }
+  }, [dispatch, isOpen, isLoading, error, notifications.length]);
 
   return (
-    <div>
-      <div className={panelStyles.overlay} onClick={onClose} />
+    <>
+      {isOpen && (
+        <>
+          <div className={panelStyles.overlay} onClick={onClose} />
 
-      <div className={`${panelStyles.panel} ${panelStyles.open}`}>
-        <p className={styles.title}>Notifications</p>
+          <div className={`${panelStyles.panel} ${panelStyles.open}`}>
+            <p className={styles.title}>Notifications</p>
 
-        <p className={styles.sectionTitle}>New</p>
+            {isLoading ? (
+              <p>Loading notifications...</p>
+            ) : error ? (
+              <p>Failed to load notifications. Please refresh the page.</p>
+            ) : (
+              <>
+                <p className={styles.sectionTitle}>New</p>
 
-        <div className={styles.list}>
-          {newNotifications.length > 0 ? (
-            newNotifications.map((notification) => (
-              <NotificationItem
-                key={notification._id}
-                notification={notification}
-                onClose={onClose}
-              />
-            ))
-          ) : (
-            <p className={styles.empty}>No new notifications</p>
-          )}
-        </div>
+                <div className={styles.list}>
+                  {newNotifications.length > 0 ? (
+                    newNotifications.map((notification) => (
+                      <NotificationItem
+                        key={notification._id}
+                        notification={notification}
+                        onClose={onClose}
+                      />
+                    ))
+                  ) : (
+                    <p className={styles.empty}>No new notifications</p>
+                  )}
+                </div>
 
-        {oldNotifications.length > 0 && (
-          <div className={styles.list}>
-            <p className={styles.sectionTitle}>Read</p>
+                {oldNotifications.length > 0 && (
+                  <div className={styles.list}>
+                    <p className={styles.sectionTitle}>Read</p>
 
-            {oldNotifications.map((notification) => (
-              <NotificationItem
-                key={notification._id}
-                notification={notification}
-                onClose={onClose}
-              />
-            ))}
+                    {oldNotifications.map((notification) => (
+                      <NotificationItem
+                        key={notification._id}
+                        notification={notification}
+                        onClose={onClose}
+                      />
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
           </div>
-        )}
-      </div>
-    </div>
+        </>
+      )}
+    </>
   );
 }
 

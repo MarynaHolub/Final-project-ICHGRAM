@@ -31,7 +31,11 @@ function PostInfo({ post, focusComment = false }) {
         description={post.description}
         createdAt={post.createdAt}
       />
-      <PostComments postId={post._id} />
+
+      <div className={styles.commentsContainer}>
+        <PostComments postId={post._id} />
+      </div>
+
       <PostActions
         postId={post._id}
         variant="feed"

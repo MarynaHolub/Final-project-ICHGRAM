@@ -16,17 +16,19 @@ export interface INotification {
 export interface PublicNotification {
   _id: string;
   recipientId: string;
-  senderId: string;
-  type: NotificationType;
-  postId: string | null;
-  commentId: string | null;
-  isRead: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-  sender: {
+  senderId: {
     _id: string;
     name: string;
     username: string;
     avatar?: string;
   };
+  type: NotificationType;
+  postId: {
+    _id: string;
+    image: string;
+  } | null;
+  commentId: string | null;
+  isRead: boolean;
+  createdAt: Date;
+  updatedAt: Date;
 }
