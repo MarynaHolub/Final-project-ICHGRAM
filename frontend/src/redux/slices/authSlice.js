@@ -121,6 +121,11 @@ export const { updateUser, logout } = authSlice.actions; // updateUser — си�
 
 export default authSlice.reducer;
 
+
+// - isAuthenticated — определяет, авторизован ли пользователь.
+// - fetchCurrentUser — восстанавливает авторизацию после перезагрузки страницы.
+// - logout — сбрасывает авторизацию при выходе.
+
 // action.payload	Значение, переданное через rejectWithValue
 // action.error.message	Стандартное сообщение об ошибке Redux Toolkit
 

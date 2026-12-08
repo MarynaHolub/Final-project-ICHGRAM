@@ -20,3 +20,7 @@ export default AuthInitializer;
 // Backend проверяет JWT из cookie.
 // Если токен действителен, возвращает пользователя.
 // Redux устанавливает isAuthenticated = true.
+
+
+// AuthInitializer отправляет fetchCurrentUser(), а authSlice после ответа устанавливает authChecked: true.
+// Это позволяет нам подключать Socket.IO только после завершения проверки авторизации.

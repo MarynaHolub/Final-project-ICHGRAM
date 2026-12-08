@@ -18,3 +18,11 @@ export const selectMessagesByChatId = createSelector(
 // Проверяем, загружены ли сообщения чата
 export const selectIsChatMessagesLoaded = (state, chatId) =>
   state.messages.loadedChatIds.includes(chatId);
+
+
+// 1. Получает все сообщения из Redux.
+// 2. Получает chatId выбранного чата.
+// 3. Оставляет только сообщения этого чата.
+// Проверяет, есть ли ID чата в loadedChatIds.
+// Это защищает от повторной загрузки истории при переключении между чатами
+

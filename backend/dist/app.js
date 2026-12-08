@@ -13,9 +13,13 @@ import commentRoutes from './routes/comment.routes.js';
 import notificationRoutes from './routes/notification.routes.js';
 import likeRoutes from './routes/like.routes.js';
 import commentLikeRoutes from './routes/commentLike.routes.js';
+import chatRoutes from './routes/chat.routes.js';
+import { createServer } from 'http';
+import { initializeSocket } from './socket/socket.js';
 const PORT = Number(process.env.PORT) || 3000;
 const MONGO_URL = String(process.env.MONGO_URL);
 const app = express();
+const httpServer = createServer(app);
 app.use(cors({
     origin: 'http://localhost:5173',
     credentials: true, // разрешает работу с cookie
@@ -34,12 +38,17 @@ app.use('/api/posts', commentRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/posts', likeRoutes);
 app.use('/api/comments', commentLikeRoutes);
+app.use('/api/chats', chatRoutes);
 app.use(errorHandler);
 async function start() {
     try {
         await mongoose.connect(MONGO_URL);
         console.log('Connected to MongoDB');
-        app.listen(PORT, () => {
+        // app.listen(PORT, () => {
+        //   console.log(`Server running at http://localhost:${PORT}`);
+        // });
+        initializeSocket(httpServer);
+        httpServer.listen(PORT, () => {
             console.log(`Server running at http://localhost:${PORT}`);
         });
     }
@@ -54,4 +63,11 @@ async function start() {
     }
 }
 start();
+// HTTP Server
+// Общий сервер
+// Express
+// REST APIGET, POST, PUT, DELETE
+// Socket.IO
+// Real-timeОбмен сообщениями
+// Теперь оба работают через один порт 3000.
 //# sourceMappingURL=app.js.map

@@ -18,6 +18,19 @@ const chatsSlice = createSlice({
     setActiveChat: (state, action) => {
       state.activeChatId = action.payload;
     },
+
+    updateChatFromSocket: (state, action) => {
+      const updatedChat = action.payload;
+
+      // Обновляем чат в Redux
+      chatsAdapter.upsertOne(state, updatedChat);
+
+      // Перемещаем обновлённый чат в начало списка
+      state.ids = [
+        updatedChat._id,
+        ...state.ids.filter((id) => id !== updatedChat._id),
+      ];
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -29,10 +42,7 @@ const chatsSlice = createSlice({
         state.isLoading = false;
         chatsAdapter.setAll(state, action.payload);
 
-        if (
-          !state.activeChatId &&
-          action.payload.length > 0
-        ) {
+        if (!state.activeChatId && action.payload.length > 0) {
           state.activeChatId = action.payload[0]._id;
         }
       })
@@ -43,7 +53,7 @@ const chatsSlice = createSlice({
   },
 });
 
-export const { setActiveChat } = chatsSlice.actions;
+export const { setActiveChat, updateChatFromSocket } = chatsSlice.actions;
 export { chatsAdapter };
 
 export default chatsSlice.reducer;
@@ -53,7 +63,6 @@ export default chatsSlice.reducer;
 // activeChatId хранится в Redux.
 // setActiveChat позволяет переключать выбранный чат.
 
-
 // 1. chatsSlice
 // Будет отвечать за:
 // - список чатов текущего пользователя;
@@ -61,7 +70,6 @@ export default chatsSlice.reducer;
 // - последнее сообщение для предварительного просмотра;
 // - время последнего сообщения;
 // - количество непрочитанных сообщений.
-
 
 // 2. messagesSlice
 // Будет отвечать за:

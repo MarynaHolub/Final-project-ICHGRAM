@@ -1,4 +1,5 @@
 import styles from './MessageItem.module.css';
+import defaultAvatar from '../../../assets/icons/default-icon.svg';
 
 function MessageItem({ message, isOwn, currentUser, activeUser }) {
   const time = new Date(message.createdAt).toLocaleTimeString('en-US', {
@@ -14,7 +15,7 @@ function MessageItem({ message, isOwn, currentUser, activeUser }) {
       {!isOwn && (
         <div className={styles.messageRow}>
           <img
-            src={avatar}
+            src={avatar || defaultAvatar}
             alt={activeUser?.username}
             className={styles.avatar}
           />
@@ -27,7 +28,7 @@ function MessageItem({ message, isOwn, currentUser, activeUser }) {
 
       {isOwn && (
         <div className={styles.messageRow}>
-                <div className={styles.bubble}>
+          <div className={styles.bubble}>
             <p className={styles.textOwn}>{message.text}</p>
             <span className={styles.timeOwn}>{time}</span>
           </div>
@@ -36,7 +37,6 @@ function MessageItem({ message, isOwn, currentUser, activeUser }) {
             alt={currentUser?.username}
             className={styles.avatar}
           />
-      
         </div>
       )}
     </div>

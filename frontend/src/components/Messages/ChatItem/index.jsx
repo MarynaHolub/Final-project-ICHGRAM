@@ -1,26 +1,14 @@
-import { users, messages } from '../../../mock.js';
 import styles from './ChatItem.module.css';
+import defaultAvatar from '../../../assets/icons/default-icon.svg';
 
-function ChatItem({ chat, isActive, onClick }) {
-  // Пока текущий пользователь — user1
-  const currentUserId = 'user1';
-
-  // Находим собеседника (не текущего пользователя)
-  const otherUserId = chat.participants.find(
-    (id) => id !== currentUserId,
+function ChatItem({ chat, isActive, onClick, currentUserId }) {
+  // Находим собеседника
+  const user = chat.participants.find(
+    (participant) => participant._id !== currentUserId,
   );
 
-  const user = users.find((user) => user._id === otherUserId);
-
-  // Находим сообщения этой переписки
-  const chatMessages = messages
-    .filter((message) => message.chatId === chat._id)
-    .sort(
-      (a, b) => new Date(b.createdAt) - new Date(a.createdAt),
-    );
-
-  // Последнее сообщение
-  const lastMessage = chatMessages[0];
+  // Последнее сообщение из данных чата
+  const lastMessage = chat.lastMessage;
 
   if (!user) return null;
 
@@ -33,20 +21,23 @@ function ChatItem({ chat, isActive, onClick }) {
     : '';
 
   // Показываем, кто отправил последнее сообщение
+  const lastMessageSenderId =
+    typeof lastMessage?.senderId === 'string'
+      ? lastMessage.senderId
+      : lastMessage?.senderId?._id;
+
   const messagePreview = lastMessage
-    ? `${lastMessage.senderId === currentUserId ? 'You: ' : ''}${lastMessage.text}`
+    ? `${lastMessageSenderId === currentUserId ? 'You: ' : ''}${lastMessage.text}`
     : 'No messages yet';
 
   return (
     <button
       type="button"
-      className={`${styles.chatItem} ${
-        isActive ? styles.active : ''
-      }`}
+      className={`${styles.chatItem} ${isActive ? styles.active : ''}`}
       onClick={onClick}
     >
       <img
-        src={user.avatar}
+        src={user.avatar || defaultAvatar}
         alt={user.username}
         className={styles.avatar}
       />
