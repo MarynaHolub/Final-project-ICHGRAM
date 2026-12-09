@@ -23,15 +23,18 @@ import styles from './PostHeader.module.css';
 import PostDate from '../PostDate/index.jsx';
 import PostActionsModal from '../PostActionsModal/index.jsx';
 import { useNavigate } from 'react-router-dom';
+import { deletePost } from '../../../redux/thunks/postThunks';
 
 function PostHeader({
+  postId,
   userId,
   author,
-  description,
   createdAt,
   variant = 'modal',
+  onEdit,
 }) {
   const [showActions, setShowActions] = useState(false);
+  
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -68,6 +71,23 @@ function PostHeader({
   );
 
   const isOwner = currentUserId === authorId;
+
+  const handleDelete = async () => {
+    if (!postId) return;
+
+    try {
+      await dispatch(deletePost(postId)).unwrap();
+
+      setShowActions(false);
+
+      // Если пост открыт в модальном окне — закрываем его
+      if (variant === 'modal') {
+        navigate(-1);
+      }
+    } catch (error) {
+      console.error('Failed to delete post:', error);
+    }
+  };
 
   // Загружаем статус только один раз для каждого пользователя
   useEffect(() => {
@@ -120,73 +140,51 @@ function PostHeader({
 
         {variant === 'feed' && createdAt && <PostDate createdAt={createdAt} />}
 
-        <PunctIcon className={styles.punctIcon} />
-
         {!isOwner && (
-          <button
-            type="button"
-            className={styles.followBtn}
-            onClick={
-              statusError
-                ? () => dispatch(fetchFollowStatus(authorId))
-                : handleFollowToggle
-            }
-            disabled={
-              statusLoading || actionLoading || (!statusLoaded && !statusError)
-            }
-          >
-            {statusError ? 'Retry' : isFollowing ? 'Unfollow' : 'Follow'}
-          </button>
+          <>
+            <PunctIcon className={styles.punctIcon} />
+
+            <button
+              type="button"
+              className={styles.followBtn}
+              onClick={
+                statusError
+                  ? () => dispatch(fetchFollowStatus(authorId))
+                  : handleFollowToggle
+              }
+              disabled={
+                statusLoading ||
+                actionLoading ||
+                (!statusLoaded && !statusError)
+              }
+            >
+              {statusError ? 'Retry' : isFollowing ? 'Unfollow' : 'Follow'}
+            </button>
+          </>
         )}
 
-        <button
-          type="button"
-          className={styles.actionsButton}
-          onClick={() => setShowActions(true)}
-        >
-          <img src={actions} alt="actions" className={styles.actions} />
-        </button>
-      </div>
-
-      {variant === 'modal' && (
-        <div className={styles.userInfo}>
+        {variant === 'modal' && (
           <button
             type="button"
-            className={styles.profileLink}
-            onClick={handleProfileClick}
+            className={styles.actionsButton}
+            onClick={() => setShowActions(true)}
           >
-            <img
-              src={user.avatar || defaultAvatar}
-              alt={`${user.username}'s avatar`}
-              className={styles.avatar}
-            />
+            <img src={actions} alt="actions" className={styles.actions} />
           </button>
-
-          <div className={styles.userDescDate}>
-            {description && (
-              <p className={styles.postDescription}>
-                {/* <span className={styles.username}>{user.username}</span> */}
-                <button
-                  type="button"
-                  className={styles.profileLink}
-                  onClick={handleProfileClick}
-                >
-                  <span className={styles.username}>{user.username}</span>
-                </button>
-                {description}
-              </p>
-            )}
-
-            {createdAt && <PostDate createdAt={createdAt} />}
-          </div>
-        </div>
-      )}
+        )}
+      </div>
 
       {showActions && (
         <PostActionsModal
           userId={authorId}
           isOwner={isOwner}
           onClose={() => setShowActions(false)}
+        
+          onDelete={handleDelete}
+          onEdit={() => {
+            setShowActions(false);
+            onEdit?.(); // вызвать функцию, только если она передана.
+          }}
         />
       )}
     </div>

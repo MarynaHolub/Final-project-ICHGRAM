@@ -1,11 +1,5 @@
 .postCard {
-  /* display: flex;
-  max-width: 1000px; /* Ограничиваем ширину, иначе растянется на весь экран 
-  width: 100%; /* Чтобы корректно сжималась на узких экранах 
-  min-width: 0;
-  margin: 0 auto; 
-  border-radius: 0 3px 3px 0;
-  background: #fff; */
+
 
   display: flex;
   width: min(1000px, calc(100vw - 48px));
@@ -16,7 +10,7 @@
 
   border-radius: 0 3px 3px 0;
   background: #fff;
-  /* overflow: hidden; */
+
 }
 
 .feedCard {
@@ -42,7 +36,7 @@
   }
 }
 
-/* Маленькие экраны */
+
 @media (max-width: 480px) {
   .postCard {
     width: calc(100% - 24px);

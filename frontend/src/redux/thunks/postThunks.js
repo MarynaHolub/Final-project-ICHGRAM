@@ -96,6 +96,42 @@ export const createPost = createAsyncThunk(
   },
 );
 
+
+// Редактирование публикации
+export const updatePost = createAsyncThunk(
+  'posts/updatePost',
+  async ({ postId, data }, thunkAPI) => {
+    try {
+      const response = await api.patch(`/posts/${postId}`, data);
+
+      return response.data;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.message || error.message,
+      );
+    }
+  },
+);
+
+// Удаление публикации
+export const deletePost = createAsyncThunk(
+  'posts/deletePost',
+  async (postId, thunkAPI) => {
+    try {
+      await api.delete(`/posts/${postId}`);
+
+      // Backend возвращает только message,
+      // поэтому возвращаем ID удалённой публикации
+      return postId;
+    } catch (error) {
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.message || error.message,
+      );
+    }
+  },
+);
+
+
 // if (state.loadingPostId !== action.meta.arg) return;  -  защищает Redux от ситуации, когда запрос старой публикации завершился позже запроса новой
 
 // - Мы не передаём userId.

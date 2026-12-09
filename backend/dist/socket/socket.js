@@ -132,7 +132,7 @@ export function initializeSocket(server) {
         });
         // Подключение к комнате чата
         socket.on('joinChat', async (chatId) => {
-            console.log('joinChat received:', chatId);
+            // console.log('joinChat received:', chatId);
             try {
                 if (typeof chatId !== 'string' ||
                     !mongoose.Types.ObjectId.isValid(chatId)) {
@@ -141,13 +141,13 @@ export function initializeSocket(server) {
                     });
                     return;
                 }
-                console.log('Chat ID:', chatId);
-                console.log('Current user ID:', userId);
+                // console.log('Chat ID:', chatId);
+                // console.log('Current user ID:', userId);
                 const chat = await Chat.findOne({
                     _id: chatId,
                     participants: userId,
                 });
-                console.log('Chat found:', Boolean(chat));
+                // console.log('Chat found:', Boolean(chat));
                 if (!chat) {
                     socket.emit('socketError', {
                         message: 'Chat not found or access denied',
@@ -155,7 +155,7 @@ export function initializeSocket(server) {
                     return;
                 }
                 socket.join(`chat:${chatId}`);
-                console.log('Joined room:', `chat:${chatId}`);
+                // console.log('Joined room:', `chat:${chatId}`);
                 socket.emit('joinedChat', {
                     chatId,
                     message: 'Successfully joined chat',
@@ -168,7 +168,7 @@ export function initializeSocket(server) {
                 });
             }
         });
-        console.log(`Socket connected: ${userId}`);
+        // console.log(`Socket connected: ${userId}`);
     });
     return io;
 }

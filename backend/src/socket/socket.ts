@@ -49,7 +49,7 @@ export function initializeSocket(server: HttpServer): Server {
 
   io.on('connection', (socket) => {
     const userId = socket.data.userId;
-    console.log('Socket userId:', userId);
+    
 
     // Личная комната пользователя
     socket.join(`user:${userId}`);
@@ -176,7 +176,7 @@ export function initializeSocket(server: HttpServer): Server {
 
     // Подключение к комнате чата
     socket.on('joinChat', async (chatId: string) => {
-      console.log('joinChat received:', chatId);
+     
       try {
         if (
           typeof chatId !== 'string' ||
@@ -188,15 +188,15 @@ export function initializeSocket(server: HttpServer): Server {
           return;
         }
 
-        console.log('Chat ID:', chatId);
-        console.log('Current user ID:', userId);
+        // console.log('Chat ID:', chatId);
+        // console.log('Current user ID:', userId);
 
         const chat = await Chat.findOne({
           _id: chatId,
           participants: userId,
         });
 
-        console.log('Chat found:', Boolean(chat));
+    
 
         if (!chat) {
           socket.emit('socketError', {
@@ -206,7 +206,7 @@ export function initializeSocket(server: HttpServer): Server {
         }
 
         socket.join(`chat:${chatId}`);
-        console.log('Joined room:', `chat:${chatId}`);
+     
 
         socket.emit('joinedChat', {
           chatId,
@@ -221,7 +221,7 @@ export function initializeSocket(server: HttpServer): Server {
       }
     });
 
-    console.log(`Socket connected: ${userId}`);
+
   });
 
   return io;

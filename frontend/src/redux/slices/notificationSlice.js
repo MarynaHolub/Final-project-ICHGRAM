@@ -9,6 +9,7 @@ import {
 const initialState = {
   notifications: [],
   loading: false,
+  loaded: false,
   error: null,
   markAllLoading: false,
 };
@@ -31,6 +32,7 @@ const notificationSlice = createSlice({
       })
       .addCase(fetchNotifications.fulfilled, (state, action) => {
         state.loading = false;
+        state.loaded = true;
         state.notifications = action.payload;
       })
       .addCase(fetchNotifications.rejected, (state, action) => {

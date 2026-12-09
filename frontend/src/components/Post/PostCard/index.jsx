@@ -1,4 +1,3 @@
-
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 
@@ -12,19 +11,13 @@ import PostFeedInfo from '../PostFeedInfo';
 
 import styles from './PostCard.module.css';
 
-function PostCard({
-  postId,
-  variant = 'modal',
-  focusComment = false,
-}) {
+function PostCard({ postId, variant = 'modal', focusComment = false }) {
   const dispatch = useDispatch();
 
   // Получаем публикацию из Redux по ID
-  const post = useSelector((state) =>
-    postsSelectors.selectById(state, postId),
-  );
+  const post = useSelector((state) => postsSelectors.selectById(state, postId));
 
-  console.log('POST:', post);
+
 
   // Если публикации нет в Redux, загружаем её с backend
   useEffect(() => {
@@ -42,6 +35,7 @@ function PostCard({
     return (
       <article className={styles.feedCard}>
         <PostHeader
+          postId={post._id}
           userId={post.userId}
           author={post.author}
           createdAt={post.createdAt}

@@ -110,6 +110,7 @@ export async function login(req, res, next) {
             secure: process.env.NODE_ENV === 'production',
             sameSite: 'lax', // ограничивает отправку cookie при межсайтовых запросах
             maxAge: COOKIE_MAX_AGE,
+            path: '/',
         });
         const publicUser = {
             _id: existingUser._id.toString(),
@@ -162,6 +163,7 @@ export function logout(req, res) {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
+        path: '/',
     });
     res.status(200).json({
         message: 'Logout successful',

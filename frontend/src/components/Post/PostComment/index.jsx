@@ -11,6 +11,7 @@ import { commentLikesSelectors } from '../../../redux/slices/commentLikeSlice.js
 import HeartIcon from '../../../assets/icons/like-small.svg?react';
 import HeartFilledIcon from '../../../assets/icons/like-small-full.svg?react';
 import { getTimeAgo } from '../../../utils/getTimeAgo.js';
+import defaultAvatar from '../../../assets/icons/default-icon.svg';
 
 function PostComment({ comment, variant = 'modal' }) {
   const dispatch = useDispatch();
@@ -90,7 +91,7 @@ function PostComment({ comment, variant = 'modal' }) {
       {/* Автор комментария */}
       <div className={styles.commentAuthor}>
         <img
-          src={author.avatar}
+          src={author.avatar || defaultAvatar}
           alt={`${author.username}'s avatar`}
           className={styles.avatar}
         />

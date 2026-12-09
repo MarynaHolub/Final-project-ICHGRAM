@@ -1,5 +1,7 @@
 import { createSlice, createEntityAdapter } from '@reduxjs/toolkit';
 import {
+  updatePost,
+  deletePost,
   fetchFeedPosts,
   fetchExplorePosts,
   fetchPostsByUserId,
@@ -24,6 +26,14 @@ const initialState = postsAdapter.getInitialState({
   exploreLoading: false,
   exploreLoaded: false,
   selectedPostLoading: false,
+
+  // Редактирование публикации
+  updateLoading: false,
+  updateError: null,
+
+  // Удаление публикации
+  deleteLoading: false,
+  deleteError: null,
 
   // Ошибки
   feedError: null,
@@ -81,7 +91,7 @@ const postSlice = createSlice({
       .addCase(fetchFeedPosts.fulfilled, (state, action) => {
         state.feedLoading = false;
         state.feedLoaded = true;
-        
+
         postsAdapter.upsertMany(state, action.payload);
 
         state.feedPostIds = action.payload.map((post) => post._id);
@@ -184,6 +194,59 @@ const postSlice = createSlice({
       .addCase(createPost.rejected, (state, action) => {
         state.createLoading = false;
         state.createError = action.payload || action.error.message;
+      })
+
+      // UPDATE: редактирование публикации
+      .addCase(updatePost.pending, (state) => {
+        state.updateLoading = true;
+        state.updateError = null;
+      })
+
+      .addCase(updatePost.fulfilled, (state, action) => {
+        state.updateLoading = false;
+
+        // Обновляем публикацию в нормализованном хранилище
+        postsAdapter.upsertOne(state, action.payload);
+      })
+
+      .addCase(updatePost.rejected, (state, action) => {
+        state.updateLoading = false;
+        state.updateError = action.payload || action.error.message;
+      })
+
+      // DELETE: удаление публикации
+      .addCase(deletePost.pending, (state) => {
+        state.deleteLoading = true;
+        state.deleteError = null;
+      })
+
+      .addCase(deletePost.fulfilled, (state, action) => {
+        state.deleteLoading = false;
+
+        const postId = action.payload;
+
+        // Удаляем публикацию из нормализованного хранилища
+        postsAdapter.removeOne(state, postId);
+
+        // Удаляем ID из Home
+        state.feedPostIds = state.feedPostIds.filter((id) => id !== postId);
+
+        // Удаляем ID из Explore
+        state.explorePostIds = state.explorePostIds.filter(
+          (id) => id !== postId,
+        );
+
+        // Удаляем ID из профилей всех пользователей
+        Object.keys(state.userPostIds).forEach((userId) => {
+          state.userPostIds[userId] = state.userPostIds[userId].filter(
+            (id) => id !== postId,
+          );
+        });
+      })
+
+      .addCase(deletePost.rejected, (state, action) => {
+        state.deleteLoading = false;
+        state.deleteError = action.payload || action.error.message;
       });
   },
 });

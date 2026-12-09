@@ -69,11 +69,11 @@ function Messages() {
     // Обновляем информацию о чате в Redux:
     // последнее сообщение, время и другие данные.
     const handleChatUpdated = (chat) => {
-      console.log('CHAT UPDATED FROM SERVER:', chat);
+  
 
       dispatch(updateChatFromSocket(chat));
 
-      console.log('Chat update dispatched');
+  
     };
 
     // Подписываемся на события Socket.IO.
@@ -129,7 +129,7 @@ function Messages() {
     // Backend проверяет, имеет ли пользователь право
     // участвовать в этой переписке.
     const joinActiveChat = () => {
-      console.log('Joining chat:', activeChatId);
+     
       socket.emit('joinChat', activeChatId);
     };
 

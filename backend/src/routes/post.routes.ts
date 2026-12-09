@@ -3,6 +3,7 @@ import { Router } from 'express';
 import {
   createPost,
   updatePost,
+  deletePost,
   getPostById,
   getPostsByUserId,
   getFeedPosts,
@@ -19,8 +20,6 @@ router.get('/user/:userId', authMiddleware, getPostsByUserId);
 router.get('/:id', authMiddleware, getPostById);
 router.post('/', authMiddleware, createPost);
 router.patch('/:id', authMiddleware, updatePost);
-
-
-
+router.delete('/:id', authMiddleware, deletePost);
 
 export default router;

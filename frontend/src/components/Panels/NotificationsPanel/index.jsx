@@ -1,4 +1,3 @@
-
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -13,9 +12,11 @@ function NotificationsPanel({ isOpen, onClose }) {
   const dispatch = useDispatch();
 
   const notifications = useSelector(selectUserNotifications);
-  const isLoading = useSelector(
-    (state) => state.notifications.loading,
-  );
+
+  const isLoading = useSelector((state) => state.notifications.loading);
+
+  const isLoaded = useSelector((state) => state.notifications.loaded);
+
   const error = useSelector((state) => state.notifications.error);
 
   const newNotifications = notifications.filter(
@@ -27,10 +28,10 @@ function NotificationsPanel({ isOpen, onClose }) {
   );
 
   useEffect(() => {
-    if (isOpen && !isLoading && !error && notifications.length === 0) {
+    if (isOpen && !isLoading && !isLoaded && !error) {
       dispatch(fetchNotifications());
     }
-  }, [dispatch, isOpen, isLoading, error, notifications.length]);
+  }, [dispatch, isOpen, isLoading, isLoaded, error]);
 
   return (
     <>
@@ -45,6 +46,8 @@ function NotificationsPanel({ isOpen, onClose }) {
               <p>Loading notifications...</p>
             ) : error ? (
               <p>Failed to load notifications. Please refresh the page.</p>
+            ) : notifications.length === 0 ? (
+              <p className={styles.empty}>No notifications yet</p>
             ) : (
               <>
                 <p className={styles.sectionTitle}>New</p>

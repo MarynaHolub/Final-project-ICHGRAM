@@ -19,7 +19,6 @@ import NotificationsPanel from '../Panels/NotificationsPanel';
 import { useDispatch } from 'react-redux';
 import { logout } from '../../redux/slices/authSlice';
 import logOutIcon from '../../assets/icons/logout.svg';
-import { clearPosts } from '../../redux/slices/postSlice.js';
 import api from '../../api/axios';
 
 function Sidebar() {
@@ -54,17 +53,16 @@ function Sidebar() {
   //   (dispatch(clearPosts()), dispatch(logout()));
   //   navigate('/login', { replace: true });
   // };
-  const handleLogout = async () => {
-    try {
-      await api.post('/auth/logout');
-    } catch (error) {
-      console.error('Logout request failed:', error);
-    } finally {
-      dispatch(clearPosts());
-      dispatch(logout());
-      navigate('/login', { replace: true });
-    }
-  };
+const handleLogout = async () => {
+  try {
+    await api.post('/auth/logout');
+  } catch (error) {
+    console.error('Logout request failed:', error);
+  } finally {
+    dispatch(logout());
+    navigate('/login', { replace: true });
+  }
+};
 
   return (
     <div className={styles.sidebar}>
@@ -91,24 +89,6 @@ function Sidebar() {
             </div>
           )}
         </NavLink>
-
-        {/* <NavLink to="/search"> */}
-        {/*  {({ isActive }) => (
-            <div className={styles.sidebarContent}>
-              {isActive ? (
-                <SearchActiveIcon className={styles.sidebarIcon} />
-              ) : (
-                <SearchIcon className={styles.sidebarIcon} />
-              )}
-              <button
-                onClick={handleSearchClick}
-                className={isActive ? styles.activeTitle : styles.title}
-              >
-                Search
-              </button>
-            </div>
-          )}  */}
-        {/* </NavLink> */}
 
         <div className={styles.sidebarContent} onClick={handleSearchClick}>
           {activePanel === 'search' ? (
@@ -164,21 +144,6 @@ function Sidebar() {
           )}
         </NavLink>
 
-        {/* <NavLink to="/notifications">
-          {({ isActive }) => (
-            <div className={styles.sidebarContent}>
-              {isActive ? (
-                <NotificationsActiveIcon className={styles.sidebarIcon} />
-              ) : (
-                <NotificationsIcon className={styles.sidebarIcon} />
-              )}
-              <span className={isActive ? styles.activeTitle : styles.title}>
-                Notifications
-              </span>
-            </div>
-          )}
-        </NavLink> */}
-
         <div
           className={styles.sidebarContent}
           onClick={handleNotificationsClick}
@@ -199,21 +164,6 @@ function Sidebar() {
             Notifications
           </span>
         </div>
-
-        {/* <NavLink to="/create" end onClick={() => setActivePanel(null)}>
-          {({ isActive }) => (
-            <div className={styles.sidebarContent}>
-              <CreateIcon className={styles.sidebarIcon} />
-              <span
-                className={
-                  !activePanel && isActive ? styles.activeTitle : styles.title
-                }
-              >
-                Create
-              </span>
-            </div>
-          )}
-        </NavLink> */}
 
         <div onClick={handleCreateClick}>
           <div className={styles.sidebarContent}>

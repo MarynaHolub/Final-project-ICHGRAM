@@ -64,7 +64,7 @@ function PostFeedInfo({ post }) {
         </div>
       )}
 
-      {/* Все комментарии */}
+    
       {comments.length > 0 && (
         <button
           type="button"

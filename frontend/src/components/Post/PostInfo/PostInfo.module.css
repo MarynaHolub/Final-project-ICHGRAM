@@ -35,3 +35,46 @@
 }
 
 /* отключает прежнее распределение 42/58 и позволяет блоку занять собственную высоту по содержимому. */
+.postDescription {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 14px;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.postDescription p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 129%;
+}
+
+.username {
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.textArea {
+  width: 100%;
+  max-width: 302px;
+  border: none;
+  padding: 8px;
+  margin: 0 18px;
+  resize: none;
+  margin-top: 10px;
+}
+.button{
+  background: var(--color-secondary);
+  margin-left: 22px;border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  /* color: #ffffff; */
+}

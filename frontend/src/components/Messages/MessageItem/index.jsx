@@ -33,7 +33,7 @@ function MessageItem({ message, isOwn, currentUser, activeUser }) {
             <span className={styles.timeOwn}>{time}</span>
           </div>
           <img
-            src={avatar}
+            src={avatar || defaultAvatar}
             alt={currentUser?.username}
             className={styles.avatar}
           />
