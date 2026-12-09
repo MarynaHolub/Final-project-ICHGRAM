@@ -11,7 +11,6 @@ import {
 } from '../../redux/slices/chatsSlice';
 
 // Thunks — асинхронные запросы к backend
-import { fetchChats } from '../../redux/thunks/chatsThunks';
 import { fetchMessages } from '../../redux/thunks/messagesThunks';
 
 // Selectors — получение нужных данных из Redux
@@ -35,6 +34,8 @@ import MessageInput from '../../components/Messages/MessageInput/index.jsx';
 
 // Socket.IO — обмен сообщениями в реальном времени
 import { socket } from '../../socket/socket';
+import { useLocation } from 'react-router-dom';
+import { fetchChats, getOrCreateChat } from '../../redux/thunks/chatsThunks';
 
 function Messages() {
   const dispatch = useDispatch();
@@ -43,6 +44,9 @@ function Messages() {
   // Пока сообщение не отправлено, оно хранится только в состоянии компонента.
   const [messageText, setMessageText] = useState('');
   const [sendError, setSendError] = useState('');
+
+  const location = useLocation();
+  const recipientId = location.state?.recipientId;
 
   // ==================================================
   // 1. ПОЛУЧЕНИЕ СОБЫТИЙ ОТ BACKEND ЧЕРЕЗ SOCKET.IO
@@ -150,10 +154,18 @@ function Messages() {
   // ==================================================
 
   useEffect(() => {
-    // fetchChats — thunk, который выполняет GET /api/chats.
-    // Полученные данные сохраняются в chatsSlice.
-    dispatch(fetchChats());
-  }, [dispatch]);
+    const loadChats = async () => {
+      // Сначала загружаем все существующие чаты
+      await dispatch(fetchChats());
+
+      // Если пришли из профиля — открываем чат с этим пользователем
+      if (recipientId) {
+        dispatch(getOrCreateChat(recipientId));
+      }
+    };
+
+    loadChats();
+  }, [dispatch, recipientId, location.key]); // location.key позволяет повторно обработать переход, даже если пользователь нажал Message у того же собеседника
 
   // ==================================================
   // 6. ЗАГРУЗКА ИСТОРИИ СООБЩЕНИЙ
@@ -320,7 +332,6 @@ function Messages() {
             onSend={handleSendMessage}
           />
         </div>
-        
       </div>
     </div>
   );

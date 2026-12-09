@@ -159,6 +159,7 @@ export async function login(
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',   // ограничивает отправку cookie при межсайтовых запросах
       maxAge: COOKIE_MAX_AGE,
+      path: '/',
     });
 
     const publicUser: PublicUser = {
@@ -224,6 +225,7 @@ export function logout(
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
+    path: '/',
   });
 
   res.status(200).json({

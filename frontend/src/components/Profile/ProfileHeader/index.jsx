@@ -1,4 +1,3 @@
-
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { NavLink } from 'react-router-dom';
@@ -21,9 +20,19 @@ import {
 } from '../../../redux/selectors/selectorsFollow.js';
 
 import styles from './ProfileHeader.module.css';
+import { useNavigate } from 'react-router-dom';
 
 function ProfileHeader({ user, countPosts, isOwner = true }) {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const handleMessage = () => {
+    navigate('/messages', {
+      state: {
+        recipientId: user._id,
+      },
+    });
+  };
 
   // ID текущего авторизованного пользователя
   const currentUserId = useSelector((state) => state.auth.user?._id);
@@ -90,10 +99,7 @@ function ProfileHeader({ user, countPosts, isOwner = true }) {
             <p className={styles.username}>{user.username}</p>
 
             {isOwner ? (
-              <NavLink
-                to="/profile/edit"
-                className={styles.editOrMessageBtn}
-              >
+              <NavLink to="/profile/edit" className={styles.editOrMessageBtn}>
                 Edit profile
               </NavLink>
             ) : (
@@ -107,12 +113,20 @@ function ProfileHeader({ user, countPosts, isOwner = true }) {
                   {isFollowing ? 'Unfollow' : 'Follow'}
                 </button>
 
-                <NavLink
+                {/* <NavLink
                   to="/messages"
                   className={styles.editOrMessageBtn}
                 >
                   Message
-                </NavLink>
+                </NavLink> */}
+                <button
+                  type="button"
+                  className={styles.editOrMessageBtn}
+                  onClick={handleMessage}
+                >
+                  Message
+                </button>
+                
               </div>
             )}
           </div>

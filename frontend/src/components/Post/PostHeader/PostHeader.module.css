@@ -89,3 +89,18 @@
   height: 20px;
   cursor: pointer;
 }
+
+.profileLink {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: inherit;
+  font: inherit;
+}
+
+.profileLink:hover .username {
+  opacity: 0.7;
+}

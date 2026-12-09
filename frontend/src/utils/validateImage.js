@@ -7,7 +7,7 @@ const IMAGE_RULES = {
 
   post: {
     maxSize: 10 * 1024 * 1024,
-    maxWidth: 2000,
+    maxWidth: 2500,
     maxHeight: 2500,
   },
 };

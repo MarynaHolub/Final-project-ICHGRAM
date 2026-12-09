@@ -18,7 +18,9 @@ import SearchPanel from '../Panels/SearchPanel';
 import NotificationsPanel from '../Panels/NotificationsPanel';
 import { useDispatch } from 'react-redux';
 import { logout } from '../../redux/slices/authSlice';
-import logOutIcon from '../../assets/icons/logout.svg'
+import logOutIcon from '../../assets/icons/logout.svg';
+import { clearPosts } from '../../redux/slices/postSlice.js';
+import api from '../../api/axios';
 
 function Sidebar() {
   const [activePanel, setActivePanel] = useState(null);
@@ -48,9 +50,20 @@ function Sidebar() {
 
   const dispatch = useDispatch();
 
-  const handleLogout = () => {
-    dispatch(logout());
-    navigate('/login', { replace: true });
+  // const handleLogout = () => {
+  //   (dispatch(clearPosts()), dispatch(logout()));
+  //   navigate('/login', { replace: true });
+  // };
+  const handleLogout = async () => {
+    try {
+      await api.post('/auth/logout');
+    } catch (error) {
+      console.error('Logout request failed:', error);
+    } finally {
+      dispatch(clearPosts());
+      dispatch(logout());
+      navigate('/login', { replace: true });
+    }
   };
 
   return (

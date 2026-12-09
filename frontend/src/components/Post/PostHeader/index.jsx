@@ -22,6 +22,7 @@ import defaultAvatar from '../../../assets/icons/default-icon.svg';
 import styles from './PostHeader.module.css';
 import PostDate from '../PostDate/index.jsx';
 import PostActionsModal from '../PostActionsModal/index.jsx';
+import { useNavigate } from 'react-router-dom';
 
 function PostHeader({
   userId,
@@ -33,15 +34,18 @@ function PostHeader({
   const [showActions, setShowActions] = useState(false);
 
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const currentUserId = useSelector((state) => state.auth.user?._id);
 
-  // const userFromRedux = useSelector((state) =>
-  //   selectUserById(state, userId),
-  // );
-  // const user = author || userFromRedux;
   const user = author;
   const authorId = author?._id || userId;
+
+  const handleProfileClick = () => {
+    if (!authorId) return;
+
+    navigate(`/profile/${authorId}`);
+  };
 
   const isFollowing = useSelector((state) =>
     selectFollowStatus(state, authorId),
@@ -92,13 +96,25 @@ function PostHeader({
           variant === 'feed' ? styles.feedHeader : ''
         }`}
       >
-        <img
-          src={user.avatar || defaultAvatar}
-          alt={`${user.username}'s avatar`}
-          className={styles.avatar}
-        />
+        <button
+          type="button"
+          className={styles.profileLink}
+          onClick={handleProfileClick}
+        >
+          <img
+            src={user.avatar || defaultAvatar}
+            alt={`${user.username}'s avatar`}
+            className={styles.avatar}
+          />
+        </button>
 
-        <p className={styles.username}>{user.username}</p>
+        <button
+          type="button"
+          className={styles.profileLink}
+          onClick={handleProfileClick}
+        >
+          <span className={styles.username}>{user.username}</span>
+        </button>
 
         {variant === 'feed' && <PunctIcon className={styles.punctIcon} />}
 
@@ -134,16 +150,29 @@ function PostHeader({
 
       {variant === 'modal' && (
         <div className={styles.userInfo}>
-          <img
-            src={user.avatar || defaultAvatar}
-            alt={`${user.username}'s avatar`}
-            className={styles.avatar}
-          />
+          <button
+            type="button"
+            className={styles.profileLink}
+            onClick={handleProfileClick}
+          >
+            <img
+              src={user.avatar || defaultAvatar}
+              alt={`${user.username}'s avatar`}
+              className={styles.avatar}
+            />
+          </button>
 
           <div className={styles.userDescDate}>
             {description && (
               <p className={styles.postDescription}>
-                <span className={styles.username}>{user.username}</span>
+                {/* <span className={styles.username}>{user.username}</span> */}
+                <button
+                  type="button"
+                  className={styles.profileLink}
+                  onClick={handleProfileClick}
+                >
+                  <span className={styles.username}>{user.username}</span>
+                </button>
                 {description}
               </p>
             )}

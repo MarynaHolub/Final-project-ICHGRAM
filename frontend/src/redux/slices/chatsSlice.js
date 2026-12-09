@@ -1,5 +1,8 @@
 import { createSlice, createEntityAdapter } from '@reduxjs/toolkit';
-import { fetchChats } from '../thunks/chatsThunks';
+import {
+  fetchChats,
+  getOrCreateChat,
+} from '../thunks/chatsThunks';
 
 const chatsAdapter = createEntityAdapter({
   selectId: (chat) => chat._id,
@@ -22,18 +25,18 @@ const chatsSlice = createSlice({
     updateChatFromSocket: (state, action) => {
       const updatedChat = action.payload;
 
-      // Обновляем чат в Redux
       chatsAdapter.upsertOne(state, updatedChat);
 
-      // Перемещаем обновлённый чат в начало списка
       state.ids = [
         updatedChat._id,
         ...state.ids.filter((id) => id !== updatedChat._id),
       ];
     },
   },
+
   extraReducers: (builder) => {
     builder
+      // Получение списка чатов
       .addCase(fetchChats.pending, (state) => {
         state.isLoading = true;
         state.error = null;
@@ -49,32 +52,35 @@ const chatsSlice = createSlice({
       .addCase(fetchChats.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload || action.error.message;
+      })
+
+      // Найти существующий чат или создать новый
+      .addCase(getOrCreateChat.pending, (state) => {
+        state.error = null;
+      })
+      .addCase(getOrCreateChat.fulfilled, (state, action) => {
+        const chat = action.payload;
+
+        // Сохраняем чат в Redux
+        chatsAdapter.upsertOne(state, chat);
+
+        // Перемещаем чат в начало списка
+        state.ids = [
+          chat._id,
+          ...state.ids.filter((id) => id !== chat._id),
+        ];
+
+        // Открываем именно этот чат
+        state.activeChatId = chat._id;
+      })
+      .addCase(getOrCreateChat.rejected, (state, action) => {
+        state.error = action.payload || action.error.message;
       });
   },
 });
 
 export const { setActiveChat, updateChatFromSocket } = chatsSlice.actions;
+
 export { chatsAdapter };
 
 export default chatsSlice.reducer;
-
-// fetchChats получает только чаты текущего пользователя.
-// Сортировка показывает последние активные переписки сверху.
-// activeChatId хранится в Redux.
-// setActiveChat позволяет переключать выбранный чат.
-
-// 1. chatsSlice
-// Будет отвечать за:
-// - список чатов текущего пользователя;
-// - выбранный чат;
-// - последнее сообщение для предварительного просмотра;
-// - время последнего сообщения;
-// - количество непрочитанных сообщений.
-
-// 2. messagesSlice
-// Будет отвечать за:
-// - загрузку сообщений конкретного чата;
-// - отправку сообщения;
-// - получение новых сообщений через Socket.IO;
-// - изменение статуса прочтения;
-// - добавление нового сообщения в Redux.

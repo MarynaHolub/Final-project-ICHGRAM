@@ -48,6 +48,7 @@ const postSlice = createSlice({
   initialState,
 
   reducers: {
+    clearPosts: () => initialState,
     clearUserPosts: (state, action) => {
       const userId = action.payload;
 
@@ -188,7 +189,7 @@ const postSlice = createSlice({
 });
 
 // 4. Экспортируем actions
-export const { clearUserPosts } = postSlice.actions;
+export const { clearUserPosts, clearPosts } = postSlice.actions;
 
 // 5. Создаём базовые selectors адаптера
 export const postsSelectors = postsAdapter.getSelectors((state) => state.posts);
