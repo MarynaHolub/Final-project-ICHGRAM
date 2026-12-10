@@ -4,12 +4,14 @@ import { useForm } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 import { validateLogin, validatePassword } from '../../../utils/validation.js';
 import { useNavigate } from 'react-router-dom';
+import { clearAuthMessages } from '../../../redux/slices/authSlice';
+import { useEffect } from 'react';
 
 function LoginForm() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const error = useSelector((state) => state.auth.error);
-  const isLoading = useSelector((state) => state.auth.isLoading);
+  const isLoading = useSelector((state) => state.auth.loginLoading);
 
   const {
     register,
@@ -25,6 +27,10 @@ function LoginForm() {
       // Ошибка уже сохранена в Redux и отображается ниже.
     }
   };
+
+  useEffect(() => {
+    dispatch(clearAuthMessages());
+  }, [dispatch]);
 
   return (
     <form className={styles.loginForm} onSubmit={handleSubmit(onSubmit)}>

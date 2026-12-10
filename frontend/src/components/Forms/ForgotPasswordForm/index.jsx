@@ -3,13 +3,15 @@ import { useDispatch, useSelector } from 'react-redux';
 import { fetchForgotPassword } from '../../../redux/thunks/authThunks';
 import styles from './ForgotPasswordForm.module.css';
 import { validateLogin } from '../../../utils/validation';
+import { useEffect } from 'react';
+import { clearAuthMessages } from '../../../redux/slices/authSlice';
 
 function ForgotPasswordForm() {
   const dispatch = useDispatch();
 
   const error = useSelector((state) => state.auth.error);
   const successMessage = useSelector((state) => state.auth.successMessage);
-  const isLoading = useSelector((state) => state.auth.isLoading);
+  const isLoading = useSelector((state) => state.auth.forgotPasswordLoading);
 
   const {
     register,
@@ -24,6 +26,10 @@ function ForgotPasswordForm() {
       // Ошибка сохраняется в Redux.
     }
   };
+
+  useEffect(() => {
+    dispatch(clearAuthMessages());
+  }, [dispatch]);
 
   return (
     <form

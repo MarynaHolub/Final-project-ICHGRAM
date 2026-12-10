@@ -20,13 +20,4 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 );
 
-// createRoot(document.getElementById('root')).render(
-//   <StrictMode>
-//     <Provider store={store}>
-//       <BrowserRouter>
-//       <AuthInitializer />
-//         <App />
-//       </BrowserRouter>
-//     </Provider>
-//   </StrictMode>,
-// );
+

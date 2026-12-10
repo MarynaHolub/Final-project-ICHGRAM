@@ -8,13 +8,15 @@ import {
   validatePassword,
 } from '../../../utils/validation.js';
 import { useNavigate } from 'react-router-dom';
+import { clearAuthMessages } from '../../../redux/slices/authSlice';
+import { useEffect } from 'react';
 
 function RegisterForm() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
   const error = useSelector((state) => state.auth.error);
-  const isLoading = useSelector((state) => state.auth.isLoading);
+  const isLoading = useSelector((state) => state.auth.registerLoading);
 
   const {
     register,
@@ -30,6 +32,10 @@ function RegisterForm() {
       // Ошибка сохраняется в Redux и отображается ниже.
     }
   };
+
+  useEffect(() => {
+    dispatch(clearAuthMessages());
+  }, [dispatch]);
 
   return (
     <form className={styles.registerForm} onSubmit={handleSubmit(onSubmit)}>
