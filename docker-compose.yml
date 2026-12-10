@@ -1,0 +1,23 @@
+
+services:
+  backend:
+    build: ./backend
+    container_name: ichgram-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      COOKIE_SECURE: "false"
+    expose:
+      - "3000"
+
+  frontend:
+    build: ./frontend
+    container_name: ichgram-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend

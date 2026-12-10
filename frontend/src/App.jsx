@@ -5,7 +5,7 @@ import Main from './pages/Main';
 import Explore from './pages/Explore';
 import Messages from './pages/Messages';
 import Profile from './pages/Profile';
-import Login from './pages/LogIn';
+import Login from './pages/Login';
 import Register from './pages/Register';
 import RouteRedirect from './components/RouteRedirect';
 import PublicRoute from './components/PublicRoute';

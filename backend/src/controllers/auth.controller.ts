@@ -157,7 +157,8 @@ export async function login(
 
     res.cookie('token', token, {
       httpOnly: true, // httpOnly: true — JavaScript не может прочитать JWT
-      secure: process.env.NODE_ENV === 'production',
+      // secure: process.env.NODE_ENV === 'production',
+      secure: process.env.COOKIE_SECURE === 'true',
       sameSite: 'lax', // ограничивает отправку cookie при межсайтовых запросах
       maxAge: COOKIE_MAX_AGE,
       path: '/',
@@ -225,7 +226,8 @@ export async function getCurrentUser(
 export function logout(req: Request, res: Response): void {
   res.clearCookie('token', {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    // secure: process.env.NODE_ENV === 'production',
+    secure: process.env.COOKIE_SECURE === 'true',
     sameSite: 'lax',
     path: '/',
   });
