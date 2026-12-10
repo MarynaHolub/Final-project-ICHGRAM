@@ -8,6 +8,7 @@ import {
   fetchPostById,
   createPost,
 } from '../thunks/postThunks';
+import { fetchUpdateUser } from '../thunks/userThunks';
 
 // createEntityAdapter- готовый инструмент из Redux Toolkit, который помогает организовать коллекцию объектов в нормализованном виде
 const postsAdapter = createEntityAdapter({
@@ -212,6 +213,22 @@ const postSlice = createSlice({
       .addCase(updatePost.rejected, (state, action) => {
         state.updateLoading = false;
         state.updateError = action.payload || action.error.message;
+      })
+
+      // После изменения аватара
+      .addCase(fetchUpdateUser.fulfilled, (state, action) => {
+        const updatedUser = action.payload;
+
+        Object.values(state.entities).forEach((post) => {
+          if (post?.author?._id === updatedUser._id) {
+            post.author = {
+              ...post.author,
+              name: updatedUser.name,
+              username: updatedUser.username,
+              avatar: updatedUser.avatar,
+            };
+          }
+        });
       })
 
       // DELETE: удаление публикации

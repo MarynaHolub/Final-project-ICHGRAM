@@ -53,7 +53,9 @@ function ProfileHeader({ user, countPosts, isOwner = true }) {
   );
 
   // Состояние выполнения Follow/Unfollow
-  const actionLoading = useSelector(selectFollowActionLoading);
+  const actionLoading = useSelector((state) =>
+  selectFollowActionLoading(state, user._id),
+);
 
   // Загружаем подписчиков, подписки и статус с backend
   useEffect(() => {

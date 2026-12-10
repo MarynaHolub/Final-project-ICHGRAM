@@ -1,4 +1,3 @@
-
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import api from '../../api/axios';
 
@@ -7,10 +6,8 @@ export const fetchFollowers = createAsyncThunk(
   'follows/fetchFollowers',
   async (userId, thunkAPI) => {
     try {
-      const response = await api.get(
-        `/follows/users/${userId}/followers`,
-      );
-      console.log('FETCH FOLLOWERS:', response.data);
+      const response = await api.get(`/follows/users/${userId}/followers`);
+
       return {
         userId,
         users: response.data.map((follow) => follow.followerId),
@@ -28,10 +25,8 @@ export const fetchFollowing = createAsyncThunk(
   'follows/fetchFollowing',
   async (userId, thunkAPI) => {
     try {
-      const response = await api.get(
-        `/follows/users/${userId}/following`,
-      );
-      console.log('FETCH FOLLOWING:', response.data);
+      const response = await api.get(`/follows/users/${userId}/following`);
+
       return {
         userId,
         users: response.data.map((follow) => follow.followingId),
@@ -49,9 +44,7 @@ export const fetchFollowStatus = createAsyncThunk(
   'follows/fetchFollowStatus',
   async (followingId, thunkAPI) => {
     try {
-      const response = await api.get(
-        `/follows/${followingId}/status`,
-      );
+      const response = await api.get(`/follows/${followingId}/status`);
 
       return {
         followingId,
@@ -114,7 +107,6 @@ export const unfollowUser = createAsyncThunk(
     }
   },
 );
-
 
 // - loadedStatusByUser показывает, получали ли мы уже ответ от сервера;
 // - loadingStatusByUser показывает, выполняется ли запрос прямо сейчас;

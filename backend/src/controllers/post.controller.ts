@@ -14,8 +14,11 @@ import Notification from '../models/Notification.js';
 import Comment from '../models/Comment.js';
 import CommentLike from '../models/CommentLike.js';
 import Like from '../models/Like.js';
+import { generateDownloadUrl } from '../services/uploadService.js';
 
-const toPublicPost = (post: HydratedDocument<IPost>): PublicPost => {
+const toPublicPost = async (
+  post: HydratedDocument<IPost>,
+): Promise<PublicPost> => {
   const author = post.userId as unknown as {
     _id: { toString(): string };
     name: string;
@@ -23,10 +26,15 @@ const toPublicPost = (post: HydratedDocument<IPost>): PublicPost => {
     avatar: string;
   };
 
+  const imageUrl = await generateDownloadUrl(post.image);
+  const avatarUrl = author.avatar
+    ? await generateDownloadUrl(author.avatar)
+    : '';
+
   return {
     _id: post._id.toString(),
     userId: author._id.toString(),
-    image: post.image,
+    image: imageUrl,
     description: post.description,
     createdAt: post.createdAt,
     updatedAt: post.updatedAt,
@@ -34,7 +42,7 @@ const toPublicPost = (post: HydratedDocument<IPost>): PublicPost => {
       _id: author._id.toString(),
       name: author.name,
       username: author.username,
-      avatar: author.avatar,
+      avatar: avatarUrl,
     },
   };
 };
@@ -43,28 +51,25 @@ export const createPost = async (
   req: Request<{}, {}, CreatePostBody>,
   res: Response,
 ): Promise<void> => {
-  const { image, description } = req.body;
+  const { imageKey, description } = req.body;
 
-  // Проверяем обязательное поле image
-  if (typeof image !== 'string' || !image.trim()) {
-    throw new CustomError('Image is required', 400);
+  if (typeof imageKey !== 'string' || !imageKey.trim()) {
+    throw new CustomError('Image key is required', 400);
   }
 
-  // Проверяем description
   if (typeof description !== 'string') {
     throw new CustomError('Description must be a string', 400);
   }
 
-  // Создаём публикацию
   const post = await Post.create({
     userId: req.user!.id,
-    image: image.trim(),
+    image: imageKey.trim(),
     description: description.trim(),
   });
 
-  await post.populate('userId', 'name username avatar'); // сначала получаем его из MongoDB, а затем преобразуем публикацию
+  await post.populate('userId', 'name username avatar');
 
-  res.status(201).json(toPublicPost(post));
+  res.status(201).json(await toPublicPost(post));
 };
 
 export const updatePost = async (
@@ -72,25 +77,22 @@ export const updatePost = async (
   res: Response,
 ): Promise<void> => {
   const { id } = req.params;
-  const { image, description } = req.body;
+  const { imageKey, description } = req.body;
 
   if (!mongoose.isValidObjectId(id)) {
     throw new CustomError('Invalid post ID', 400);
   }
 
-  // Проверяем, что передано хотя бы одно поле
-  if (image === undefined && description === undefined) {
+  if (imageKey === undefined && description === undefined) {
     throw new CustomError('At least one field is required', 400);
   }
 
-  // Проверяем image, если он передан
-  if (image !== undefined) {
-    if (typeof image !== 'string' || !image.trim()) {
-      throw new CustomError('Image must be a non-empty string', 400);
+  if (imageKey !== undefined) {
+    if (typeof imageKey !== 'string' || !imageKey.trim()) {
+      throw new CustomError('Image key must be a non-empty string', 400);
     }
   }
 
-  // Проверяем description, если он передан
   if (description !== undefined && typeof description !== 'string') {
     throw new CustomError('Description must be a string', 400);
   }
@@ -99,34 +101,29 @@ export const updatePost = async (
     throw new CustomError('Description must not exceed 2200 characters', 400);
   }
 
-  // Ищем публикацию
   const post = await Post.findById(id);
 
   if (!post) {
     throw new CustomError('Post not found', 404);
   }
 
-  // Проверяем владельца публикации
   if (post.userId.toString() !== req.user!.id) {
     throw new CustomError('You are not allowed to edit this post', 403);
   }
 
-  // Обновляем только переданные поля
-  if (image !== undefined) {
-    post.image = image.trim();
+  if (imageKey !== undefined) {
+    post.image = imageKey.trim();
   }
 
   if (description !== undefined) {
     post.description = description.trim();
   }
 
-  // Сохраняем изменения
   await post.save();
 
-  // Получаем данные автора
   await post.populate('userId', 'name username avatar');
 
-  res.status(200).json(toPublicPost(post));
+  res.status(200).json(await toPublicPost(post));
 };
 
 export const deletePost = async (
@@ -215,7 +212,7 @@ export const getPostById = async (
     throw new CustomError('Post not found', 404);
   }
 
-  res.status(200).json(toPublicPost(post));
+  res.status(200).json(await toPublicPost(post));
 };
 
 export const getPostsByUserId = async (
@@ -228,7 +225,9 @@ export const getPostsByUserId = async (
     .populate('userId', 'name username avatar')
     .sort({ createdAt: -1 });
 
-  res.status(200).json(posts.map(toPublicPost));
+  const publicPosts = await Promise.all(posts.map(toPublicPost));
+
+  res.status(200).json(publicPosts);
 };
 
 export const getFeedPosts = async (
@@ -249,7 +248,9 @@ export const getFeedPosts = async (
     .populate('userId', 'name username avatar')
     .sort({ createdAt: -1 });
 
-  res.status(200).json(posts.map(toPublicPost));
+  const publicPosts = await Promise.all(posts.map(toPublicPost));
+
+  res.status(200).json(publicPosts);
 };
 
 export const getExplorePosts = async (
@@ -272,7 +273,9 @@ export const getExplorePosts = async (
     .populate('userId', 'name username avatar')
     .sort({ createdAt: -1 });
 
-  res.status(200).json(posts.map(toPublicPost));
+  const publicPosts = await Promise.all(posts.map(toPublicPost));
+
+  res.status(200).json(publicPosts);
 };
 
 // Post.find({ userId }) — находит все публикации указанного пользователя.

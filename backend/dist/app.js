@@ -16,6 +16,22 @@ import commentLikeRoutes from './routes/commentLike.routes.js';
 import chatRoutes from './routes/chat.routes.js';
 import { createServer } from 'http';
 import { initializeSocket } from './socket/socket.js';
+import uploadRoutes from './routes/upload.routes.js';
+///////////////
+import { HeadBucketCommand } from '@aws-sdk/client-s3';
+import { s3Client, S3_BUCKET } from './config/s3.js';
+const testS3Connection = async () => {
+    try {
+        await s3Client.send(new HeadBucketCommand({
+            Bucket: S3_BUCKET,
+        }));
+        console.log(`AWS S3 connection successful: ${S3_BUCKET}`);
+    }
+    catch (error) {
+        console.error('AWS S3 connection failed:', error);
+    }
+};
+///////////////
 const PORT = Number(process.env.PORT) || 3000;
 const MONGO_URL = String(process.env.MONGO_URL);
 const app = express();
@@ -39,6 +55,7 @@ app.use('/api/notifications', notificationRoutes);
 app.use('/api/posts', likeRoutes);
 app.use('/api/comments', commentLikeRoutes);
 app.use('/api/chats', chatRoutes);
+app.use('/api/upload', uploadRoutes);
 app.use(errorHandler);
 async function start() {
     try {
@@ -47,6 +64,7 @@ async function start() {
         // app.listen(PORT, () => {
         //   console.log(`Server running at http://localhost:${PORT}`);
         // });
+        await testS3Connection();
         initializeSocket(httpServer);
         httpServer.listen(PORT, () => {
             console.log(`Server running at http://localhost:${PORT}`);

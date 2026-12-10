@@ -3,6 +3,19 @@ import '../models/Message.js';
 import Chat from '../models/Chat.js';
 import User from '../models/User.js';
 import { CustomError } from '../errors/CustomError.js';
+import { generateDownloadUrl } from '../services/uploadService.js';
+const toPublicChat = async (chat) => {
+    const participants = await Promise.all(chat.participants.map(async (participant) => ({
+        ...participant.toObject(),
+        avatar: participant.avatar
+            ? await generateDownloadUrl(participant.avatar)
+            : '',
+    })));
+    return {
+        ...chat.toObject(),
+        participants,
+    };
+};
 // Получить все чаты текущего пользователя
 export const getChats = async (req, res) => {
     const userId = req.user.id;
@@ -12,7 +25,8 @@ export const getChats = async (req, res) => {
         .populate('participants', 'name username avatar')
         .populate('lastMessage', 'senderId text createdAt')
         .sort({ updatedAt: -1 });
-    res.status(200).json(chats);
+    const publicChats = await Promise.all(chats.map(toPublicChat));
+    res.status(200).json(publicChats);
 };
 // Найти существующий чат или создать новый
 export const getOrCreateChat = async (req, res) => {
@@ -58,7 +72,7 @@ export const getOrCreateChat = async (req, res) => {
     }
     await chat.populate('participants', 'name username avatar');
     await chat.populate('lastMessage', 'senderId text createdAt');
-    res.status(200).json(chat);
+    res.status(200).json(await toPublicChat(chat));
 };
 // const participantKey = [userId, recipientId].sort().join('_');
 // Например:

@@ -9,6 +9,7 @@ import type {
   PublicUser,
 } from '../types/user.types.js';
 import { CustomError } from '../errors/CustomError.js';
+import { generateDownloadUrl } from '../services/uploadService.js';
 
 // JWT configuration
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -157,7 +158,7 @@ export async function login(
     res.cookie('token', token, {
       httpOnly: true, // httpOnly: true — JavaScript не может прочитать JWT
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',   // ограничивает отправку cookie при межсайтовых запросах
+      sameSite: 'lax', // ограничивает отправку cookie при межсайтовых запросах
       maxAge: COOKIE_MAX_AGE,
       path: '/',
     });
@@ -167,7 +168,9 @@ export async function login(
       name: existingUser.name,
       username: existingUser.username,
       email: existingUser.email,
-      avatar: existingUser.avatar,
+      avatar: existingUser.avatar
+        ? await generateDownloadUrl(existingUser.avatar)
+        : '',
       bio: existingUser.bio,
       website: existingUser.website,
     };
@@ -203,7 +206,7 @@ export async function getCurrentUser(
       name: user.name,
       username: user.username,
       email: user.email,
-      avatar: user.avatar,
+      avatar: user.avatar ? await generateDownloadUrl(user.avatar) : '',
       bio: user.bio,
       website: user.website,
     };
@@ -212,15 +215,14 @@ export async function getCurrentUser(
       user: publicUser,
     });
   } catch (error: unknown) {
-    next(error instanceof Error ? error : new Error('Failed to get current user'));
+    next(
+      error instanceof Error ? error : new Error('Failed to get current user'),
+    );
   }
 }
 
 // POST /api/auth/logout
-export function logout(
-  req: Request,
-  res: Response,
-): void {
+export function logout(req: Request, res: Response): void {
   res.clearCookie('token', {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
@@ -232,8 +234,6 @@ export function logout(
     message: 'Logout successful',
   });
 }
-
-
 
 // E11000 — это специальный код ошибки MongoDB, который означает Duplicate Key Error (ошибка дублирования уникального значения).
 

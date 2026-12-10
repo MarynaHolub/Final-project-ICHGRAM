@@ -1,7 +1,7 @@
 import { fetchRegisterUser } from '../../../redux/thunks/authThunks.js';
 import styles from './RegisterForm.module.css';
 import { useForm } from 'react-hook-form';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   validateUsername,
   validateEmail,
@@ -12,6 +12,10 @@ import { useNavigate } from 'react-router-dom';
 function RegisterForm() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
+  const error = useSelector((state) => state.auth.error);
+  const isLoading = useSelector((state) => state.auth.isLoading);
+
   const {
     register,
     handleSubmit,
@@ -22,8 +26,8 @@ function RegisterForm() {
     try {
       await dispatch(fetchRegisterUser(data)).unwrap();
       navigate('/login');
-    } catch (error) {
-      console.log('Ошибка:', error);
+    } catch {
+      // Ошибка сохраняется в Redux и отображается ниже.
     }
   };
 
@@ -51,9 +55,9 @@ function RegisterForm() {
       <input
         className={styles.input}
         type="text"
-        placeholder="Userame"
+        placeholder="Username"
         {...register('username', {
-          required: 'Userame is required',
+          required: 'Username is required',
           validate: validateUsername,
         })}
       />
@@ -74,6 +78,8 @@ function RegisterForm() {
         <p className={styles.error}>{errors.password.message}</p>
       )}
 
+      {error && <p className={styles.error}>{error}</p>}
+
       <div className={styles.textContent}>
         <p className={styles.text}>
           People who use our service may have uploaded your contact information
@@ -87,13 +93,11 @@ function RegisterForm() {
         </p>
       </div>
 
-      <button type="submit" className={styles.button}>
-        Sign up
+      <button type="submit" className={styles.button} disabled={isLoading}>
+        {isLoading ? 'Signing up...' : 'Sign up'}
       </button>
     </form>
   );
 }
-export default RegisterForm;
 
-// dispatch(loginUser(data)) — запускает асинхронный Redux thunk.
-// unwrap() — позволяет получить результат запроса или поймать ошибку через catch
+export default RegisterForm;

@@ -12,8 +12,8 @@ export const selectFollowStatus = (state, userId) =>
 export const selectFollowsLoading = (state) =>
   state.follows.isLoading;
 
-export const selectFollowActionLoading = (state) =>
-  state.follows.actionLoading;
+export const selectFollowActionLoading = (state, userId) =>
+  Boolean(state.follows.actionLoadingByUser[userId]);
 
 export const selectFollowsError = (state) =>
   state.follows.error;

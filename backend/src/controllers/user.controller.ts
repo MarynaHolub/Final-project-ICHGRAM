@@ -1,6 +1,6 @@
 import { CustomError } from '../errors/CustomError.js';
 import type { NextFunction, Request, Response } from 'express';
-
+import { generateDownloadUrl } from '../services/uploadService.js';
 import User from '../models/User.js';
 
 import type {
@@ -10,13 +10,16 @@ import type {
 } from '../types/user.types.js';
 import type { HydratedDocument } from 'mongoose';
 import type { IUser } from '../types/user.types.js';
+import { deleteImage } from '../services/uploadService.js';
 
-const toPublicUser = (user: HydratedDocument<IUser>): PublicUser => ({
+const toPublicUser = async (
+  user: HydratedDocument<IUser>,
+): Promise<PublicUser> => ({
   _id: user._id.toString(),
   name: user.name,
   username: user.username,
   email: user.email,
-  avatar: user.avatar,
+  avatar: user.avatar ? await generateDownloadUrl(user.avatar) : '',
   bio: user.bio,
   website: user.website,
 });
@@ -30,7 +33,9 @@ export async function getUsers(
   try {
     const users = await User.find();
 
-    const publicUsers = users.map((user) => toPublicUser(user));
+    const publicUsers = await Promise.all(
+      users.map((user) => toPublicUser(user)),
+    );
 
     res.status(200).json(publicUsers);
   } catch (error: unknown) {
@@ -53,7 +58,7 @@ export async function getUserById(
       throw new CustomError('User not found', 404);
     }
 
-    const publicUser = toPublicUser(user);
+    const publicUser = await toPublicUser(user);
 
     res.status(200).json(publicUser);
   } catch (error: unknown) {
@@ -71,17 +76,14 @@ export async function updateUser(
     const { id } = req.params;
     const { username, website, bio, avatar } = req.body;
 
-    // Проверяем, что пользователь изменяет свой профиль. Не позволяет редактировать чужой профиль
     if (req.user?.id !== id) {
       throw new CustomError('Forbidden', 403);
     }
 
-    // Проверяем username
     if (typeof username !== 'string' || !username.trim()) {
       throw new CustomError('Username is required', 400);
     }
 
-    // Проверяем остальные поля
     if (
       (website !== undefined && typeof website !== 'string') ||
       (bio !== undefined && typeof bio !== 'string') ||
@@ -90,18 +92,46 @@ export async function updateUser(
       throw new CustomError('Invalid profile data', 400);
     }
 
+    const currentUser = await User.findById(id);
+
+    if (!currentUser) {
+      throw new CustomError('User not found', 404);
+    }
+
+    const oldAvatar = currentUser.avatar;
+
+    const updateData: {
+      username: string;
+      website?: string;
+      bio?: string;
+      avatar?: string;
+    } = {
+      username: username.trim(),
+    };
+
+    if (website !== undefined) updateData.website = website;
+    if (bio !== undefined) updateData.bio = bio;
+
+    if (avatar !== undefined) {
+      const prefix = `avatars/${id}/`;
+
+      const isValidAvatarKey =
+        avatar.startsWith(prefix) &&
+        /^avatars\/[^/]+\/[a-f0-9-]+\.(jpg|png|webp)$/i.test(avatar);
+
+      if (!isValidAvatarKey) {
+        throw new CustomError('Invalid avatar key', 400);
+      }
+
+      updateData.avatar = avatar;
+    }
+
     const updatedUser = await User.findByIdAndUpdate(
       id,
+      { $set: updateData },
       {
-        username: username.trim(),
-        website,
-        bio,
-        avatar,
-      },
-      {
-        // new: true,
         returnDocument: 'after',
-        runValidators: true, // Запускаем Mongoose-валидаторы
+        runValidators: true,
       },
     );
 
@@ -109,7 +139,16 @@ export async function updateUser(
       throw new CustomError('User not found', 404);
     }
 
-    res.status(200).json(toPublicUser(updatedUser));
+    // Удаляем старый аватар только после успешного обновления MongoDB
+    if (avatar && oldAvatar && oldAvatar !== avatar) {
+      try {
+        await deleteImage(oldAvatar);
+      } catch (error) {
+        console.error('Failed to delete old avatar from S3:', error);
+      }
+    }
+
+    res.status(200).json(await toPublicUser(updatedUser));
   } catch (error: unknown) {
     next(error instanceof Error ? error : new Error('Failed to update user'));
   }

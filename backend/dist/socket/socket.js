@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import cookie from 'cookie';
 import Chat from '../models/Chat.js';
 import Message from '../models/Message.js';
+import { generateDownloadUrl } from '../services/uploadService.js';
 const JWT_SECRET = process.env.JWT_SECRET;
 export function initializeSocket(server) {
     const io = new Server(server, {
@@ -36,7 +37,6 @@ export function initializeSocket(server) {
     });
     io.on('connection', (socket) => {
         const userId = socket.data.userId;
-        console.log('Socket userId:', userId);
         // Личная комната пользователя
         socket.join(`user:${userId}`);
         // Отправка сообщения
@@ -99,22 +99,68 @@ export function initializeSocket(server) {
                 await chat.save();
                 // Получаем данные отправителя вместо одного ID
                 const populatedMessage = await message.populate('senderId', 'name username avatar');
+                const sender = populatedMessage.senderId;
+                const publicMessage = {
+                    ...populatedMessage.toObject(),
+                    senderId: {
+                        _id: sender._id.toString(),
+                        name: sender.name,
+                        username: sender.username,
+                        avatar: sender.avatar
+                            ? await generateDownloadUrl(sender.avatar)
+                            : '',
+                    },
+                };
                 // Отправляем новое сообщение участникам комнаты чата
-                io.to(`chat:${chatId}`).emit('newMessage', populatedMessage);
+                io.to(`chat:${chatId}`).emit('newMessage', publicMessage);
                 // Получаем данные участников чата
                 const populatedChat = await chat.populate({
                     path: 'participants',
                     select: 'name username avatar',
                 });
                 // Получаем данные последнего сообщения
-                await populatedChat.populate({
-                    path: 'lastMessage',
-                    select: 'senderId text createdAt',
-                });
+                // Получаем последнее сообщение
+                const populatedLastMessage = (await Message.findById(chat.lastMessage)
+                    .populate('senderId', 'name username avatar')
+                    .lean());
+                // Преобразуем чат в обычный объект
+                const chatObject = populatedChat.toObject();
+                // Преобразуем аватары участников в Presigned GET URL
+                const participants = await Promise.all(chatObject.participants.map(async (participant) => ({
+                    ...participant,
+                    avatar: participant.avatar
+                        ? await generateDownloadUrl(participant.avatar)
+                        : '',
+                })));
+                // Преобразуем аватар отправителя последнего сообщения
+                let lastMessage = populatedLastMessage;
+                if (lastMessage) {
+                    lastMessage = {
+                        ...lastMessage,
+                        senderId: {
+                            ...lastMessage.senderId,
+                            avatar: lastMessage.senderId.avatar
+                                ? await generateDownloadUrl(lastMessage.senderId.avatar)
+                                : '',
+                        },
+                    };
+                }
+                const publicChat = {
+                    ...chatObject,
+                    participants,
+                    lastMessage,
+                };
                 // Уведомляем обоих участников об обновлении чата
-                populatedChat.participants.forEach((participant) => {
-                    io.to(`user:${participant._id.toString()}`).emit('chatUpdated', populatedChat);
+                participants.forEach((participant) => {
+                    io.to(`user:${participant._id.toString()}`).emit('chatUpdated', publicChat);
                 });
+                // // Уведомляем обоих участников об обновлении чата
+                // populatedChat.participants.forEach((participant) => {
+                //   io.to(`user:${participant._id.toString()}`).emit(
+                //     'chatUpdated',
+                //     populatedChat,
+                //   );
+                // });
                 // Подтверждаем frontend успешную отправку
                 // Только после сохранения сообщения и обновления чата
                 callback?.({
@@ -132,7 +178,6 @@ export function initializeSocket(server) {
         });
         // Подключение к комнате чата
         socket.on('joinChat', async (chatId) => {
-            // console.log('joinChat received:', chatId);
             try {
                 if (typeof chatId !== 'string' ||
                     !mongoose.Types.ObjectId.isValid(chatId)) {
@@ -147,7 +192,6 @@ export function initializeSocket(server) {
                     _id: chatId,
                     participants: userId,
                 });
-                // console.log('Chat found:', Boolean(chat));
                 if (!chat) {
                     socket.emit('socketError', {
                         message: 'Chat not found or access denied',
@@ -155,7 +199,6 @@ export function initializeSocket(server) {
                     return;
                 }
                 socket.join(`chat:${chatId}`);
-                // console.log('Joined room:', `chat:${chatId}`);
                 socket.emit('joinedChat', {
                     chatId,
                     message: 'Successfully joined chat',
@@ -168,7 +211,6 @@ export function initializeSocket(server) {
                 });
             }
         });
-        // console.log(`Socket connected: ${userId}`);
     });
     return io;
 }

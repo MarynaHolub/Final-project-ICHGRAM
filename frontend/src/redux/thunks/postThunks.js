@@ -45,7 +45,7 @@ export const fetchPostsByUserId = createAsyncThunk(
   async (userId, thunkAPI) => {
     try {
       const response = await api.get(`/posts/user/${userId}`);
-      console.log('POSTS BY USER:', response.data);
+      
 
       return response.data;
     } catch (error) {
@@ -80,10 +80,10 @@ export const fetchPostById = createAsyncThunk(
 
 export const createPost = createAsyncThunk(
   'posts/createPost',
-  async ({ image, description }, thunkAPI) => {
+  async ({ imageKey, description }, thunkAPI) => {
     try {
       const response = await api.post('/posts', {
-        image,
+        imageKey,
         description,
       });
 

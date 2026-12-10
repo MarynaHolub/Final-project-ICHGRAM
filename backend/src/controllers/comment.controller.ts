@@ -5,7 +5,7 @@ import Comment from '../models/Comment.js';
 import Post from '../models/Post.js';
 import { CustomError } from '../errors/CustomError.js';
 import Notification from '../models/Notification.js';
-
+import { generateDownloadUrl } from '../services/uploadService.js';
 import type {
   IComment,
   CreateCommentBody,
@@ -13,9 +13,10 @@ import type {
 } from '../types/comment.types.js';
 
 // Преобразуем Mongoose-документ в публичный объект
-const toPublicComment = (
+// Преобразуем Mongoose-документ в публичный объект
+const toPublicComment = async (
   comment: HydratedDocument<IComment>,
-): PublicComment => {
+): Promise<PublicComment> => {
   const author = comment.userId as unknown as {
     _id: { toString(): string };
     name: string;
@@ -34,7 +35,7 @@ const toPublicComment = (
       _id: author._id.toString(),
       name: author.name,
       username: author.username,
-      avatar: author.avatar,
+      avatar: author.avatar ? await generateDownloadUrl(author.avatar) : '',
     },
   };
 };
@@ -58,7 +59,7 @@ export const getCommentsByPostId = async (
       .populate('userId', 'name username avatar')
       .sort({ createdAt: 1 });
 
-    const publicComments = comments.map(toPublicComment);
+    const publicComments = await Promise.all(comments.map(toPublicComment));
 
     res.status(200).json(publicComments);
   } catch (error: unknown) {
@@ -107,7 +108,7 @@ export const createComment = async (
 
     await comment.populate('userId', 'name username avatar');
 
-    res.status(201).json(toPublicComment(comment));
+    res.status(201).json(await toPublicComment(comment));
   } catch (error: unknown) {
     next(
       error instanceof Error ? error : new Error('Failed to create comment'),

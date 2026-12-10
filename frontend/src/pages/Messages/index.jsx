@@ -2,6 +2,7 @@ import styles from './Messages.module.css';
 
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 // Redux actions
 import { addMessage } from '../../redux/slices/messagesSlice';
@@ -10,21 +11,21 @@ import {
   updateChatFromSocket,
 } from '../../redux/slices/chatsSlice';
 
-// Thunks — асинхронные запросы к backend
+// Thunks
 import { fetchMessages } from '../../redux/thunks/messagesThunks';
+import { fetchChats, getOrCreateChat } from '../../redux/thunks/chatsThunks';
 
-// Selectors — получение нужных данных из Redux
+// Selectors
 import {
   selectAllChats,
   selectActiveChatId,
 } from '../../redux/selectors/selectorsChats';
-
 import {
   selectMessagesByChatId,
   selectIsChatMessagesLoaded,
 } from '../../redux/selectors/selectorsMessages';
 
-// Компоненты интерфейса
+// Components
 import ChatItem from '../../components/Messages/ChatItem/index.jsx';
 import ChatHeader from '../../components/Messages/ChatHeader/index.jsx';
 import ChatUserInfo from '../../components/Messages/ChatUserInfo/index.jsx';
@@ -32,26 +33,19 @@ import MessageDate from '../../components/Messages/MessageDate';
 import MessageItem from '../../components/Messages/MessageItem/index.jsx';
 import MessageInput from '../../components/Messages/MessageInput/index.jsx';
 
-// Socket.IO — обмен сообщениями в реальном времени
+// Socket.IO
 import { socket } from '../../socket/socket';
-import { useLocation } from 'react-router-dom';
-import { fetchChats, getOrCreateChat } from '../../redux/thunks/chatsThunks';
 
 function Messages() {
   const dispatch = useDispatch();
+  const location = useLocation();
 
-  // Локальное состояние: текст, который пользователь вводит в поле сообщения.
-  // Пока сообщение не отправлено, оно хранится только в состоянии компонента.
   const [messageText, setMessageText] = useState('');
   const [sendError, setSendError] = useState('');
 
-  const location = useLocation();
   const recipientId = location.state?.recipientId;
 
-  // ==================================================
-  // 1. ПОЛУЧЕНИЕ СОБЫТИЙ ОТ BACKEND ЧЕРЕЗ SOCKET.IO
-  // ==================================================
-
+  // Получение событий от backend через Socket.IO
   useEffect(() => {
     // Сервер прислал новое сообщение.
     // Добавляем его в Redux, чтобы оно сразу появилось в переписке.
@@ -59,82 +53,58 @@ function Messages() {
       dispatch(addMessage(message));
     };
 
-    // Сервер подтвердил, что пользователь успешно подключился
-    // к комнате выбранного чата.
-    const handleJoinedChat = (data) => {
-      console.log('Successfully joined:', data);
-    };
-
-    // Сервер сообщил, что чат обновился после нового сообщения.
-    // Обновляем информацию о чате в Redux:
-    // последнее сообщение, время и другие данные.
+    // Сервер подтвердил, что чат обновился после нового сообщения.
+    // Обновляем информацию о чате в Redux: последнее сообщение и время.
     const handleChatUpdated = (chat) => {
-  
-
       dispatch(updateChatFromSocket(chat));
-
-  
     };
+
+    // Отладка: сервер подтвердил подключение пользователя к комнате чата.
+    // const handleJoinedChat = (data) => {
+    //   console.log('Successfully joined:', data);
+    // };
 
     // Подписываемся на события Socket.IO.
     socket.on('newMessage', handleNewMessage);
-    socket.on('joinedChat', handleJoinedChat);
     socket.on('chatUpdated', handleChatUpdated);
+    // socket.on('joinedChat', handleJoinedChat);
 
-    // При размонтировании компонента удаляем обработчики.
-    // Это предотвращает повторные подписки и дублирование событий.
+    // Удаляем обработчики при размонтировании компонента,
+    // чтобы избежать повторных подписок и дублирования событий.
     return () => {
       socket.off('newMessage', handleNewMessage);
-      socket.off('joinedChat', handleJoinedChat);
       socket.off('chatUpdated', handleChatUpdated);
+      // socket.off('joinedChat', handleJoinedChat);
     };
   }, [dispatch]);
 
-  // ==================================================
-  // 2. ПОЛУЧЕНИЕ СПИСКА ЧАТОВ ИЗ REDUX
-  // ==================================================
-
-  // Получаем все чаты текущего пользователя.
-  // Данные первоначально загружаются с backend через fetchChats.
+  // Получение чатов из Redux
   const chats = useSelector(selectAllChats);
-
   const activeChatId = useSelector(selectActiveChatId);
 
-  // Находим выбранный чат по его ID.
-  // Если activeChatId пока не установлен, временно берём первый чат.
   const activeChat =
     chats.find((chat) => chat._id === activeChatId) || chats[0];
 
-  // ==================================================
-  // 3. ВЫБОР АКТИВНОГО ЧАТА
-  // ==================================================
-
+  // Автоматический выбор первого чата
   useEffect(() => {
-    // Если чат ещё не выбран, но список уже загружен,
-    // автоматически выбираем первый чат.
     if (!activeChatId && chats.length > 0) {
       dispatch(setActiveChat(chats[0]._id));
     }
   }, [activeChatId, chats, dispatch]);
 
-  // ==================================================
-  // 4. ПОДКЛЮЧЕНИЕ К КОМНАТЕ ВЫБРАННОГО ЧАТА
-  // ==================================================
-
+  // Подключение к комнате выбранного чата
   useEffect(() => {
-    // Если чат не выбран, подключаться пока не к чему.
     if (!activeChatId) return;
 
     // Отправляем серверу ID чата.
     // Backend проверяет, имеет ли пользователь право
     // участвовать в этой переписке.
     const joinActiveChat = () => {
-     
       socket.emit('joinChat', activeChatId);
     };
 
-    // Если Socket.IO подключится или переподключится,
-    // снова присоединяемся к комнате выбранного чата.
+    // При подключении или переподключении Socket.IO
+    // повторно присоединяемся к комнате активного чата.
     socket.on('connect', joinActiveChat);
 
     // Если соединение уже установлено, присоединяемся сразу.
@@ -142,92 +112,68 @@ function Messages() {
       joinActiveChat();
     }
 
-    // Удаляем обработчик при смене активного чата
-    // или размонтировании компонента.
     return () => {
       socket.off('connect', joinActiveChat);
     };
   }, [activeChatId]);
 
-  // ==================================================
-  // 5. ПЕРВОНАЧАЛЬНАЯ ЗАГРУЗКА СПИСКА ЧАТОВ
-  // ==================================================
+  // Первоначальная загрузка чатов
 
+  // Первоначальная загрузка чатов
   useEffect(() => {
     const loadChats = async () => {
-      // Сначала загружаем все существующие чаты
-      await dispatch(fetchChats());
+      try {
+        // Сначала загружаем существующие чаты пользователя.
+        // unwrap() возвращает payload при успехе
+        // и выбрасывает ошибку, если запрос завершился с rejected.
+        await dispatch(fetchChats()).unwrap();
 
-      // Если пришли из профиля — открываем чат с этим пользователем
-      if (recipientId) {
-        dispatch(getOrCreateChat(recipientId));
+        // Если пользователь перешёл из профиля собеседника,
+        // получаем существующий чат или создаём новый.
+        if (recipientId) {
+          await dispatch(getOrCreateChat(recipientId)).unwrap();
+        }
+      } catch {
+        // Ошибка запроса уже сохранена в chatsSlice.
       }
     };
 
     loadChats();
-  }, [dispatch, recipientId, location.key]); // location.key позволяет повторно обработать переход, даже если пользователь нажал Message у того же собеседника
+  }, [dispatch, recipientId, location.key]);
 
-  // ==================================================
-  // 6. ЗАГРУЗКА ИСТОРИИ СООБЩЕНИЙ
-  // ==================================================
-
-  // Проверяем в Redux, загружалась ли история выбранного чата.
+  // Загрузка истории сообщений активного чата
   const isMessagesLoaded = useSelector((state) =>
     selectIsChatMessagesLoaded(state, activeChatId),
   );
 
   useEffect(() => {
-    // Загружаем историю только если:
-    // 1. Выбран конкретный чат.
-    // 2. Его сообщения ещё не загружались.
-    //
-    // fetchMessages выполняет GET /api/chats/:chatId/messages.
     if (activeChatId && !isMessagesLoaded) {
       dispatch(fetchMessages(activeChatId));
     }
   }, [activeChatId, isMessagesLoaded, dispatch]);
 
-  // ==================================================
-  // 7. ПОЛУЧЕНИЕ СООБЩЕНИЙ АКТИВНОГО ЧАТА ИЗ REDUX
-  // ==================================================
-
-  // Выбираем только те сообщения, которые относятся
-  // к текущему активному чату.
-  const reduxMessages = useSelector((state) =>
+  // Получение сообщений активного чата
+  const chatMessages = useSelector((state) =>
     selectMessagesByChatId(state, activeChatId),
   );
 
-  const chatMessages = reduxMessages;
-
-  // ==================================================
-  // 8. ТЕКУЩИЙ ПОЛЬЗОВАТЕЛЬ И СОБЕСЕДНИК
-  // ==================================================
-
-  // Получаем данные авторизованного пользователя из authSlice.
+  // Текущий пользователь и собеседник
   const currentUser = useSelector((state) => state.auth.user);
-
   const currentUserId = currentUser?._id;
 
-  // В каждом чате два участника.
-  // Находим того, кто не является текущим пользователем.
   const activeUser = activeChat?.participants?.find(
     (participant) => participant._id !== currentUserId,
   );
 
-  // Последнее сообщение активного чата.
-  // Сообщения отсортированы по времени в messagesAdapter.
   const lastMessage = chatMessages.at(-1);
 
-  // ==================================================
-  // 9. ОТПРАВКА НОВОГО СООБЩЕНИЯ
-  // ==================================================
-
+  // Отправка нового сообщения через Socket.IO
   const handleSendMessage = () => {
     const text = messageText.trim();
 
     if (!text || !activeChatId) return;
 
-    // Скрываем предыдущую ошибку перед новой отправкой
+    // Скрываем предыдущую ошибку перед новой отправкой.
     setSendError('');
 
     socket.emit(
@@ -238,24 +184,20 @@ function Messages() {
       },
       (response) => {
         if (response.success) {
-          // Очищаем поле только после подтверждения backend
+          // Очищаем поле только после подтверждения backend,
+          // что сообщение успешно отправлено.
           setMessageText('');
         } else {
-          // Показываем причину ошибки, если сервер отклонил сообщение
+          // Если сервер отклонил сообщение, показываем причину ошибки.
           setSendError(response.message || 'Не удалось отправить сообщение');
         }
       },
     );
   };
 
-  // ==================================================
-  // 10. ОТОБРАЖЕНИЕ ИНТЕРФЕЙСА
-  // ==================================================
-
   return (
     <div className={styles.messagesContainer}>
-      {/* Левая колонка — список всех чатов */}
-
+    
       <div className={styles.chats}>
         <div className={styles.header}>itcareerhub</div>
 
@@ -272,21 +214,17 @@ function Messages() {
         </div>
       </div>
 
-      {/* Правая колонка — содержимое выбранного чата */}
-
+      {/* Активный чат */}
       <div className={styles.chat}>
-        {/* Заголовок с именем и аватаром собеседника */}
         <div className={styles.chatHeader}>
           <ChatHeader user={activeUser} />
         </div>
 
         <div className={styles.chatBody}>
-          {/* Информация о собеседнике */}
           <div className={styles.userInfo}>
             <ChatUserInfo user={activeUser} />
           </div>
 
-          {/* Дата последнего сообщения */}
           <div className={styles.messageDate}>
             <MessageDate date={lastMessage?.createdAt} />
           </div>
@@ -297,9 +235,6 @@ function Messages() {
               <MessageItem
                 key={message._id}
                 message={message}
-                // REST API возвращает senderId строкой,
-                // Socket.IO может вернуть senderId объектом.
-                // Поэтому проверяем оба варианта.
                 isOwn={
                   (typeof message.senderId === 'string'
                     ? message.senderId
@@ -312,9 +247,8 @@ function Messages() {
           </div>
         </div>
 
-        {/* Поле ввода и отправки сообщения */}
+        {/* Ввод и отправка сообщения */}
         <div className={styles.messageInput}>
-          {/* Показываем уведомление, если сервер вернул ошибку */}
           {sendError && (
             <div className={styles.errorNotification} role="alert">
               {sendError}
@@ -326,7 +260,6 @@ function Messages() {
             onChange={(value) => {
               setMessageText(value);
 
-              // Скрываем уведомление, когда пользователь начинает вводить текст
               if (sendError) setSendError('');
             }}
             onSend={handleSendMessage}

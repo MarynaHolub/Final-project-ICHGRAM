@@ -14,14 +14,15 @@ function SearchPanel({ isOpen, onClose }) {
   const navigate = useNavigate();
 
   // Получаем пользователей из Redux
- const users = useSelector(selectAllUsers);
+  const users = useSelector(selectAllUsers);
+
+  const isLoaded = useSelector((state) => state.users.isLoaded);
 
   useEffect(() => {
-    // Загружаем пользователей, если Redux пока пустой
-    if (isOpen && users.length === 0) {
+    if (isOpen && !isLoaded) {
       dispatch(fetchUsers());
     }
-  }, [isOpen, users.length, dispatch]);
+  }, [isOpen, isLoaded, dispatch]);
 
   // Подготавливаем поисковый запрос
   const searchQuery = searchedWord.trim().toLowerCase();

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-// import { useSelector } from 'react-redux';
+
 import ImageUpload from '../../components/ImageUpload';
 import styles from './EditProfile.module.css';
 import { useDispatch, useSelector } from 'react-redux';
-import { fileToDataUrl } from '../../utils/fileToDataUrl.js';
+import { uploadImage } from '../../api/uploadImage';
 import { useNavigate } from 'react-router-dom';
 import defaultAvatar from '../../assets/icons/default-icon.svg';
 import { fetchUpdateUser } from '../../redux/thunks/userThunks.js';
@@ -48,15 +48,18 @@ function EditProfile() {
         username,
         website,
         bio,
-        avatar: avatar ? await fileToDataUrl(avatar) : user.avatar,
       };
+
+      if (avatar) {
+        userData.avatar = await uploadImage(avatar, 'avatars');
+      }
 
       await dispatch(
         fetchUpdateUser({
           userId: user._id,
           userData,
         }),
-      ).unwrap();   // позволяет получить ошибку, если сервер отклонил запрос
+      ).unwrap();
 
       navigate(-1);
     } catch (error) {

@@ -19,14 +19,10 @@ export const fetchUserById = createAsyncThunk(
     condition: (userId, { getState }) => {
       const state = getState().users;
 
-      return (
-        !state.loadedByUserId[userId] &&
-        !state.loadingByUserId[userId]
-      );
+      return !state.loadedByUserId[userId] && !state.loadingByUserId[userId];
     },
   },
 );
-
 
 // Получить всех пользователей
 export const fetchUsers = createAsyncThunk(
@@ -35,12 +31,18 @@ export const fetchUsers = createAsyncThunk(
     try {
       const response = await api.get('/users');
       return response.data;
-      // return mockUsers;
     } catch (error) {
       return thunkAPI.rejectWithValue(
         error.response?.data?.message || error.message,
       );
     }
+  },
+  {
+    condition: (_, { getState }) => {
+      const { isLoading, isLoaded } = getState().users;
+
+      return !isLoading && !isLoaded;
+    },
   },
 );
 

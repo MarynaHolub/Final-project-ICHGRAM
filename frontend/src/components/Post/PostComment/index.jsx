@@ -1,4 +1,3 @@
-
 import styles from './PostComment.module.css';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -20,22 +19,16 @@ function PostComment({ comment, variant = 'modal' }) {
   const author = comment.author;
 
   // ID текущего пользователя
-  const currentUserId = useSelector(
-    (state) => state.auth.user?._id,
-  );
+  const currentUserId = useSelector((state) => state.auth.user?._id);
 
   // Все лайки из Redux
   const allLikes = useSelector(commentLikesSelectors.selectAll);
 
   // Лайки конкретного комментария
-  const likes = allLikes.filter(
-    (like) => like.commentId === comment._id,
-  );
+  const likes = allLikes.filter((like) => like.commentId === comment._id);
 
   // Проверяем, поставил ли текущий пользователь лайк
-  const isLiked = likes.some(
-    (like) => like.userId === currentUserId,
-  );
+  const isLiked = likes.some((like) => like.userId === currentUserId);
 
   // Количество лайков
   const likesCount = likes.length;
@@ -55,8 +48,7 @@ function PostComment({ comment, variant = 'modal' }) {
 
   // Состояние добавления или удаления лайка
   const actionLoading = useSelector(
-    (state) =>
-      state.commentLikes.actionLoadingByCommentId[comment._id],
+    (state) => state.commentLikes.actionLoadingByCommentId[comment._id],
   );
 
   // Загружаем лайки при появлении комментария
@@ -101,9 +93,7 @@ function PostComment({ comment, variant = 'modal' }) {
         {/* Текст комментария */}
         <div>
           <p className={styles.commentText}>
-            <span className={styles.username}>
-              {author.username}
-            </span>
+            <span className={styles.username}>{author.username}</span>
             {comment.text}
           </p>
         </div>
@@ -114,9 +104,7 @@ function PostComment({ comment, variant = 'modal' }) {
 
           {/* Количество лайков */}
           {likesCount > 0 && (
-            <span className={styles.likeCount}>
-              Likes: {likesCount}
-            </span>
+            <span className={styles.likeCount}>Likes: {likesCount}</span>
           )}
         </div>
       </div>
@@ -124,16 +112,12 @@ function PostComment({ comment, variant = 'modal' }) {
       {/* Лайк комментария */}
       <button
         type="button"
-        className={`${styles.likeButton} ${
-          isLiked ? styles.liked : ''
-        }`}
+        className={`${styles.likeButton} ${isLiked ? styles.liked : ''}`}
         onClick={handleLike}
         disabled={isLoading || actionLoading || !currentUserId}
         aria-label={isLiked ? 'Unlike comment' : 'Like comment'}
       >
-        <span>
-          {isLiked ? <HeartFilledIcon /> : <HeartIcon />}
-        </span>
+        <span>{isLiked ? <HeartFilledIcon /> : <HeartIcon />}</span>
       </button>
 
       {/* Ошибка загрузки лайков */}

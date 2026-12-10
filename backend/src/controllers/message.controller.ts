@@ -4,6 +4,8 @@ import mongoose from 'mongoose';
 import Message from '../models/Message.js';
 import Chat from '../models/Chat.js';
 import { CustomError } from '../errors/CustomError.js';
+import { generateDownloadUrl } from '../services/uploadService.js';
+import User from '../models/User.js';
 
 // Получить историю сообщений конкретного чата
 export const getMessages = async (

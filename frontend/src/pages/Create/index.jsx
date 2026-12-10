@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import styles from './Create.module.css';
 import ImageUpload from '../../components/ImageUpload';
-import { fileToDataUrl } from '../../utils/fileToDataUrl.js';
+// import { fileToDataUrl } from '../../utils/fileToDataUrl.js';
+import { uploadImage } from '../../api/uploadImage';
 import { createPost } from '../../redux/thunks/postThunks';
 import EmojiPicker from '../../components/EmojiPicker';
 import smileIcon from '../../assets/icons/smile.svg';
 import UploadIcon from '../../assets/icons/uploadIcon.svg?react';
+import defaultAvatar from '../../assets/icons/default-icon.svg';
 
 import { useNavigate } from 'react-router-dom';
 
@@ -42,13 +44,13 @@ function Create() {
     setLocalError(null);
 
     try {
-      // Преобразуем File в Data URL
-      const imageUrl = await fileToDataUrl(image);
+      // Загружаем изображение в AWS S3
+      const imageKey = await uploadImage(image, 'posts');
 
       // Создаём публикацию через Redux
       await dispatch(
         createPost({
-          image: imageUrl,
+          imageKey,
           description,
         }),
       ).unwrap();
@@ -103,8 +105,8 @@ function Create() {
         <div className={styles.contentRight}>
           <div className={styles.userInfo}>
             <img
-              src={currentUser?.avatar}
-              alt={currentUser?.username}
+              src={currentUser?.avatar || defaultAvatar}
+              alt={currentUser?.username || 'User'}
               className={styles.avatar}
             />
             <span className={styles.username}>{currentUser?.username}</span>

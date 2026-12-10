@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import { CustomError } from '../errors/CustomError.js';
+import { generateDownloadUrl } from '../services/uploadService.js';
 // JWT configuration
 const JWT_SECRET = process.env.JWT_SECRET;
 const JWT_EXPIRES_IN = (process.env.JWT_EXPIRES_IN ||
@@ -117,7 +118,9 @@ export async function login(req, res, next) {
             name: existingUser.name,
             username: existingUser.username,
             email: existingUser.email,
-            avatar: existingUser.avatar,
+            avatar: existingUser.avatar
+                ? await generateDownloadUrl(existingUser.avatar)
+                : '',
             bio: existingUser.bio,
             website: existingUser.website,
         };
@@ -145,7 +148,7 @@ export async function getCurrentUser(req, res, next) {
             name: user.name,
             username: user.username,
             email: user.email,
-            avatar: user.avatar,
+            avatar: user.avatar ? await generateDownloadUrl(user.avatar) : '',
             bio: user.bio,
             website: user.website,
         };

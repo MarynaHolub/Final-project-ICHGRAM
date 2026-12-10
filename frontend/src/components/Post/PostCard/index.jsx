@@ -17,8 +17,6 @@ function PostCard({ postId, variant = 'modal', focusComment = false }) {
   // Получаем публикацию из Redux по ID
   const post = useSelector((state) => postsSelectors.selectById(state, postId));
 
-
-
   // Если публикации нет в Redux, загружаем её с backend
   useEffect(() => {
     if (postId && !post) {

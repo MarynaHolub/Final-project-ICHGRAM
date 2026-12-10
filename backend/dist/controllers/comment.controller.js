@@ -2,8 +2,10 @@ import Comment from '../models/Comment.js';
 import Post from '../models/Post.js';
 import { CustomError } from '../errors/CustomError.js';
 import Notification from '../models/Notification.js';
+import { generateDownloadUrl } from '../services/uploadService.js';
 // Преобразуем Mongoose-документ в публичный объект
-const toPublicComment = (comment) => {
+// Преобразуем Mongoose-документ в публичный объект
+const toPublicComment = async (comment) => {
     const author = comment.userId;
     return {
         _id: comment._id.toString(),
@@ -16,7 +18,7 @@ const toPublicComment = (comment) => {
             _id: author._id.toString(),
             name: author.name,
             username: author.username,
-            avatar: author.avatar,
+            avatar: author.avatar ? await generateDownloadUrl(author.avatar) : '',
         },
     };
 };
@@ -31,7 +33,7 @@ export const getCommentsByPostId = async (req, res, next) => {
         const comments = await Comment.find({ postId })
             .populate('userId', 'name username avatar')
             .sort({ createdAt: 1 });
-        const publicComments = comments.map(toPublicComment);
+        const publicComments = await Promise.all(comments.map(toPublicComment));
         res.status(200).json(publicComments);
     }
     catch (error) {
@@ -68,7 +70,7 @@ export const createComment = async (req, res, next) => {
             });
         }
         await comment.populate('userId', 'name username avatar');
-        res.status(201).json(toPublicComment(comment));
+        res.status(201).json(await toPublicComment(comment));
     }
     catch (error) {
         next(error instanceof Error ? error : new Error('Failed to create comment'));

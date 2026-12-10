@@ -1,13 +1,16 @@
 import { fetchLoginUser } from '../../../redux/thunks/authThunks.js';
 import styles from './LoginForm.module.css';
 import { useForm } from 'react-hook-form';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { validateLogin, validatePassword } from '../../../utils/validation.js';
 import { useNavigate } from 'react-router-dom';
 
 function LoginForm() {
   const dispatch = useDispatch();
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const error = useSelector((state) => state.auth.error);
+  const isLoading = useSelector((state) => state.auth.isLoading);
+
   const {
     register,
     handleSubmit,
@@ -16,11 +19,10 @@ function LoginForm() {
 
   const onSubmit = async (data) => {
     try {
- 
       await dispatch(fetchLoginUser(data)).unwrap();
-      navigate('/home')
-    } catch (error) {
-      console.log('Ошибка:', error);
+      navigate('/home');
+    } catch {
+      // Ошибка уже сохранена в Redux и отображается ниже.
     }
   };
 
@@ -48,20 +50,17 @@ function LoginForm() {
         })}
       />
 
-      {errors.password && <p className={styles.error}>{errors.password.message}</p>}
+      {errors.password && (
+        <p className={styles.error}>{errors.password.message}</p>
+      )}
 
-      <button type="submit" className={styles.button}>Log in</button>
+      {error && <p className={styles.error}>{error}</p>}
+
+      <button type="submit" className={styles.button} disabled={isLoading}>
+        {isLoading ? 'Logging in...' : 'Log in'}
+      </button>
     </form>
   );
 }
+
 export default LoginForm;
-
-// dispatch(loginUser(data)) — запускает асинхронный Redux thunk.
-// unwrap() — позволяет получить результат запроса или поймать ошибку через catch
-
-// Отправляем логин и пароль на backend.
-// Backend проверяет данные.
-// Redux сохраняет пользователя и токен.
-// Если авторизация успешна — unwrap() завершается успешно.
-// Выполняется navigate('/').
-// Если ошибка — перехода нет, срабатывает catch.

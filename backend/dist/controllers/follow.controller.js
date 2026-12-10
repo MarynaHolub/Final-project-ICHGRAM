@@ -1,16 +1,9 @@
 import mongoose from 'mongoose';
+import { generateDownloadUrl } from '../services/uploadService.js';
 import Follow from '../models/Follow.js';
 import User from '../models/User.js';
 import { CustomError } from '../errors/CustomError.js';
 import Notification from '../models/Notification.js';
-// // Получить все подписки
-// export const getFollows = async (
-//   req: Request,
-//   res: Response,
-// ): Promise<void> => {
-//   const follows = await Follow.find();
-//   res.status(200).json(follows);
-// };
 // Подписаться на пользователя
 export const followUser = async (req, res) => {
     const followerId = req.user.id;
@@ -72,7 +65,19 @@ export const getFollowers = async (req, res) => {
     const followers = await Follow.find({
         followingId: userId,
     }).populate('followerId', 'name username avatar');
-    res.status(200).json(followers);
+    const publicFollowers = await Promise.all(followers.map(async (follow) => {
+        const follower = follow.followerId;
+        return {
+            ...follow.toObject(),
+            followerId: {
+                ...follower,
+                avatar: follower.avatar
+                    ? await generateDownloadUrl(follower.avatar)
+                    : '',
+            },
+        };
+    }));
+    res.status(200).json(publicFollowers);
 };
 // Получить пользователей, на которых подписан пользователь
 export const getFollowing = async (req, res) => {
@@ -87,7 +92,19 @@ export const getFollowing = async (req, res) => {
     const following = await Follow.find({
         followerId: userId,
     }).populate('followingId', 'name username avatar');
-    res.status(200).json(following);
+    const publicFollowing = await Promise.all(following.map(async (follow) => {
+        const followedUser = follow.followingId;
+        return {
+            ...follow.toObject(),
+            followingId: {
+                ...followedUser,
+                avatar: followedUser.avatar
+                    ? await generateDownloadUrl(followedUser.avatar)
+                    : '',
+            },
+        };
+    }));
+    res.status(200).json(publicFollowing);
 };
 // Проверить, подписан ли текущий пользователь
 export const getFollowStatus = async (req, res) => {

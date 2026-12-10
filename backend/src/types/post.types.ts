@@ -10,12 +10,12 @@ export interface IPost {
 }
 
 export interface CreatePostBody {
-  image: string;
+  imageKey: string;
   description: string;
 }
 
 export interface UpdatePostBody {
-  image?: string;
+  imageKey?: string;
   description?: string;
 }
 

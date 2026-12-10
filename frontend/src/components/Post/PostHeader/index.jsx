@@ -41,6 +41,7 @@ function PostHeader({
 
   const currentUserId = useSelector((state) => state.auth.user?._id);
 
+  
   const user = author;
   const authorId = author?._id || userId;
 

@@ -1,11 +1,16 @@
 import { useForm } from 'react-hook-form';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { fetchResetPassword } from '../../../redux/thunks/authThunks';
 import styles from './ResetPasswordForm.module.css';
 import { validatePassword } from '../../../utils/validation';
 
 function ResetPasswordForm() {
   const dispatch = useDispatch();
+
+  const error = useSelector((state) => state.auth.error);
+  const successMessage = useSelector((state) => state.auth.successMessage);
+  const isLoading = useSelector((state) => state.auth.isLoading);
+
   const {
     register,
     handleSubmit,
@@ -15,8 +20,8 @@ function ResetPasswordForm() {
   const onSubmit = async (data) => {
     try {
       await dispatch(fetchResetPassword(data)).unwrap();
-    } catch (error) {
-      console.log('Ошибка:', error);
+    } catch {
+      // Ошибка сохраняется в Redux и отображается ниже.
     }
   };
 
@@ -43,7 +48,7 @@ function ResetPasswordForm() {
         type="password"
         placeholder="New password"
         {...register('newPassword', {
-          required: 'Password is required',
+          required: 'New password is required',
           validate: validatePassword,
         })}
       />
@@ -51,8 +56,14 @@ function ResetPasswordForm() {
         <p className={styles.error}>{errors.newPassword.message}</p>
       )}
 
-      <button type="submit" className={styles.button}>
-        Reset password
+      {error && <p className={styles.error}>{error}</p>}
+
+      {successMessage && (
+        <p className={styles.success}>{successMessage}</p>
+      )}
+
+      <button type="submit" className={styles.button} disabled={isLoading}>
+        {isLoading ? 'Resetting...' : 'Reset password'}
       </button>
     </form>
   );

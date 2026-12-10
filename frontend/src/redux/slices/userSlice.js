@@ -16,6 +16,7 @@ const initialState = usersAdapter.getInitialState({
 
   // Для fetchUsers оставляем отдельное состояние
   isLoading: false,
+  isLoaded: false,
   error: null,
 });
 
@@ -55,6 +56,7 @@ const userSlice = createSlice({
       })
       .addCase(fetchUsers.fulfilled, (state, action) => {
         state.isLoading = false;
+        state.isLoaded = true;
         usersAdapter.setAll(state, action.payload);
       })
       .addCase(fetchUsers.rejected, (state, action) => {
